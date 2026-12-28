@@ -2,6 +2,10 @@
 
 All notable changes to **Mobin Gents Tailor (خياط مبين)** are documented in this file.
 
+## [1.4.4] - 2026-12-28
+### Added
+- Added Google Search Console HTML verification file (`public/google69d2da68964784c9.html`) served at `/google69d2da68964784c9.html` for `https://khayatmubeen.vercel.app/`.
+
 ## [1.4.3] - 2026-12-28
 ### Added
 - Added 6 macro fabric swatch sample images (`public/images/fabric-*.jpg`) wired to `FABRICS` (`sampleImage`) in `src/lib/catalog.ts` and displayed on `/fabrics` with click-to-zoom fullscreen preview via `ImageViewerModal`.

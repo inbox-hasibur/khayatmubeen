@@ -55,7 +55,7 @@ Modular sprint-wise tracking of implemented and upcoming features.
 
 ## Sprint 7 — Production Backend & Pre-Launch Polish
 - [x] Replace placeholder `WHATSAPP_NUMBER` / `SHOP_PHONE_TEL` in `src/lib/seo.ts` with live Sohar number (`+968 9956 8238`)
-- [ ] Verify live site in **Google Search Console**, submit `sitemap.xml`, and request homepage indexing
+- [ ] Verify live site in **Google Search Console** (`public/google69d2da68964784c9.html` added — click **Verify**), submit `sitemap.xml`, and request homepage indexing
 - [ ] Create/claim **Google Business Profile** in Aqar, Shinas, Oman linking phone `+968 9956 8238` and website URL
 - [ ] Connect real cloud database + real Auth (e.g., Supabase / Firebase) to replace local browser persistence for live multi-device Customer/Tailor/Admin syncing
 - [ ] Add real payment gateway integration (e.g., Thawani / Stripe)
