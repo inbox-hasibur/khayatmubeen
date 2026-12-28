@@ -5,8 +5,11 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { CountryCode, DEFAULT_COUNTRY_CODE } from "@/lib/countries";
 import {
   ButtonMaterial,
+  CollarButtonCount,
+  CollarGapShape,
   CollarStyle,
   CuffStyle,
+  LowerDrapeStyle,
   PlacketStyle,
   PocketStyle,
   REGIONAL_CUTS,
@@ -21,6 +24,8 @@ export interface Measurements {
   shoulder: string;
   sleeve: string;
   neck: string;
+  cuff: string;
+  bottomWidth: string;
 }
 
 export interface CustomBuildConfig {
@@ -28,6 +33,9 @@ export interface CustomBuildConfig {
   fabricId: string;
   colorHex: string;
   collarStyle: CollarStyle;
+  collarGapShape: CollarGapShape;
+  collarButtonCount: CollarButtonCount;
+  lowerDrapeStyle: LowerDrapeStyle;
   placketStyle: PlacketStyle;
   buttonMaterial: ButtonMaterial;
   cuffStyle: CuffStyle;
@@ -40,7 +48,7 @@ export interface CustomBuildConfig {
   unit: "cm" | "in";
   measurements: Measurements;
   homeAppointment: boolean;
-  appointmentCity: "Sohar" | "Muscat";
+  appointmentCity: "Sohar";
   customerNote: string;
 }
 
@@ -63,6 +71,9 @@ export const DEFAULT_CONFIG: CustomBuildConfig = {
   fabricId: "toyobo-super-white",
   colorHex: "#FAF9F6",
   collarStyle: "omani-round-embroidered",
+  collarGapShape: "none",
+  collarButtonCount: 0,
+  lowerDrapeStyle: "classic-straight",
   placketStyle: "omani-embroidered",
   buttonMaterial: "pearl",
   cuffStyle: "omani-embroidered",
@@ -80,11 +91,25 @@ export const DEFAULT_CONFIG: CustomBuildConfig = {
     shoulder: "18.5",
     sleeve: "25",
     neck: "16",
+    cuff: "9",
+    bottomWidth: "28",
   },
   homeAppointment: false,
   appointmentCity: "Sohar",
   customerNote: "",
 };
+
+function convertMeasurementValue(value: string, from: "in" | "cm", to: "in" | "cm"): string {
+  const num = parseFloat(value);
+  if (Number.isNaN(num) || from === to) return value;
+  const converted = from === "in" ? num * 2.54 : num / 2.54;
+  return (Math.round(converted * 2) / 2).toString();
+}
+
+interface ImageViewerState {
+  src: string;
+  alt: string;
+}
 
 interface AppState {
   lang: Lang;
@@ -94,6 +119,7 @@ interface AppState {
   cartOpen: boolean;
   searchOpen: boolean;
   quickViewProductId: string | null;
+  imageViewer: ImageViewerState | null;
   config: CustomBuildConfig;
 
   setLang: (lang: Lang) => void;
@@ -109,9 +135,12 @@ interface AppState {
   setCartOpen: (open: boolean) => void;
   setSearchOpen: (open: boolean) => void;
   setQuickViewProductId: (id: string | null) => void;
+  openImageViewer: (src: string, alt: string) => void;
+  closeImageViewer: () => void;
 
   setCut: (cutId: RegionalCutId) => void;
   updateConfig: (patch: Partial<CustomBuildConfig>) => void;
+  switchUnit: (nextUnit: "cm" | "in") => void;
   updateMeasurement: (key: keyof Measurements, value: string) => void;
   resetConfig: () => void;
   hydrateConfig: (partial: Partial<CustomBuildConfig>) => void;
@@ -127,6 +156,7 @@ export const useStore = create<AppState>()(
       cartOpen: false,
       searchOpen: false,
       quickViewProductId: null,
+      imageViewer: null,
       config: DEFAULT_CONFIG,
 
       setLang: (lang) => set({ lang }),
@@ -171,6 +201,8 @@ export const useStore = create<AppState>()(
       setCartOpen: (cartOpen) => set({ cartOpen }),
       setSearchOpen: (searchOpen) => set({ searchOpen }),
       setQuickViewProductId: (quickViewProductId) => set({ quickViewProductId }),
+      openImageViewer: (src, alt) => set({ imageViewer: { src, alt } }),
+      closeImageViewer: () => set({ imageViewer: null }),
 
       setCut: (cutId) =>
         set((s) => {
@@ -181,6 +213,9 @@ export const useStore = create<AppState>()(
               ...s.config,
               cutId,
               collarStyle: cut.defaultCollar,
+              collarGapShape: cut.defaultGapShape,
+              collarButtonCount: cut.defaultCollarButtons,
+              lowerDrapeStyle: cut.defaultLowerDrape,
               placketStyle: cut.defaultPlacket,
               buttonMaterial: cut.defaultButton,
               cuffStyle: cut.defaultCuff,
@@ -196,6 +231,29 @@ export const useStore = create<AppState>()(
       updateConfig: (patch) =>
         set((s) => ({ config: { ...s.config, ...patch } })),
 
+      switchUnit: (nextUnit) =>
+        set((s) => {
+          if (s.config.unit === nextUnit) return s;
+          const from = s.config.unit;
+          const m = s.config.measurements;
+          return {
+            config: {
+              ...s.config,
+              unit: nextUnit,
+              measurements: {
+                length: convertMeasurementValue(m.length, from, nextUnit),
+                chest: convertMeasurementValue(m.chest, from, nextUnit),
+                waist: convertMeasurementValue(m.waist, from, nextUnit),
+                shoulder: convertMeasurementValue(m.shoulder, from, nextUnit),
+                sleeve: convertMeasurementValue(m.sleeve, from, nextUnit),
+                neck: convertMeasurementValue(m.neck, from, nextUnit),
+                cuff: convertMeasurementValue(m.cuff, from, nextUnit),
+                bottomWidth: convertMeasurementValue(m.bottomWidth, from, nextUnit),
+              },
+            },
+          };
+        }),
+
       updateMeasurement: (key, value) =>
         set((s) => ({
           config: {
@@ -210,7 +268,7 @@ export const useStore = create<AppState>()(
         set((s) => ({ config: { ...s.config, ...partial } })),
     }),
     {
-      name: "mobin-gents-tailor-store-v1",
+      name: "mobin-gents-tailor-store-v2",
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         lang: state.lang,

@@ -1,13 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { X, Plus, Minus, Trash2, MessageCircle, Truck, ShoppingBag } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  X,
+  Plus,
+  Minus,
+  Trash2,
+  MessageCircle,
+  Truck,
+  ShoppingBag,
+  CheckCircle2,
+  Phone,
+} from "lucide-react";
 import { useStore } from "@/store/useStore";
+import { usePortalStore } from "@/store/usePortalStore";
 import { formatExactPrice, getCountry } from "@/lib/countries";
 import { UI_TEXT } from "@/lib/i18n";
-import { buildWhatsAppUrl } from "@/lib/seo";
+import { buildWhatsAppUrl, SHOP_PHONE_DISPLAY, SHOP_PHONE_TEL } from "@/lib/seo";
 
 export default function CartDrawer() {
+  const router = useRouter();
   const {
     lang,
     countryCode,
@@ -16,7 +29,10 @@ export default function CartDrawer() {
     setCartOpen,
     updateCartQty,
     removeFromCart,
+    clearCart,
   } = useStore();
+  const { currentUserId, users, createOrder } = usePortalStore();
+  const currentUser = users.find((u) => u.id === currentUserId);
 
   if (!cartOpen) return null;
 
@@ -28,6 +44,23 @@ export default function CartDrawer() {
   const thresholdOMR = country.freeShippingThresholdOMR;
   const remainingOMR = Math.max(0, thresholdOMR - subtotalOMR);
   const progressPct = Math.min(100, (subtotalOMR / thresholdOMR) * 100);
+
+  const handlePlaceOnlineOrder = () => {
+    setCartOpen(false);
+    if (!currentUser) {
+      router.push("/login?next=/dashboard&checkout=1");
+      return;
+    }
+    createOrder({
+      items: cart,
+      totalOMR: subtotalOMR,
+      countryCode,
+      shippingAddress: currentUser.address || "Sohar, Oman",
+      phone: currentUser.phone || "",
+    });
+    clearCart();
+    router.push("/dashboard?placed=1");
+  };
 
   const handleWhatsAppCheckout = () => {
     const lines = [
@@ -45,7 +78,7 @@ export default function CartDrawer() {
         )}${specs}`;
       }),
       ``,
-      `Estimated Subtotal: ${formatExactPrice(subtotalOMR, countryCode, "en")}`,
+      `Estimated Subtotal: ${formatExactPrice(subtotalOMR, countryCode, "en")} (approx., varies by fabric/measurements)`,
       `Delivery Estimate: ${country.shippingDaysEn}`,
     ];
     window.open(buildWhatsAppUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
@@ -207,7 +240,7 @@ export default function CartDrawer() {
           )}
         </div>
 
-        {/* Footer Totals & WhatsApp Checkout */}
+        {/* Footer Totals: Place Order Online + WhatsApp + Call */}
         {cart.length > 0 && (
           <div className="border-t border-sand-dark bg-sand/40 px-6 py-5">
             <div className="mb-1 flex items-center justify-between text-sm">
@@ -216,24 +249,46 @@ export default function CartDrawer() {
                 {formatExactPrice(subtotalOMR, countryCode, lang)}
               </span>
             </div>
-            <p className="mb-4 text-[11px] text-muted">
+            <p className="mb-3 text-[11px] text-muted">
               {country.flag} {lang === "ar" ? country.shippingDaysAr : country.shippingDaysEn}
             </p>
-            <button
-              type="button"
-              onClick={handleWhatsAppCheckout}
-              className="btn-luxury flex w-full items-center justify-center gap-2 bg-charcoal py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold hover:bg-obsidian"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span>{UI_TEXT.cart.whatsappCheckout[lang]}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setCartOpen(false)}
-              className="mt-2.5 w-full py-2 text-xs font-medium text-muted underline underline-offset-4 hover:text-charcoal"
-            >
-              {UI_TEXT.cart.continueShopping[lang]}
-            </button>
+
+            <div className="space-y-2">
+              <button
+                type="button"
+                id="cart-place-online-order"
+                onClick={handlePlaceOnlineOrder}
+                className="btn-luxury flex w-full items-center justify-center gap-2 bg-charcoal py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold hover:bg-obsidian"
+              >
+                <CheckCircle2 className="h-4 w-4" />
+                <span>
+                  {currentUser
+                    ? lang === "ar"
+                      ? "إتمام الطلب الآن"
+                      : "Place Online Order"
+                    : lang === "ar"
+                    ? "تسجيل الدخول وإتمام الطلب"
+                    : "Login & Place Online Order"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleWhatsAppCheckout}
+                className="flex w-full items-center justify-center gap-2 border border-charcoal/25 bg-ivory py-3 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:border-gold hover:bg-sand/60"
+              >
+                <MessageCircle className="h-4 w-4 text-gold-dark" />
+                <span>{UI_TEXT.cart.whatsappCheckout[lang]}</span>
+              </button>
+
+              <a
+                href={`tel:${SHOP_PHONE_TEL}`}
+                className="flex w-full items-center justify-center gap-1.5 pt-1 text-[11px] font-medium text-muted hover:text-gold-dark"
+              >
+                <Phone className="h-3.5 w-3.5 text-gold-dark" />
+                <span className="tabular-nums">{SHOP_PHONE_DISPLAY}</span>
+              </a>
+            </div>
           </div>
         )}
       </aside>

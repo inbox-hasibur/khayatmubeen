@@ -38,8 +38,8 @@ export const UI_TEXT = {
         ar: "توقيع الحرفية العُمانية الأصيلة",
       },
       subtitle: {
-        en: "Thirty-eight years serving generations across Sohar and Muscat. Now tailored bespoke for the GCC and the world.",
-        ar: "ثمانية وثلاثون عاماً في خدمة الأجيال بين صحار ومسقط، والآن بتفصيل مخصص للخليج والعالم.",
+        en: "Thirty-eight years serving generations from Sohar, Oman. Avg 10–15 OMR depending on fabric & measurements.",
+        ar: "ثمانية وثلاثون عاماً في خدمة الأجيال من صحار، عُمان. متوسط ١٠–١٥ ر.ع. حسب القماش والمقاس.",
       },
       ctaPrimary: { en: "Launch 3D Studio", ar: "ابدأ التفصيل ثلاثي الأبعاد" },
       ctaSecondary: { en: "Explore Collections", ar: "تصفح المجموعات" },

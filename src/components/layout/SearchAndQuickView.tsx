@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Search, X, Star, Box, ShoppingBag } from "lucide-react";
+import { Search, X, Star, Box, ShoppingBag, ArrowLeft, ZoomIn, Phone } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { PRODUCTS, REGIONAL_CUTS, FABRICS } from "@/lib/catalog";
 import { formatExactPrice } from "@/lib/countries";
 import { UI_TEXT } from "@/lib/i18n";
+import { SHOP_PHONE_DISPLAY, SHOP_PHONE_TEL } from "@/lib/seo";
 
 export default function SearchAndQuickView() {
   const {
@@ -16,6 +17,7 @@ export default function SearchAndQuickView() {
     setSearchOpen,
     quickViewProductId,
     setQuickViewProductId,
+    openImageViewer,
     addToCart,
   } = useStore();
 
@@ -51,7 +53,7 @@ export default function SearchAndQuickView() {
     <>
       {/* Search Modal */}
       {searchOpen && (
-        <div className="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 p-4 pt-20 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 p-4 pt-16 backdrop-blur-sm">
           <div className="relative w-full max-w-2xl overflow-hidden rounded-xl bg-ivory shadow-2xl">
             <div className="flex items-center border-b border-sand-dark px-5 py-4">
               <Search className="me-3 h-5 w-5 text-gold-dark" />
@@ -74,9 +76,8 @@ export default function SearchAndQuickView() {
             </div>
 
             <div className="max-h-[65vh] overflow-y-auto p-5">
-              {/* Quick regional chips */}
               <div className="mb-5 flex flex-wrap gap-2">
-                {REGIONAL_CUTS.slice(0, 6).map((cut) => (
+                {REGIONAL_CUTS.slice(0, 7).map((cut) => (
                   <Link
                     key={cut.id}
                     href={`/customize?cut=${cut.id}`}
@@ -140,34 +141,64 @@ export default function SearchAndQuickView() {
         </div>
       )}
 
-      {/* Product Quick View Modal */}
+      {/* Mobile-Responsive Product Quick View Modal with Top-Left Back Button */}
       {activeProduct && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm">
-          <div className="relative grid w-full max-w-3xl overflow-hidden rounded-xl bg-ivory shadow-2xl md:grid-cols-2">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-0 backdrop-blur-sm sm:p-4">
+          <div className="relative flex h-[100dvh] w-full flex-col overflow-y-auto bg-ivory shadow-2xl sm:h-auto sm:max-h-[92vh] sm:max-w-3xl sm:rounded-xl md:grid md:grid-cols-2">
+            {/* Persistent Top-Left Back Button (always visible on mobile & desktop!) */}
+            <button
+              type="button"
+              id="quickview-back-btn"
+              onClick={() => setQuickViewProductId(null)}
+              className="fixed start-3 top-3 z-30 inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-ivory/95 px-3.5 py-1.5 text-xs font-semibold text-charcoal shadow-md backdrop-blur-sm transition hover:border-gold hover:text-gold-dark sm:absolute"
+            >
+              <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
+              <span>{lang === "ar" ? "رجوع" : "Back"}</span>
+            </button>
+
             <button
               type="button"
               aria-label="Close Quick View"
               onClick={() => setQuickViewProductId(null)}
-              className="absolute end-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-ivory/90 text-charcoal shadow hover:text-gold"
+              className="fixed end-3 top-3 z-30 flex h-8 w-8 items-center justify-center rounded-full bg-ivory/95 text-charcoal shadow-md hover:text-gold sm:absolute"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="aspect-[3/4] bg-sand md:aspect-auto">
+            {/* Image Preview (Tap zoom icon to open Full-Screen Zoom Viewer) */}
+            <div className="relative h-[44dvh] shrink-0 bg-sand md:h-auto">
               <img
                 src={activeProduct.image}
                 alt={activeProduct.nameEn}
-                className="h-full w-full object-cover"
+                onClick={() =>
+                  openImageViewer(
+                    activeProduct.image,
+                    lang === "ar" ? activeProduct.nameAr : activeProduct.nameEn
+                  )
+                }
+                className="h-full w-full cursor-zoom-in object-cover object-top"
               />
+              <button
+                type="button"
+                onClick={() =>
+                  openImageViewer(
+                    activeProduct.image,
+                    lang === "ar" ? activeProduct.nameAr : activeProduct.nameEn
+                  )
+                }
+                className="absolute bottom-3 end-3 inline-flex items-center gap-1.5 rounded-full bg-charcoal/85 px-3 py-1.5 text-[11px] font-medium text-gold backdrop-blur-sm"
+              >
+                <ZoomIn className="h-3.5 w-3.5" />
+                <span>{lang === "ar" ? "تكبير الصورة" : "Zoom Fullscreen"}</span>
+              </button>
             </div>
 
-            <div className="flex flex-col p-6 md:p-8">
+            <div className="flex flex-1 flex-col p-5 sm:p-7">
               <div className="flex items-center gap-2 text-xs text-gold-dark">
                 <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                 <span className="font-semibold">{activeProduct.rating.toFixed(1)}</span>
                 <span className="text-muted">
-                  ({activeProduct.reviewsCount}{" "}
-                  {lang === "ar" ? "تقييم" : "reviews"})
+                  ({activeProduct.reviewsCount} {lang === "ar" ? "تقييم" : "reviews"})
                 </span>
               </div>
 
@@ -175,16 +206,21 @@ export default function SearchAndQuickView() {
                 {lang === "ar" ? activeProduct.nameAr : activeProduct.nameEn}
               </h3>
 
-              <p className="mt-2 text-lg font-semibold tabular-nums text-gold-dark">
+              <p className="mt-1.5 text-lg font-semibold tabular-nums text-gold-dark">
                 {formatExactPrice(activeProduct.priceOMR, countryCode, lang)}
               </p>
+              <p className="text-[11px] text-muted">
+                {lang === "ar"
+                  ? "السعر تقريبي ويتغير حسب نوع القماش والمقاسات."
+                  : "Approx. price — varies slightly by fabric & measurements."}
+              </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-muted">
+              <p className="mt-3 text-sm leading-relaxed text-ink/85">
                 {lang === "ar" ? activeProduct.descriptionAr : activeProduct.descriptionEn}
               </p>
 
               {/* Size Picker */}
-              <div className="mt-6">
+              <div className="mt-5">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-charcoal">
                   {lang === "ar" ? "اختر المقاس" : "Select Size"}
                 </p>
@@ -206,7 +242,7 @@ export default function SearchAndQuickView() {
                 </div>
               </div>
 
-              <div className="mt-auto space-y-2.5 pt-8">
+              <div className="mt-auto space-y-2.5 pt-6">
                 <button
                   type="button"
                   onClick={() => {
@@ -245,6 +281,17 @@ export default function SearchAndQuickView() {
                     </span>
                   </Link>
                 )}
+
+                <a
+                  href={`tel:${SHOP_PHONE_TEL}`}
+                  className="flex w-full items-center justify-center gap-2 py-2 text-xs font-medium text-muted hover:text-gold-dark"
+                >
+                  <Phone className="h-3.5 w-3.5 text-gold-dark" />
+                  <span className="tabular-nums">
+                    {lang === "ar" ? "اتصل بالخياط: " : "Call Tailor: "}
+                    {SHOP_PHONE_DISPLAY}
+                  </span>
+                </a>
               </div>
             </div>
           </div>

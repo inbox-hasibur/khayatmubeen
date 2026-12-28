@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MapPin, Phone, Clock, Check, Globe, ChevronDown, ArrowRight } from "lucide-react";
+import { MapPin, Phone, MessageCircle, Check, Globe, ChevronDown, ArrowRight, Shield } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { COUNTRIES, getCountry, CountryCode } from "@/lib/countries";
 import { UI_TEXT } from "@/lib/i18n";
-import { buildWhatsAppUrl } from "@/lib/seo";
+import { buildWhatsAppUrl, SHOP_PHONE_DISPLAY, SHOP_PHONE_TEL } from "@/lib/seo";
 
 export default function SiteFooter() {
   const { lang, setLang, countryCode, setCountry } = useStore();
@@ -23,7 +23,7 @@ export default function SiteFooter() {
   };
 
   return (
-    <footer className="bg-charcoal text-sand">
+    <footer className="bg-charcoal pb-20 text-sand lg:pb-0">
       {/* Newsletter Band */}
       <div className="border-b border-white/10">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-14 md:grid-cols-2 md:items-center md:px-8">
@@ -76,127 +76,93 @@ export default function SiteFooter() {
         {/* Brand Column */}
         <div className="space-y-4">
           <div>
-            <p className="font-display text-2xl font-semibold tracking-[0.2em] text-ivory">
-              {lang === "ar" ? "خياط مبين" : "MOBIN"}
+            <p className="font-arabicDisplay text-2xl font-bold text-ivory">
+              خياط مبين
             </p>
-            <p className="mt-1 text-xs tracking-[0.24em] text-gold">
-              {lang === "ar" ? "خياط مبين • صحار" : "خياط مبين • GENTS TAILOR"}
+            <p className="mt-0.5 text-xs tracking-[0.22em] text-gold">
+              MOBIN GENTS TAILOR
             </p>
           </div>
           <p className="text-xs leading-relaxed text-sand/70">
             {lang === "ar"
-              ? "دار خياطة عُمانية عريقة تأسست عام ١٩٨٨ في صحار. نقدم تفصيل الدشداشة العُمانية الرسمية وكافة القصات الخليجية مع الشحن الدولي السريع."
-              : "A heritage Omani gents tailoring house established in Sohar in 1988. Serving generations with bespoke Omani, Emirati, Qatari, Saudi, Kuwaiti, and Bahraini tailoring."}
+              ? "دار خياطة عُمانية عريقة تأسست عام ١٩٨٨ في صحار. نقدم تفصيل الدشداشة العُمانية وكافة القصات الخليجية بمتوسط ١٠–١٥ ر.ع. (يتغير حسب القماش والمقاس)."
+              : "A heritage Omani gents tailoring house established in Sohar in 1988. Average bespoke pricing 10–15 OMR (varies by fabric & measurements)."}
           </p>
-          <a
-            href={buildWhatsAppUrl(
-              "Hello Mobin Gents Tailor (خياط مبين), I would like to inquire about custom tailoring."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-medium text-gold transition hover:text-gold-light"
-          >
-            <Phone className="h-3.5 w-3.5" />
-            <span>{lang === "ar" ? "واتساب الاستشارة المباشرة" : "WhatsApp Master Tailor"}</span>
-          </a>
+          <div className="flex flex-col gap-2 pt-1">
+            <a
+              href={`tel:${SHOP_PHONE_TEL}`}
+              className="inline-flex items-center gap-2 text-xs font-semibold text-ivory transition hover:text-gold"
+            >
+              <Phone className="h-3.5 w-3.5 text-gold" />
+              <span className="tabular-nums">{SHOP_PHONE_DISPLAY}</span>
+            </a>
+            <a
+              href={buildWhatsAppUrl(
+                "Hello Mobin Gents Tailor (خياط مبين), I would like to inquire about custom tailoring."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-medium text-gold transition hover:text-gold-light"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              <span>{lang === "ar" ? "واتساب الاستشارة المباشرة" : "WhatsApp Master Tailor"}</span>
+            </a>
+          </div>
         </div>
 
-        {/* Collections Column */}
+        {/* Regional Categories Column */}
         <div>
           <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-            {lang === "ar" ? "المجموعات والتفصيل" : "Collections & Studio"}
+            {lang === "ar" ? "التصاميم الخليجية" : "Regional Styles"}
           </h3>
           <ul className="space-y-2.5 text-xs text-sand/75">
+            <li><Link href="/customize?cut=omani-classic" className="hover:text-gold">{lang === "ar" ? "الدشداشة العُمانية" : "Omani Dishdasha"}</Link></li>
+            <li><Link href="/customize?cut=emirati" className="hover:text-gold">{lang === "ar" ? "الكندورة الإماراتية" : "Emirati Kandura"}</Link></li>
+            <li><Link href="/customize?cut=saudi" className="hover:text-gold">{lang === "ar" ? "الثوب السعودي" : "Saudi Royal Thobe"}</Link></li>
+            <li><Link href="/customize?cut=qatari" className="hover:text-gold">{lang === "ar" ? "الثوب القطري" : "Qatari Executive Thobe"}</Link></li>
+            <li><Link href="/customize?cut=kuwaiti-gov" className="hover:text-gold">{lang === "ar" ? "الكويتي الرسمي (ياقة قميص)" : "Kuwaiti Gov Shirt Collar"}</Link></li>
+            <li><Link href="/customize?cut=bahraini-abboodi" className="hover:text-gold">{lang === "ar" ? "عبودي / بحريني" : "Abboodi / Bahraini"}</Link></li>
+          </ul>
+        </div>
+
+        {/* House & Portal Links */}
+        <div>
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            {lang === "ar" ? "الدار وبوابة الحسابات" : "House & Portals"}
+          </h3>
+          <ul className="space-y-2.5 text-xs text-sand/75">
+            <li><Link href="/customize" className="hover:text-gold">{UI_TEXT.nav.studio[lang]}</Link></li>
+            <li><Link href="/fabrics" className="hover:text-gold">{UI_TEXT.nav.fabrics[lang]}</Link></li>
+            <li><Link href="/heritage" className="hover:text-gold">{UI_TEXT.nav.heritage[lang]}</Link></li>
+            <li><Link href="/login?role=customer" className="hover:text-gold">{lang === "ar" ? "حساب العميل والطلبات" : "Customer Portal & Orders"}</Link></li>
+            <li><Link href="/login?role=tailor" className="hover:text-gold">{lang === "ar" ? "بوابة الخياطين" : "Tailor Portal"}</Link></li>
             <li>
-              <Link href="/customize" className="hover:text-gold">
-                {UI_TEXT.nav.studio[lang]}
-              </Link>
-            </li>
-            <li>
-              <Link href="/customize?cut=omani-gov" className="hover:text-gold">
-                {lang === "ar"
-                  ? "الدشداشة العُمانية الرسمية"
-                  : "Omani Government Standard"}
-              </Link>
-            </li>
-            <li>
-              <Link href="/customize?cut=emirati" className="hover:text-gold">
-                {lang === "ar" ? "الكندورة الإماراتية" : "Emirati Kandura"}
-              </Link>
-            </li>
-            <li>
-              <Link href="/customize?cut=qatari" className="hover:text-gold">
-                {lang === "ar" ? "الثوب القطري" : "Qatari Executive Thobe"}
-              </Link>
-            </li>
-            <li>
-              <Link href="/customize?cut=saudi" className="hover:text-gold">
-                {lang === "ar" ? "الثوب السعودي" : "Saudi Royal Thobe"}
-              </Link>
-            </li>
-            <li>
-              <Link href="/fabrics" className="hover:text-gold">
-                {UI_TEXT.nav.fabrics[lang]}
+              <Link href="/login?role=admin" className="inline-flex items-center gap-1.5 text-gold hover:text-gold-light">
+                <Shield className="h-3 w-3" />
+                <span>{lang === "ar" ? "دخول الإدارة" : "Admin Login"}</span>
               </Link>
             </li>
           </ul>
         </div>
 
-        {/* Heritage & Policies Column */}
+        {/* Sohar Flagship ONLY (no opening hours, no Muscat branch) */}
         <div>
           <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-            {lang === "ar" ? "الدار والخدمات" : "House & Concierge"}
-          </h3>
-          <ul className="space-y-2.5 text-xs text-sand/75">
-            <li>
-              <Link href="/heritage" className="hover:text-gold">
-                {UI_TEXT.nav.heritage[lang]}
-              </Link>
-            </li>
-            <li>
-              <Link href="/collections?category=ready-to-wear" className="hover:text-gold">
-                {UI_TEXT.nav.readyToWear[lang]}
-              </Link>
-            </li>
-            <li>
-              <Link href="/collections?category=kids" className="hover:text-gold">
-                {lang === "ar" ? "مجموعة الأطفال" : "Kids Dishdasha"}
-              </Link>
-            </li>
-            <li>
-              <Link href="/#faq" className="hover:text-gold">
-                {lang === "ar" ? "دليل القصات والأسئلة" : "GCC Style Guide & FAQ"}
-              </Link>
-            </li>
-            <li>
-              <Link href="/heritage#showrooms" className="hover:text-gold">
-                {lang === "ar" ? "الشحن الدولي والتعديلات" : "Shipping & Free Alterations"}
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Showroom Column */}
-        <div>
-          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-            {lang === "ar" ? "المعرض الرئيسي" : "Flagship Atelier"}
+            {lang === "ar" ? "موقعنا الرئيسي" : "Flagship Location"}
           </h3>
           <ul className="space-y-3 text-xs leading-relaxed text-sand/75">
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <span>
                 {lang === "ar"
-                  ? "السوق المركزي، صحار، شمال الباطنة، سلطنة عُمان — خدمة قياس منزلية في صحار ومسقط"
-                  : "Central Souq District, Sohar, Al Batinah North, Sultanate of Oman — Home fittings in Sohar & Muscat"}
+                  ? "السوق المركزي، صحار، شمال الباطنة، سلطنة عُمان (فرع صحار فقط حالياً مع شحن دولي)"
+                  : "Central Souq District, Sohar, Al Batinah North, Sultanate of Oman (Sohar flagship only — worldwide shipping)"}
               </span>
             </li>
-            <li className="flex items-start gap-2.5">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <span>
-                {lang === "ar"
-                  ? "السبت–الخميس: ٩:٠٠ ص – ١٠:٠٠ م | الجمعة: ٤:٠٠ م – ١٠:٠٠ م"
-                  : "Sat–Thu: 9:00 AM – 10:00 PM | Fri: 4:00 PM – 10:00 PM"}
-              </span>
+            <li className="text-[11px] text-sand/60">
+              {lang === "ar"
+                ? "للاستفسار أو تأكيد المقاس، اتصل بنا مباشرة أو تواصل عبر واتساب في أي وقت."
+                : "Call or WhatsApp our Sohar tailors directly anytime for custom orders, urgent fittings, or measurements."}
             </li>
           </ul>
 
@@ -218,7 +184,6 @@ export default function SiteFooter() {
       <div className="border-t border-white/10 bg-obsidian">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-4 py-5 md:flex-row md:px-8">
           <div className="flex flex-wrap items-center justify-center gap-3">
-            {/* Country / Currency Select matching Al Telal footer */}
             <div className="relative flex items-center">
               <Globe className="pointer-events-none absolute start-3 h-3.5 w-3.5 text-gold" />
               <select
@@ -238,7 +203,6 @@ export default function SiteFooter() {
               <ChevronDown className="pointer-events-none absolute end-3 h-3.5 w-3.5 text-sand/60" />
             </div>
 
-            {/* Footer Language Select */}
             <div className="relative flex items-center">
               <select
                 id="footer-lang-selector"

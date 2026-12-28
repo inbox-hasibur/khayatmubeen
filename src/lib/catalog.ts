@@ -5,6 +5,7 @@ export type RegionalCutId =
   | "saudi"
   | "qatari"
   | "kuwaiti-classic"
+  | "kuwaiti-gov"
   | "kuwaiti-contrast"
   | "bahraini-abboodi";
 
@@ -14,8 +15,15 @@ export type CollarStyle =
   | "saudi-mandarin-double"
   | "qatari-folded-shirt"
   | "kuwaiti-mandarin"
+  | "kuwaiti-shirt-collar"
   | "kuwaiti-contrast-piped"
   | "bahraini-notched";
+
+export type CollarGapShape = "none" | "v-notch" | "sharp-box";
+
+export type CollarButtonCount = 0 | 1 | 2;
+
+export type LowerDrapeStyle = "classic-straight" | "emirati-flow";
 
 export type PlacketStyle =
   | "omani-embroidered"
@@ -61,9 +69,13 @@ export interface RegionalCut {
   isGovStandard?: boolean;
   govNoteEn?: string;
   govNoteAr?: string;
+  /** Base stitching + standard cut price in OMR (total varies with fabric & measurements, avg 10–15 OMR) */
   basePriceOMR: number;
   image: string;
   defaultCollar: CollarStyle;
+  defaultGapShape: CollarGapShape;
+  defaultCollarButtons: CollarButtonCount;
+  defaultLowerDrape: LowerDrapeStyle;
   defaultPlacket: PlacketStyle;
   defaultButton: ButtonMaterial;
   defaultCuff: CuffStyle;
@@ -86,29 +98,32 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     nameAr: "الدشداشة العُمانية الكلاسيكية",
     shortNameEn: "Omani Classic",
     shortNameAr: "عُماني كلاسيكي",
-    originEn: "Sohar & Muscat, Oman",
-    originAr: "صحار ومسقط، عُمان",
+    originEn: "Sohar, Oman",
+    originAr: "صحار، سلطنة عُمان",
     taglineEn: "Signature Furakha Tassel & Hand Embroidery",
     taglineAr: "الفراخة العُمانية والتطريز اليدوي الأصيل",
     descriptionEn:
-      "Our house signature since 1988. Collarless round neckline bordered with fine geometric embroidery, vertical chest placket, embroidered cuff edges, and the unmistakable side-mounted Omani Furakha tassel.",
+      "Our Sohar house signature since 1988. Collarless round neckline bordered with fine geometric Sanjaf embroidery, vertical chest placket, embroidered cuff edges, and the unmistakable right-side Omani Furakha tassel.",
     descriptionAr:
-      "توقيع دار خياط مبين منذ عام ١٩٨٨. ياقة دائرية بدون قبة محاطة بتطريز هندسي دقيق مع جيب صدري مطرز وفراخة عُمانية جانبية أنيقة.",
+      "توقيع دار خياط مبين في صحار منذ ١٩٨٨. ياقة دائرية بدون قبة محاطة بتطريز سنجاف هندسي مع جيب صدري مطرز وفراخة عُمانية جانبية أنيقة.",
     specRulesEn: [
       "Collarless round neckline with geometric Sanjaf border",
       "Side-mounted braided Furakha tassel (right chest)",
       "Embroidered vertical placket & matching sleeve cuffs",
-      "Two concealed side pockets + optional coin slot",
+      "Approx. 10–14 OMR total depending on fabric & measurements",
     ],
     specRulesAr: [
       "ياقة دائرية بدون قبة مع تطريز سنجاف هندسي",
       "فراخة عُمانية مجدولة على الجهة اليمنى للصدر",
       "تطريز عمودي للصدر وأطراف أكمام متناسقة",
-      "جيبان جانبيان مخفيان مع خيار جيب صغير",
+      "السعر التقريبي ١٠–١٤ ر.ع. حسب القماش والمقاسات",
     ],
-    basePriceOMR: 18,
+    basePriceOMR: 7.5,
     image: "/images/style-omani.jpg",
     defaultCollar: "omani-round-embroidered",
+    defaultGapShape: "none",
+    defaultCollarButtons: 0,
+    defaultLowerDrape: "classic-straight",
     defaultPlacket: "omani-embroidered",
     defaultButton: "pearl",
     defaultCuff: "omani-embroidered",
@@ -127,17 +142,17 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     shortNameAr: "عُماني رسمي",
     originEn: "Sultanate of Oman Protocol",
     originAr: "المواصفات الرسمية لسلطنة عُمان",
-    taglineEn: "Ministry & Royal Court Dress-Code Compliant",
+    taglineEn: "Ministry & Official Dress-Code Compliant",
     taglineAr: "مطابقة لمعايير الوزارات والجهات الرسمية",
     descriptionEn:
-      "Engineered to meet official Omani government, royal court, and executive workplace regulations. Strictly pure white or approved muted ivory with tonal white-on-white or hairline gold embroidery and traditional side Furakha.",
+      "Tailored strictly for Omani ministries, official workplaces, and royal protocol. Crisp approved white or muted ivory shade with tonal white-on-white or hairline embroidery and regulation side Furakha tassel.",
     descriptionAr:
       "مصممة بدقة لتطابق لوائح اللباس الرسمي في الوزارات والمؤسسات الحكومية العُمانية. ألوان بيضاء أو عاجية معتمدة وتطريز رسمي هادئ مطابق للمعايير.",
     specRulesEn: [
       "Strictly approved crisp white or ivory official shades",
-      "Tonal white-on-white or restrained narrow border stitching",
+      "Tonal white-on-white or narrow official border stitching",
       "Exact regulation Furakha tassel length & placement",
-      "Relaxed executive drape suitable for Mussar & Khanjar",
+      "Balanced relaxed drape tailored for Mussar & Khanjar",
     ],
     specRulesAr: [
       "درجات الأبيض والعاجي المعتمدة رسمياً فقط",
@@ -148,9 +163,12 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     isGovStandard: true,
     govNoteEn: "Compliant with Oman Ministry & Official Protocol specifications.",
     govNoteAr: "مطابقة لاشتراطات الوزارات والبروتوكول الرسمي في سلطنة عُمان.",
-    basePriceOMR: 20,
+    basePriceOMR: 8,
     image: "/images/hero-omani.jpg",
     defaultCollar: "omani-round-embroidered",
+    defaultGapShape: "none",
+    defaultCollarButtons: 0,
+    defaultLowerDrape: "classic-straight",
     defaultPlacket: "omani-embroidered",
     defaultButton: "hidden-snap",
     defaultCuff: "omani-embroidered",
@@ -187,9 +205,12 @@ export const REGIONAL_CUTS: RegionalCut[] = [
       "خياطة صدرية ناعمة وأزرار كبس مخفية",
       "أكمام مستقيمة واسعة بدون أساور",
     ],
-    basePriceOMR: 19,
+    basePriceOMR: 7.5,
     image: "/images/style-emirati.jpg",
     defaultCollar: "emirati-collarless",
+    defaultGapShape: "none",
+    defaultCollarButtons: 0,
+    defaultLowerDrape: "emirati-flow",
     defaultPlacket: "emirati-minimal",
     defaultButton: "hidden-snap",
     defaultCuff: "open-straight",
@@ -208,27 +229,30 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     shortNameAr: "سعودي",
     originEn: "Riyadh & Jeddah Tailoring",
     originAr: "تفصيل الرياض وجدة",
-    taglineEn: "Double-Snap Mandarin Collar & Chest Straps",
-    taglineAr: "ياقة بكبسين عموديين وأحزمة صدرية معدنية",
+    taglineEn: "Double-Snap Collar & Chest Straps",
+    taglineAr: "ياقة بزرّين عموديين وأحزمة صدرية معدنية",
     descriptionEn:
-      "Crisp architectural tailoring recognized across the Kingdom: structured mandarin band collar with double vertical snap fasteners, clean placket accented by two horizontal chest strap tabs, and crisp buttoned shirt cuffs.",
+      "Crisp architectural tailoring recognized across the Kingdom: structured mandarin band collar identified by two vertical snap buttons, dual horizontal chest strap tabs, and crisp buttoned barrel shirt cuffs.",
     descriptionAr:
       "تصميم معماري أنيق بياقة صينية متماسكة بكبسين عموديين، ومرد أمامي مزين بحزامين أفقيين بأزرار مربعة فاخرة مع أساور قميص أنيقة.",
     specRulesEn: [
-      "Structured band collar with double vertical snaps",
+      "Structured band collar with 2 vertical snaps (switchable to 1)",
       "Two signature horizontal chest strap tabs with metal studs",
       "Crisp buttoned barrel shirt cuffs (cufflink compatible)",
-      "Structured left chest pocket & clean side seams",
+      "Structured left chest pocket & sharp shoulder seams",
     ],
     specRulesAr: [
-      "ياقة متماسكة بكبسين عموديين",
+      "ياقة متماسكة بزرّين عموديين (مع خيار زر واحد)",
       "حزامان أفقيان على الصدر بأزرار معدنية مربعة",
       "أساور أكمام رسمية قابلة للأزرار المعدنية",
       "جيب صدري أيسر متقن وقصة جانبية مستقيمة",
     ],
-    basePriceOMR: 21,
+    basePriceOMR: 8.5,
     image: "/images/style-saudi.jpg",
     defaultCollar: "saudi-mandarin-double",
+    defaultGapShape: "none",
+    defaultCollarButtons: 2,
+    defaultLowerDrape: "classic-straight",
     defaultPlacket: "saudi-strapped",
     defaultButton: "brushed-silver",
     defaultCuff: "saudi-barrel",
@@ -250,24 +274,27 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     taglineEn: "Tall Stiff Folded Collar & Pointed Placket",
     taglineAr: "ياقة مطوية رسمية ومرد طويل مدبب الطرف",
     descriptionEn:
-      "Distinguished by its crisp, stiff folded pointed shirt collar and long concealed covered placket ending in a sharp triangular point. Favored by diplomats and executives for its unmistakable poised drape.",
+      "Distinguished by its crisp, tall folded pointed shirt collar and long concealed covered placket ending in a sharp triangular tip. Favored by diplomats and executives for its unmistakable poised drape.",
     descriptionAr:
       "يتميز بياقة قميص مطوية متماسكة ومرد أمامي طويل مخفي ينتهي بطرف مثلث حاد. خيار الدبلوماسيين ورجال الأعمال لإطلالة رسمية مهيبة.",
     specRulesEn: [
       "Tall stiff folded pointed shirt collar",
       "Long concealed placket terminating in a crisp point",
       "Tailored square-corner shirt cuffs (cufflink ready)",
-      "Precision pressed crisp drape & chest pocket",
+      "Single collar button closure & left chest pocket",
     ],
     specRulesAr: [
       "ياقة قميص مطوية متماسكة وحادة الزوايا",
       "مرد طويل مخفي ينتهي بطرف مثلثي أنيق",
       "أساور مفصلة جاهزة لأزرار الكم الفاخرة",
-      "انسيابية مكوية بدقة وجيب صدري أنيق",
+      "إغلاق زر واحد بالياقة وجيب صدري أنيق",
     ],
-    basePriceOMR: 21,
+    basePriceOMR: 8.5,
     image: "/images/style-qatari.jpg",
     defaultCollar: "qatari-folded-shirt",
+    defaultGapShape: "none",
+    defaultCollarButtons: 1,
+    defaultLowerDrape: "classic-straight",
     defaultPlacket: "qatari-pointed",
     defaultButton: "pearl",
     defaultCuff: "qatari-tailored",
@@ -288,24 +315,27 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     taglineEn: "Wide Concealed Placket & Effortless Straight Fit",
     taglineAr: "ياقة ناعمة ومرد عريض مخفي وقصة مريحة",
     descriptionEn:
-      "Refined understated Gulf tailoring with a flat solid mandarin collar, wide concealed central placket, left chest pocket, and straight open sleeves cut for supreme daily elegance in warm and cool seasons.",
+      "Refined understated Gulf tailoring with a flat solid mandarin collar (1-button identifier), wide concealed central placket, left chest pocket, and straight open sleeves cut for supreme daily elegance.",
     descriptionAr:
-      "أناقة خليجية هادئة بياقة صينية مسطحة ومرد أمامي عريض مخفي وأكمام مستقيمة مفتوحة، مثالية للاستخدام اليومي والمناسبات الرسمية.",
+      "أناقة خليجية هادئة بياقة صينية مسطحة بزر واحد ومرد أمامي عريض مخفي وأكمام مستقيمة مفتوحة، مثالية للاستخدام اليومي والمناسبات الرسمية.",
     specRulesEn: [
-      "Flat solid mandarin band collar with single concealed button",
+      "Flat solid mandarin band collar (1 or 2 buttons selectable)",
       "Wide clean concealed central placket",
       "Classic left chest pocket with rounded lower corners",
       "Wide straight open cuffless sleeves",
     ],
     specRulesAr: [
-      "ياقة صينية مسطحة بزر علوي أنيق",
+      "ياقة صينية مسطحة (زر واحد أو زرّين حسب الطلب)",
       "مرد أمامي عريض مخفي",
       "جيب صدري أيسر بزوايا سفلية دائرية",
       "أكمام مستقيمة واسعة بدون أساور",
     ],
-    basePriceOMR: 19,
+    basePriceOMR: 7.5,
     image: "/images/style-kuwaiti.jpg",
     defaultCollar: "kuwaiti-mandarin",
+    defaultGapShape: "none",
+    defaultCollarButtons: 1,
+    defaultLowerDrape: "classic-straight",
     defaultPlacket: "kuwaiti-concealed",
     defaultButton: "matte-black",
     defaultCuff: "open-straight",
@@ -316,6 +346,50 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     defaultEmbroideryColor: "#9E8F7E",
   },
   {
+    id: "kuwaiti-gov",
+    nameEn: "Kuwaiti Government Standard",
+    nameAr: "الدشداشة الكويتية الرسمية (ياقة قميص)",
+    shortNameEn: "Kuwaiti Official",
+    shortNameAr: "كويتي رسمي",
+    originEn: "Kuwait Official Protocol",
+    originAr: "المواصفات الكويتية الرسمية",
+    taglineEn: "Structured Shirt-Style Collar & Crisp Cuffs",
+    taglineAr: "ياقة قميص رسمية متماسكة وأساور أنيقة",
+    descriptionEn:
+      "Built for formal Kuwaiti government and executive dress standards where the defining identifier is a structured shirt-style folded collar paired with a wide concealed placket and sharp tailored cuffs.",
+    descriptionAr:
+      "مصممة وفق المعايير الكويتية الرسمية حيث تتميز بياقة قميص مطوية متماسكة ومرد أمامي عريض مخفي مع أساور قميص أنيقة.",
+    isGovStandard: true,
+    govNoteEn: "Features the official Kuwaiti shirt-style folded collar specification.",
+    govNoteAr: "تعتمد ياقة القميص الرسمية المطابقة للذوق الكويتي الحكومي.",
+    specRulesEn: [
+      "Official structured shirt-style collar (Kuwaiti formal rule)",
+      "Wide concealed central placket with crisp pressing",
+      "1-button or 2-button neck closure selectable in Studio",
+      "Tailored shirt cuffs or open sleeve option",
+    ],
+    specRulesAr: [
+      "ياقة قميص مطوية متماسكة مطابقة للمعيار الكويتي الرسمي",
+      "مرد أمامي عريض مخفي بمكواة دقيقة",
+      "خيار زر واحد أو زرّين بالياقة في الاستوديو",
+      "أساور قميص مفصلة أو أكمام مستقيمة",
+    ],
+    basePriceOMR: 8.5,
+    image: "/images/style-kuwaiti.jpg",
+    defaultCollar: "kuwaiti-shirt-collar",
+    defaultGapShape: "none",
+    defaultCollarButtons: 1,
+    defaultLowerDrape: "classic-straight",
+    defaultPlacket: "kuwaiti-concealed",
+    defaultButton: "pearl",
+    defaultCuff: "qatari-tailored",
+    defaultPocket: "left-chest",
+    defaultColor: "#FFFFFF",
+    defaultTasselColor: "#FFFFFF",
+    defaultTrimColor: "#D1D5DB",
+    defaultEmbroideryColor: "#E5E7EB",
+  },
+  {
     id: "kuwaiti-contrast",
     nameEn: "Kuwaiti Contrast Trim Edition",
     nameAr: "الدشداشة الكويتية بحواف متباينة",
@@ -323,10 +397,10 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     shortNameAr: "كويتي عصري",
     originEn: "Contemporary Kuwaiti Cut",
     originAr: "التصميم الكويتي العصري",
-    taglineEn: "Signature Piped Collar, Exposed Buttons & Bar-Tack",
+    taglineEn: "Piped Collar, Exposed Buttons & Bar-Tack",
     taglineAr: "تحديد ياقة متباين وأزرار ظاهرة وشريط سفلي",
     descriptionEn:
-      "A sharp modern interpretation featuring precision matte contrast piping along the collar top edge and shirt cuffs, exposed tonal/contrast center buttons (1 collar + 3 chest), and a signature horizontal bar-tack finishing the placket.",
+      "Modern interpretation featuring precision matte contrast piping along the collar top edge and shirt cuffs, exposed tonal/contrast center buttons (1 collar + 3 chest), and a horizontal bar-tack finishing the placket.",
     descriptionAr:
       "لمسة عصرية دقيقة تتميز بحواف متباينة على أعلى الياقة والأساور مع أزرار ظاهرة أنيقة (زر بالياقة و٣ على الصدر) وشريط عرضي مميز أسفل المرد.",
     specRulesEn: [
@@ -341,9 +415,12 @@ export const REGIONAL_CUTS: RegionalCut[] = [
       "شريط عرضي متباين في نهاية المرد الأمامي",
       "أساور قميص بأزرار وحواف متباينة",
     ],
-    basePriceOMR: 22,
+    basePriceOMR: 9,
     image: "/images/style-kuwaiti-contrast.jpg",
     defaultCollar: "kuwaiti-contrast-piped",
+    defaultGapShape: "none",
+    defaultCollarButtons: 1,
+    defaultLowerDrape: "classic-straight",
     defaultPlacket: "kuwaiti-exposed-buttons",
     defaultButton: "matte-black",
     defaultCuff: "contrast-piped",
@@ -362,27 +439,30 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     shortNameAr: "عبودي / بحريني",
     originEn: "Manama Classic Cut",
     originAr: "التفصيل البحريني الأصيل",
-    taglineEn: "Open V-Notch Collar & Subtle Chevron Chest Yoke",
-    taglineAr: "ياقة بفتحة صغيرة وخياطة V ناعمة على الصدر",
+    taglineEn: "Open Collar Gap (V-Shape or Sharp Box) & Chevron Yoke",
+    taglineAr: "فتحة ياقة أمامية (V أو مربعة) وخياطة صدرية",
     descriptionEn:
-      "Beloved across Bahrain and Eastern GCC for its light, refined silhouette: narrow stand band collar with a delicate open V-notch at the throat, tonal stitched chevron V-yoke across the chest, and minimal small buttons.",
+      "The defining trait of the Abboodi / Bahraini thobe is the crisp open gap centered at the front of the stand collar—tailored either as a delicate V-notch or a sharp square box opening. Customers can pair this iconic collar with simple open or cuffed sleeves and optional Emirati-style flowing lower drape.",
     descriptionAr:
-      "يتميز ببساطة راقية وخفة فائقة؛ ياقة ضيقة بفتحة V صغيرة عند الرقبة مع خياطة صدرية على شكل حرف V وأزرار صغيرة ناعمة وأكمام مفتوحة.",
+      "الميزة الأساسية لثوب عبودي البحريني هي الفتحة المفتوحة في منتصف الياقة الواقفة (فراغ أمامي على شكل حرف V أو شكل مربع حاد). ويمكن دمجه مع أكمام مفتوحة أو أساور ومع قصة سفلية انسيابية.",
     specRulesEn: [
-      "Narrow notched stand collar with open throat V-notch",
+      "Defining open center collar gap: choose V-Shape or Sharp Box",
       "Subtle tonal chevron V-yoke stitching across upper chest",
       "Three minimal small buttons down slim concealed placket",
-      "Simple wide open cuffless sleeves",
+      "Pair with simple open/cuffed sleeves & optional Emirati flow",
     ],
     specRulesAr: [
-      "ياقة واقفة ضيقة مع فتحة V أمامية ناعمة",
-      "تطريز أو خياطة صدرية ناعمة بشكل V",
+      "فتحة الياقة الأمامية المميزة: اختيار شكل V أو مربع حاد",
+      "خياطة صدرية ناعمة على شكل حرف V",
       "٣ أزرار صغيرة أنيقة على مرد رفيع",
-      "أكمام مستقيمة مفتوحة بدون أساور",
+      "إمكانية دمجها مع أكمام مفتوحة أو أساور وقصة انسيابية",
     ],
-    basePriceOMR: 18.5,
+    basePriceOMR: 7,
     image: "/images/style-bahraini.jpg",
     defaultCollar: "bahraini-notched",
+    defaultGapShape: "v-notch",
+    defaultCollarButtons: 0,
+    defaultLowerDrape: "classic-straight",
     defaultPlacket: "bahraini-slim-buttons",
     defaultButton: "pearl",
     defaultCuff: "open-straight",
@@ -421,6 +501,36 @@ export interface FabricOption {
 
 export const FABRICS: FabricOption[] = [
   {
+    id: "japanese-zenith-twill",
+    nameEn: "Everyday Zenith Matte Cotton",
+    nameAr: "زينيث الياباني المات (اقتصادي يومي)",
+    originEn: "Tokyo, Japan",
+    originAr: "طوكيو، اليابان",
+    originKey: "Japan",
+    season: "all-season",
+    gsm: 165,
+    compositionEn: "100% Anti-Static Micro Twill",
+    compositionAr: "١٠٠٪ تويل دقيق مضاد للكهرباء الساكنة",
+    weave: "twill",
+    descriptionEn:
+      "Our best-value everyday fabric (total ~8.5–10 OMR). Zero static cling, wrinkle-resistant matte sheen, and balanced all-year weight.",
+    descriptionAr:
+      "خيار يومي اقتصادي ممتاز (إجمالي تقريبي ٨.٥–١٠ ر.ع.). ثبات مثالي ومقاومة للتجعد طوال العام.",
+    priceDeltaOMR: 1.5,
+    roughness: 0.64,
+    metalness: 0.02,
+    sheen: 0.28,
+    bumpScale: 0.028,
+    badgeEn: "Value Pick",
+    badgeAr: "الأكثر توفيراً",
+    swatches: [
+      { nameEn: "Crisp Snow", nameAr: "أبيض ثلجي", hex: "#F9F9F9" },
+      { nameEn: "Desert Linen", nameAr: "بيج صحراوي", hex: "#D6C9B4" },
+      { nameEn: "Pearl Grey", nameAr: "رمادي لؤلؤي", hex: "#C2C6C9" },
+      { nameEn: "Mocha Shadow", nameAr: "موكا داكن", hex: "#544A42" },
+    ],
+  },
+  {
     id: "toyobo-super-white",
     nameEn: "Japanese Toyobo Royal Silk-Touch",
     nameAr: "تويوبو الياباني الملكي (لمسة حريرية)",
@@ -433,10 +543,10 @@ export const FABRICS: FabricOption[] = [
     compositionAr: "١٠٠٪ قطن ياباني عالي الالتواء مضاد للتجعد",
     weave: "toyobo",
     descriptionEn:
-      "The gold standard of Gulf summers. Featherlight cool-touch drape, exceptional opacity, crisp crease recovery, and effortless breathable comfort in 45°C Sohar heat.",
+      "The Sohar customer favorite (total ~11–13 OMR). Featherlight cool-touch drape, exceptional opacity, and breathable comfort in 45°C summer heat.",
     descriptionAr:
-      "المعيار الذهبي لصيف الخليج. خفة فائقة وبرودة عند اللمس مع مقاومة عالية للتجعد وثبات في القصة.",
-    priceDeltaOMR: 6,
+      "المفضل لدى عملائنا في صحار (إجمالي تقريبي ١١–١٣ ر.ع.). خفة فائقة وبرودة عند اللمس ومقاومة للتجعد.",
+    priceDeltaOMR: 3.5,
     roughness: 0.56,
     metalness: 0.04,
     sheen: 0.42,
@@ -448,67 +558,6 @@ export const FABRICS: FabricOption[] = [
       { nameEn: "Warm Pearl Ivory", nameAr: "عاجي لؤلؤي", hex: "#F7F4EC" },
       { nameEn: "Soft Cream", nameAr: "كريمي ناعم", hex: "#EDE5D4" },
       { nameEn: "Cool Platinum", nameAr: "بلاتيني بارد", hex: "#DDE1E4" },
-    ],
-  },
-  {
-    id: "swiss-alumo-poplin",
-    nameEn: "Swiss Cotton Poplin 120/2",
-    nameAr: "قطن سويسري بوبلين ١٢٠/٢",
-    originEn: "St. Gallen, Switzerland",
-    originAr: "سانت غالن، سويسرا",
-    originKey: "Switzerland",
-    season: "all-season",
-    gsm: 145,
-    compositionEn: "100% Extra-Long Staple Swiss Cotton",
-    compositionAr: "١٠٠٪ قطن سويسري فائق الطول",
-    weave: "poplin",
-    descriptionEn:
-      "Woven from ultra-fine two-ply yarns for a luminous crisp surface favored for weddings, Eid prayers, and formal royal occasions across Oman and the GCC.",
-    descriptionAr:
-      "منسوج بخيوط مزدوجة فائقة النعومة بلمسة مشرقة مخصصة للأعياد والمناسبات الرسمية والأعراس.",
-    priceDeltaOMR: 9,
-    roughness: 0.48,
-    metalness: 0.05,
-    sheen: 0.55,
-    bumpScale: 0.022,
-    badgeEn: "Luxury Pick",
-    badgeAr: "اختيار الفخامة",
-    swatches: [
-      { nameEn: "Optical Ivory", nameAr: "أبيض عاجي", hex: "#FAF9F5" },
-      { nameEn: "Desert Sand", nameAr: "رملي صحراوي", hex: "#D8C5A8" },
-      { nameEn: "Alabaster Mist", nameAr: "ضبابي فاتح", hex: "#EAE6E0" },
-      { nameEn: "Slate Sky", nameAr: "رمادي سماوي", hex: "#8B95A1" },
-    ],
-  },
-  {
-    id: "italian-super-wool",
-    nameEn: "Italian Winter Merino Twill",
-    nameAr: "صوف ميرينو إيطالي شتوي فاخر",
-    originEn: "Biella, Italy",
-    originAr: "بييلا، إيطاليا",
-    originKey: "Italy",
-    season: "winter",
-    gsm: 265,
-    compositionEn: "80% Merino Wool, 20% Cashmere Finish",
-    compositionAr: "٨٠٪ صوف ميرينو، ٢٠٪ لمسة كشمير",
-    weave: "wool",
-    descriptionEn:
-      "Rich architectural weight for crisp desert evenings and winter gatherings. Deep matte wool handfeel with subtle diagonal twill elegance and natural warmth.",
-    descriptionAr:
-      "وزن غني متماسك لأمسيات الشتاء والمجالس الفاخرة. ملمس صوفي ناعم ودافئ بخياطة مائلة أنيقة.",
-    priceDeltaOMR: 15,
-    roughness: 0.86,
-    metalness: 0.02,
-    sheen: 0.18,
-    bumpScale: 0.045,
-    badgeEn: "Winter Edition",
-    badgeAr: "إصدار الشتاء",
-    swatches: [
-      { nameEn: "Royal Charcoal", nameAr: "فحمي ملكي", hex: "#2D3033" },
-      { nameEn: "Espresso Taupe", nameAr: "ترابي داكن", hex: "#5C5047" },
-      { nameEn: "Olive Heritage", nameAr: "زيتوني تراثي", hex: "#4D5543" },
-      { nameEn: "Midnight Navy", nameAr: "كحلي ليلي", hex: "#1F2937" },
-      { nameEn: "Warm Stone", nameAr: "حجري دافئ", hex: "#B8AA98" },
     ],
   },
   {
@@ -524,10 +573,10 @@ export const FABRICS: FabricOption[] = [
     compositionAr: "٦٥٪ كتان بلجيكي، ٣٥٪ قطن ناعم",
     weave: "linen",
     descriptionEn:
-      "Organic slub weave engineered for coastal humidity in Sohar and Muscat. Softens beautifully after every wash while maintaining a refined tailored drape.",
+      "Organic slub weave engineered for coastal humidity in Sohar. Softens beautifully after every wash while maintaining a refined tailored drape.",
     descriptionAr:
-      "نسيج طبيعي مسامي مصمم لرطوبة السواحل في صحار ومسقط، يزداد نعومة وأناقة مع كل استخدام.",
-    priceDeltaOMR: 7.5,
+      "نسيج طبيعي مسامي مصمم لرطوبة السواحل في صحار، يزداد نعومة وأناقة مع كل استخدام.",
+    priceDeltaOMR: 4.5,
     roughness: 0.88,
     metalness: 0.0,
     sheen: 0.12,
@@ -537,6 +586,36 @@ export const FABRICS: FabricOption[] = [
       { nameEn: "Raw Flax", nameAr: "كتان طبيعي", hex: "#E5DEC9" },
       { nameEn: "Deep Sage", nameAr: "أخضر هادئ", hex: "#6F786B" },
       { nameEn: "Burgundy Clay", nameAr: "عنابي طيني", hex: "#5C2B32" },
+    ],
+  },
+  {
+    id: "swiss-alumo-poplin",
+    nameEn: "Swiss Cotton Poplin 120/2",
+    nameAr: "قطن سويسري بوبلين ١٢٠/٢",
+    originEn: "St. Gallen, Switzerland",
+    originAr: "سانت غالن، سويسرا",
+    originKey: "Switzerland",
+    season: "all-season",
+    gsm: 145,
+    compositionEn: "100% Extra-Long Staple Swiss Cotton",
+    compositionAr: "١٠٠٪ قطن سويسري فائق الطول",
+    weave: "poplin",
+    descriptionEn:
+      "Woven from ultra-fine two-ply yarns for a luminous crisp surface favored for weddings, Eid prayers, and formal occasions (~13–15 OMR total).",
+    descriptionAr:
+      "منسوج بخيوط مزدوجة فائقة النعومة مخصصة للأعياد والمناسبات الرسمية والأعراس (إجمالي تقريبي ١٣–١٥ ر.ع.).",
+    priceDeltaOMR: 5.5,
+    roughness: 0.48,
+    metalness: 0.05,
+    sheen: 0.55,
+    bumpScale: 0.022,
+    badgeEn: "Eid & Weddings",
+    badgeAr: "للأعياد والأعراس",
+    swatches: [
+      { nameEn: "Optical Ivory", nameAr: "أبيض عاجي", hex: "#FAF9F5" },
+      { nameEn: "Desert Sand", nameAr: "رملي صحراوي", hex: "#D8C5A8" },
+      { nameEn: "Alabaster Mist", nameAr: "ضبابي فاتح", hex: "#EAE6E0" },
+      { nameEn: "Slate Sky", nameAr: "رمادي سماوي", hex: "#8B95A1" },
     ],
   },
   {
@@ -552,10 +631,10 @@ export const FABRICS: FabricOption[] = [
     compositionAr: "٦٠٪ صوف ناعم، ٤٠٪ فيسكوز ممشط",
     weave: "herringbone",
     descriptionEn:
-      "Distinctive micro-herringbone texture visible under close inspection. Combines crisp English suiting structure with fluid traditional GCC silhouette movement.",
+      "Distinctive micro-herringbone texture visible under close inspection. Combines crisp English suiting structure with fluid GCC drape.",
     descriptionAr:
       "نقشة هيرنغ بون دقيقة تبرز عند الفحص القريب، تجمع بين متانة البدلات البريطانية وانسيابية الثوب الخليجي.",
-    priceDeltaOMR: 12.5,
+    priceDeltaOMR: 7.5,
     roughness: 0.74,
     metalness: 0.03,
     sheen: 0.25,
@@ -568,31 +647,34 @@ export const FABRICS: FabricOption[] = [
     ],
   },
   {
-    id: "japanese-zenith-twill",
-    nameEn: "Japanese Zenith Matte Twill",
-    nameAr: "زينيث الياباني المات (للاستخدام اليومي)",
-    originEn: "Tokyo, Japan",
-    originAr: "طوكيو، اليابان",
-    originKey: "Japan",
-    season: "all-season",
-    gsm: 165,
-    compositionEn: "100% Anti-Static Micro Twill",
-    compositionAr: "١٠٠٪ تويل دقيق مضاد للكهرباء الساكنة",
-    weave: "twill",
+    id: "italian-super-wool",
+    nameEn: "Italian Winter Merino Twill",
+    nameAr: "صوف ميرينو إيطالي شتوي فاخر",
+    originEn: "Biella, Italy",
+    originAr: "بييلا، إيطاليا",
+    originKey: "Italy",
+    season: "winter",
+    gsm: 265,
+    compositionEn: "80% Merino Wool, 20% Cashmere Finish",
+    compositionAr: "٨٠٪ صوف ميرينو، ٢٠٪ لمسة كشمير",
+    weave: "wool",
     descriptionEn:
-      "Zero static cling, wrinkle-resistant matte sheen, and balanced all-year weight. Designed for daily office wear and frequent GCC business travel.",
+      "Our finest luxury winter fabric (~17–20 OMR total). Deep matte wool handfeel with subtle diagonal twill elegance and natural warmth.",
     descriptionAr:
-      "ثبات مثالي بدون كهرباء ساكنة ومقاومة للتجعد مع وزن متوازن طوال العام للعمل والسفر.",
-    priceDeltaOMR: 4,
-    roughness: 0.64,
+      "أفخر أقمشة الشتاء لدينا (إجمالي تقريبي ١٧–٢٠ ر.ع.). ملمس صوفي ناعم ودافئ بخياطة مائلة أنيقة.",
+    priceDeltaOMR: 9.5,
+    roughness: 0.86,
     metalness: 0.02,
-    sheen: 0.28,
-    bumpScale: 0.028,
+    sheen: 0.18,
+    bumpScale: 0.045,
+    badgeEn: "Premium Max",
+    badgeAr: "إصدار فاخر",
     swatches: [
-      { nameEn: "Crisp Snow", nameAr: "أبيض ثلجي", hex: "#F9F9F9" },
-      { nameEn: "Desert Linen", nameAr: "بيج صحراوي", hex: "#D6C9B4" },
-      { nameEn: "Pearl Grey", nameAr: "رمادي لؤلؤي", hex: "#C2C6C9" },
-      { nameEn: "Mocha Shadow", nameAr: "موكا داكن", hex: "#544A42" },
+      { nameEn: "Royal Charcoal", nameAr: "فحمي ملكي", hex: "#2D3033" },
+      { nameEn: "Espresso Taupe", nameAr: "ترابي داكن", hex: "#5C5047" },
+      { nameEn: "Olive Heritage", nameAr: "زيتوني تراثي", hex: "#4D5543" },
+      { nameEn: "Midnight Navy", nameAr: "كحلي ليلي", hex: "#1F2937" },
+      { nameEn: "Warm Stone", nameAr: "حجري دافئ", hex: "#B8AA98" },
     ],
   },
 ];
@@ -601,7 +683,7 @@ export interface ProductItem {
   id: string;
   nameEn: string;
   nameAr: string;
-  category: "dishdasha" | "ready-to-wear" | "traditional" | "kids";
+  category: "omani" | "emirati" | "saudi" | "qatari" | "kuwaiti" | "bahraini" | "kids";
   cutId?: RegionalCutId;
   fabricId?: string;
   priceOMR: number;
@@ -625,11 +707,11 @@ export const PRODUCTS: ProductItem[] = [
     id: "prod-omani-royal-white",
     nameEn: "Sohar Signature Omani Dishdasha",
     nameAr: "دشداشة صحار العُمانية الفاخرة",
-    category: "dishdasha",
+    category: "omani",
     cutId: "omani-classic",
     fabricId: "toyobo-super-white",
-    priceOMR: 24,
-    compareAtOMR: 28,
+    priceOMR: 11,
+    compareAtOMR: 13.5,
     rating: 4.9,
     reviewsCount: 142,
     image: "/images/style-omani.jpg",
@@ -637,22 +719,44 @@ export const PRODUCTS: ProductItem[] = [
     badgeEn: "Heritage Icon",
     badgeAr: "أيقونة التراث",
     descriptionEn:
-      "Hand-embroidered neckline and vertical placket with burgundy Furakha tassel. Tailored from breathable Japanese Toyobo silk-touch fabric.",
+      "Hand-embroidered neckline and vertical placket with burgundy Furakha tassel. Tailored from breathable Japanese Toyobo fabric (varies by fabric & measurements).",
     descriptionAr:
-      "ياقة مطرزة يدوياً مع فراخة عُمانية عنابية وقماش تويوبو الياباني المريح لصيف عُمان.",
+      "ياقة مطرزة يدوياً مع فراخة عُمانية عنابية وقماش تويوبو الياباني المريح (السعر يتفاوت حسب القماش والمقاس).",
     sizes: ["54", "56", "58", "60", "62", "Custom"],
     colorNameEn: "Ivory & Burgundy",
     colorNameAr: "عاجي مع عنابي",
     colorHex: "#FAF9F6",
   },
   {
+    id: "prod-omani-gov-white",
+    nameEn: "Omani Official Protocol Dishdasha",
+    nameAr: "دشداشة عُمانية رسمية معتمدة",
+    category: "omani",
+    cutId: "omani-gov",
+    fabricId: "swiss-alumo-poplin",
+    priceOMR: 13.5,
+    rating: 5.0,
+    reviewsCount: 94,
+    image: "/images/hero-omani.jpg",
+    badgeEn: "Gov Standard",
+    badgeAr: "رسمي معتمد",
+    descriptionEn:
+      "Approved pure white and ivory shade with restrained tonal embroidery and regulation Furakha tassel length.",
+    descriptionAr:
+      "مطابقة لمواصفات الوزارات والبروتوكول الرسمي مع تطريز هادئ وفراخة قياسية.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Pure Official White",
+    colorNameAr: "أبيض رسمي نقي",
+    colorHex: "#FFFFFF",
+  },
+  {
     id: "prod-emirati-dune",
     nameEn: "Desert Sand Emirati Kandura",
     nameAr: "كندورة إماراتية رملية فاخرة",
-    category: "dishdasha",
+    category: "emirati",
     cutId: "emirati",
     fabricId: "swiss-alumo-poplin",
-    priceOMR: 26,
+    priceOMR: 13,
     rating: 4.9,
     reviewsCount: 89,
     image: "/images/style-emirati.jpg",
@@ -670,11 +774,11 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: "prod-saudi-executive",
     nameEn: "Riyadh Double-Snap Saudi Thobe",
-    nameAr: "ثوب سعودي رسمي بكبسين",
-    category: "ready-to-wear",
+    nameAr: "ثوب سعودي رسمي بزرّين",
+    category: "saudi",
     cutId: "saudi",
     fabricId: "toyobo-super-white",
-    priceOMR: 27,
+    priceOMR: 12,
     rating: 4.8,
     reviewsCount: 76,
     image: "/images/style-saudi.jpg",
@@ -691,10 +795,10 @@ export const PRODUCTS: ProductItem[] = [
     id: "prod-qatari-diplomat",
     nameEn: "Doha Stiff-Collar Qatari Thobe",
     nameAr: "ثوب قطري بياقة مطوية رسمية",
-    category: "dishdasha",
+    category: "qatari",
     cutId: "qatari",
     fabricId: "swiss-alumo-poplin",
-    priceOMR: 28,
+    priceOMR: 14,
     rating: 5.0,
     reviewsCount: 63,
     image: "/images/style-qatari.jpg",
@@ -713,11 +817,11 @@ export const PRODUCTS: ProductItem[] = [
     id: "prod-kuwaiti-winter-taupe",
     nameEn: "Winter Luxe Kuwaiti Thobe — Taupe",
     nameAr: "دشداشة كويتية شتوية — ترابي",
-    category: "ready-to-wear",
+    category: "kuwaiti",
     cutId: "kuwaiti-classic",
     fabricId: "italian-super-wool",
-    priceOMR: 34,
-    compareAtOMR: 39,
+    priceOMR: 18,
+    compareAtOMR: 20,
     rating: 4.9,
     reviewsCount: 54,
     image: "/images/style-kuwaiti.jpg",
@@ -736,10 +840,10 @@ export const PRODUCTS: ProductItem[] = [
     id: "prod-kuwaiti-contrast-piped",
     nameEn: "Kuwaiti Contrast Trim Edition",
     nameAr: "دشداشة كويتية بإطار أسود عصري",
-    category: "ready-to-wear",
+    category: "kuwaiti",
     cutId: "kuwaiti-contrast",
     fabricId: "japanese-zenith-twill",
-    priceOMR: 26,
+    priceOMR: 10.5,
     rating: 4.9,
     reviewsCount: 48,
     image: "/images/style-kuwaiti-contrast.jpg",
@@ -758,17 +862,19 @@ export const PRODUCTS: ProductItem[] = [
     id: "prod-bahraini-abboodi",
     nameEn: "Abboodi Heritage Bahraini Thobe",
     nameAr: "ثوب عبودي بحريني تراثي",
-    category: "traditional",
+    category: "bahraini",
     cutId: "bahraini-abboodi",
-    fabricId: "omani-summer-linen",
-    priceOMR: 23,
+    fabricId: "japanese-zenith-twill",
+    priceOMR: 9,
     rating: 4.8,
     reviewsCount: 41,
     image: "/images/style-bahraini.jpg",
+    badgeEn: "V / Box Collar",
+    badgeAr: "فتحة V / مربعة",
     descriptionEn:
-      "Signature open V-notch stand collar, tonal stitched chevron V-yoke across the chest, and airy breathable linen blend.",
+      "Defining open center collar gap (choose V-shape or sharp box), subtle tonal chevron chest seam, and airy everyday tailoring.",
     descriptionAr:
-      "ياقة بفتحة V صغيرة وخياطة صدرية ناعمة من الكتان الصيفي المسامي.",
+      "يتميز بفتحة ياقة أمامية (V أو مربعة حادة) مع خياطة صدرية ناعمة.",
     sizes: ["54", "56", "58", "60", "62", "Custom"],
     colorNameEn: "Soft Ivory",
     colorNameAr: "عاجي ناعم",
@@ -776,12 +882,12 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "prod-kids-duo-set",
-    nameEn: "Heritage Kids Dishdasha Duo",
-    nameAr: "دشداشة الأطفال التراثية (طقم)",
+    nameEn: "Heritage Kids Dishdasha",
+    nameAr: "دشداشة الأطفال التراثية",
     category: "kids",
     cutId: "omani-classic",
-    fabricId: "omani-summer-linen",
-    priceOMR: 14,
+    fabricId: "japanese-zenith-twill",
+    priceOMR: 8.5,
     rating: 5.0,
     reviewsCount: 67,
     image: "/images/kids-dishdasha.jpg",
@@ -832,14 +938,14 @@ export const TESTIMONIALS: Testimonial[] = [
     id: "rev-2",
     nameEn: "Ahmed Al Lawati",
     nameAr: "أحمد اللواتي",
-    locationEn: "Muscat, Oman",
-    locationAr: "مسقط، عُمان",
+    locationEn: "Al Batinah North, Oman",
+    locationAr: "شمال الباطنة، عُمان",
     roleEn: "Corporate Executive",
     roleAr: "مسؤول تنفيذي",
     quoteEn:
-      "I ordered three custom Japanese Toyobo Dishdashas through the online studio for my wedding week in Muscat. The collar embroidery tension and exact shoulder fall rival boutique houses in Dubai.",
+      "I ordered three custom Japanese Toyobo Dishdashas through the online studio for my wedding week. The collar embroidery tension and exact shoulder fall are unmatched in Sohar.",
     quoteAr:
-      "طلبت ثلاث دشاديش تويوبو ياباني عبر الاستوديو الرقمي لأسبوع زفافي في مسقط. دقة التطريز وقياس الكتف تنافس أفخم دور الخياطة في دبي.",
+      "طلبت ثلاث دشاديش تويوبو ياباني عبر الاستوديو الرقمي لأسبوع زفافي. دقة التطريز وقياس الكتف لا مثيل لها في صحار.",
     rating: 5,
     yearsCustomer: "12 Years",
   },
@@ -898,16 +1004,16 @@ export const HERITAGE_MILESTONES: HeritageMilestone[] = [
     titleEn: "Official Government Standard Mastery",
     titleAr: "إتقان المواصفات الرسمية الحكومية",
     descriptionEn:
-      "Expanded tailoring standards to serve ministry officials, royal ceremonies, and weddings from Sohar across to Muscat.",
+      "Expanded tailoring standards to serve ministry officials, official ceremonies, and weddings across Al Batinah and neighboring regions.",
     descriptionAr:
-      "توسعت معايير التفصيل لخدمة مسؤولي الوزارات والمناسبات الرسمية والأعراس من صحار إلى مسقط.",
+      "توسعت معايير التفصيل لخدمة مسؤولي الوزارات والمناسبات الرسمية والأعراس في شمال الباطنة والمناطق المجاورة.",
   },
   {
     year: "2014",
     titleEn: "Japanese & Swiss Fabric Curation",
     titleAr: "استيراد الأقمشة اليابانية والسويسرية",
     descriptionEn:
-      "Partnered directly with premier mills to stock genuine Toyobo, Swiss Poplin, Italian Merino Wool, and breathable linen.",
+      "Partnered directly with premier mills to stock genuine Toyobo, Swiss Poplin, Italian Merino Wool, and breathable summer linen.",
     descriptionAr:
       "شراكات مباشرة مع أعرق المصانع لتوفير أقمشة تويوبو والبوبلين السويسري والصوف الإيطالي والكتان.",
   },
@@ -916,9 +1022,9 @@ export const HERITAGE_MILESTONES: HeritageMilestone[] = [
     titleEn: "Global 3D Bespoke Studio Launch",
     titleAr: "إطلاق استوديو التفصيل ثلاثي الأبعاد",
     descriptionEn:
-      "Honoring 38 years of local trust by taking Khayat Mobin (خياط مبين) across Muscat, the GCC, UK, and USA with interactive 3D tailoring.",
+      "Honoring 38 years of Sohar trust by taking Mobin Gents Tailor (خياط مبين) across the GCC, UK, and USA with interactive 3D tailoring and online order tracking.",
     descriptionAr:
-      "تتويجاً لـ ٣٨ عاماً من الثقة، ينطلق خياط مبين إلى الخليج والعالم عبر تجربة تفصيل تفاعلية ثلاثية الأبعاد.",
+      "تتويجاً لـ ٣٨ عاماً من الثقة في صحار، ينطلق خياط مبين إلى الخليج والعالم عبر تجربة تفصيل تفاعلية ثلاثية الأبعاد.",
   },
 ];
 
@@ -931,80 +1037,96 @@ export interface FaqItem {
 
 export const GEO_FAQS: FaqItem[] = [
   {
+    questionEn: "How much does a custom Dishdasha or Thobe cost at Mobin Gents Tailor?",
+    questionAr: "كم يبلغ سعر تفصيل الدشداشة أو الثوب لدى خياط مبين؟",
+    answerEn:
+      "Everyday custom Dishdashas start around 8–9 OMR, most standard orders average 10–15 OMR, and luxury winter Italian Merino wool pieces reach around 18–20 OMR. Final pricing varies slightly based on chosen fabric mill and exact garment measurements.",
+    answerAr:
+      "تبدأ الدشاديش اليومية من حوالي ٨–٩ ر.ع.، ويتراوح متوسط أغلب الطلبات بين ١٠–١٥ ر.ع.، بينما تصل الأقمشة الإيطالية الشتوية الفاخرة إلى حوالي ١٨–٢٠ ر.ع. حسب نوع القماش والمقاسات.",
+  },
+  {
     questionEn:
-      "What is the difference between an Omani Dishdasha, Emirati Kandura, Qatari Thobe, and Saudi Thobe?",
+      "What is the sensitive difference between Abboodi/Bahraini, Kuwaiti Government, Saudi, Qatari, Emirati, and Omani cuts?",
     questionAr:
-      "ما الفرق بين الدشداشة العُمانية والكندورة الإماراتية والثوب القطري والثوب السعودي؟",
+      "ما الفروق الدقيقة بين العبودي البحريني والكويتي الرسمي والسعودي والقطري والإماراتي والعُماني؟",
     answerEn:
-      "The Omani Dishdasha is collarless with subtle geometric embroidery along the neckline and a signature short Furakha tassel attached to the right side. The Emirati Kandura is also collarless with wide cuffless sleeves and a long braided Tarboosh tassel hanging down the center chest. The Qatari Thobe features a tall stiff folded shirt collar and a long concealed placket ending in a crisp point. The Saudi Thobe uses a structured mandarin band collar with double vertical snaps, horizontal chest strap tabs, and buttoned barrel cuffs. Mobin Gents Tailor (خياط مبين) masters all regional cuts plus Kuwaiti Classic, Kuwaiti Contrast Trim, and Bahraini Abboodi.",
+      "In GCC tailoring, small details define the thobe name: Omani Dishdashas are collarless with Sanjaf neckline embroidery and a side Furakha tassel. Emirati Kanduras are collarless with a long central braided Tarboosh. Abboodi/Bahraini thobes are defined by an open gap in the center front of the stand collar—either V-shaped or a sharp square box opening—which can be paired with simple or cuffed sleeves. Kuwaiti government standard uses a structured shirt-style folded collar, while Kuwaiti classic/contrast uses a mandarin band (often identified by 1 collar button vs 2 vertical buttons on Saudi cuts). Qatari thobes feature a tall stiff folded collar with a pointed concealed placket.",
     answerAr:
-      "الدشداشة العُمانية بدون ياقة وتتميز بتطريز هندسي ناعم وفراخة جانبية على اليمين. الكندورة الإماراتية بدون ياقة مع طربوش مركزي طويل وأكمام مستقيمة مفتوحة. الثوب القطري يتميز بياقة قميص مطوية متماسكة ومرد طويل مدبب. أما الثوب السعودي فيأتي بياقة واقفة بكبسين عموديين وحزامي صدر وأساور رسمية. يتقن خياط مبين جميع هذه القصات إضافة إلى الكويتي والبحريني (عبودي).",
+      "التفاصيل الدقيقة تحدد اسم الثوب الخليجي: العُماني بدون ياقة مع تطريز سنجاف وفراخة جانبية. الإماراتي بدون ياقة مع طربوش مركزي طويل. العبودي البحريني يُعرف بالفتحة المفتوحة في منتصف الياقة (شكل V أو مربع حاد). الكويتي الرسمي يعتمد ياقة قميص متماسكة، بينما السعودي يُعرف بزرّين عموديين وأحزمة صدر. والقطري يتميز بياقة مطوية متماسكة ومرد مدبب.",
   },
   {
-    questionEn: "How do I order a custom government-standard Omani Dishdasha from Mobin Gents Tailor?",
-    questionAr: "كيف أطلب دشداشة عُمانية رسمية مطابقة لمواصفات الجهات الحكومية؟",
+    questionEn: "Where is Mobin Gents Tailor (خياط مبين) located and do you ship internationally?",
+    questionAr: "أين يقع خياط مبين وهل يتوفر الشحن الدولي؟",
     answerEn:
-      "Open our interactive 3D Bespoke Studio, select 'Omani Government Standard', choose an approved pure white or soft ivory Japanese Toyobo or Swiss Cotton fabric, and enter your exact measurements in centimeters or inches. Every official piece obeys strict collar width, tonal embroidery, and Furakha tassel length regulations.",
+      "Our flagship showroom is currently located in Sohar, Al Batinah North, Oman. We ship across Oman, UAE, Qatar, Saudi Arabia, Bahrain, Kuwait, and worldwide (USA, UK, Europe) via express courier.",
     answerAr:
-      "افتح استوديو التفصيل ثلاثي الأبعاد، واختر «الدشداشة العُمانية الرسمية»، ثم حدد قماش تويوبو الياباني أو القطن السويسري الأبيض/العاجي وأدخل مقاساتك الدقيقة بالسنتيمتر أو الإنش.",
+      "معرضنا الرئيسي حالياً في صحار، شمال الباطنة، سلطنة عُمان، مع خدمة شحن سريع لكافة ولايات السلطنة ودول الخليج والعالم.",
   },
   {
-    questionEn: "Does Mobin Gents Tailor (خياط مبين) ship internationally from Sohar, Oman?",
-    questionAr: "هل يوفر خياط مبين الشحن الدولي من صحار إلى دول الخليج والعالم؟",
+    questionEn: "Can I edit or update my custom order after placing it online?",
+    questionAr: "هل يمكنني تعديل طلبي بعد إرساله عبر الموقع؟",
     answerEn:
-      "Yes. Established in Sohar, Oman in 1988, we offer express doorstep delivery across Oman (Sohar & Muscat in 1–2 days), UAE, Qatar, Saudi Arabia, Bahrain, Kuwait, and worldwide shipping to the USA, UK, and Europe via DHL Express. Prices automatically convert in our currency switcher to OMR, AED, QAR, SAR, BHD, KWD, and USD.",
+      "Yes. Logged-in customers can view their order history and edit details directly within 24 hours before stitching starts. Once a tailor begins stitching, you can submit an Update Request from your dashboard, which our tailor reviews and approves or rejects. You can also call our Sohar shop directly anytime.",
     answerAr:
-      "نعم. نقدم شحناً سريعاً من صحار إلى مسقط وكافة ولايات السلطنة، وإلى الإمارات وقطر والسعودية والبحرين والكويت والولايات المتحدة والعالم عبر DHL مع تحويل تلقائي للعملات.",
-  },
-  {
-    questionEn: "Can I book an in-person or home measurement in Sohar or Muscat?",
-    questionAr: "هل يمكنني حجز موعد لأخذ المقاسات في صحار أو مسقط؟",
-    answerEn:
-      "Yes. Inside the Measurements step of our 3D Studio, select 'Book Showroom / Home Measurement (Sohar & Muscat)'. Our master tailors will confirm your preferred appointment directly via WhatsApp, with complimentary alterations anywhere in Oman.",
-    answerAr:
-      "نعم. ضمن خطوة المقاسات في الاستوديو ثلاثي الأبعاد، يمكنك اختيار حجز موعد في المعرض أو المنزل في صحار أو مسقط مع تعديلات مجانية داخل سلطنة عُمان.",
-  },
-  {
-    questionEn: "Which fabrics are best for hot Gulf summers versus winter gatherings?",
-    questionAr: "ما أفضل الأقمشة لصيف الخليج الحار مقارنة بمناسبات الشتاء؟",
-    answerEn:
-      "For summer heat in Oman, UAE, Qatar, and Saudi Arabia, we recommend lightweight Japanese Toyobo Silk-Touch (135 GSM), Batinah Summer Linen (155 GSM), or crisp Swiss Cotton Poplin (145 GSM). For winter gatherings, choose our Italian Winter Merino Twill (265 GSM) or British Executive Herringbone (240 GSM).",
-    answerAr:
-      "لأجواء الصيف نوصي بتويوبو الياباني (١٣٥ جرام) وكتان الباطنة الصيفي (١٥٥ جرام) والقطن السويسري (١٤٥ جرام). ولأجواء الشتاء نوصي بصوف الميرينو الإيطالي (٢٦٥ جرام) والهيرنغ بون البريطاني (٢٤٠ جرام).",
+      "نعم. يمكنك تعديل تفاصيل الطلب مباشرة خلال ٢٤ ساعة قبل بدء الخياطة. وبعد بدء التفصيل، يمكنك إرسال طلب تعديل من لوحة حسابك ليقوم الخياط بالموافقة عليه أو رفضه، كما يمكنك الاتصال بنا مباشرة.",
   },
 ];
 
 export const GCC_COMPARISON_ROWS = [
   {
-    styleEn: "Omani Dishdasha (Classic / Official)",
-    styleAr: "الدشداشة العُمانية (كلاسيكي / رسمي)",
-    collarEn: "Collarless round neck + Sanjaf border",
-    collarAr: "دائرية بدون ياقة مع تطريز سنجاف",
+    styleEn: "Omani (Classic / Official)",
+    styleAr: "العُماني (كلاسيكي / رسمي)",
+    collarEn: "Collarless round neck + Sanjaf",
+    collarAr: "دائرية بدون ياقة مع سنجاف",
     placketEn: "Vertical embroidered placket",
     placketAr: "مرد عمودي مطرز",
-    tasselEn: "Short side Furakha (right chest)",
-    tasselAr: "فراخة جانبية قصيرة",
+    tasselEn: "Side Furakha tassel",
+    tasselAr: "فراخة جانبية",
     cuffEn: "Embroidered narrow hem",
-    cuffAr: "أكمام مطرزة الأطراف",
+    cuffAr: "كم مطرز الأطراف",
   },
   {
     styleEn: "Emirati Kandura",
     styleAr: "الكندورة الإماراتية",
-    collarEn: "Collarless round minimal neck",
+    collarEn: "Collarless minimal neck",
     collarAr: "دائرية ناعمة بدون ياقة",
     placketEn: "Minimal concealed stitching",
     placketAr: "خياطة مخفية ناعمة",
-    tasselEn: "Long central braided Tarboosh",
+    tasselEn: "Long central Tarboosh",
     tasselAr: "طربوش مركزي طويل",
     cuffEn: "Straight wide open sleeve",
     cuffAr: "كم مستقيم مفتوح",
   },
   {
+    styleEn: "Abboodi / Bahraini",
+    styleAr: "العبودي / البحريني",
+    collarEn: "Open center gap (V or Sharp Box)",
+    collarAr: "فتحة أمامية بالياقة (V أو مربعة)",
+    placketEn: "Chevron V-yoke + 3 tiny buttons",
+    placketAr: "خياطة V صدرية + ٣ أزرار",
+    tasselEn: "None",
+    tasselAr: "بدون",
+    cuffEn: "Simple open or tailored cuff",
+    cuffAr: "مفتوح أو أسورة",
+  },
+  {
+    styleEn: "Kuwaiti (Classic / Gov Shirt)",
+    styleAr: "الكويتي (كلاسيكي / رسمي)",
+    collarEn: "Mandarin OR Shirt-style (Gov)",
+    collarAr: "صينية أو ياقة قميص (رسمي)",
+    placketEn: "Wide concealed or exposed",
+    placketAr: "مرد عريض أو أزرار ظاهرة",
+    tasselEn: "None (optional bar-tack)",
+    tasselAr: "بدون (خيار شريط سفلي)",
+    cuffEn: "Open sleeve or shirt cuff",
+    cuffAr: "مفتوح أو أسورة قميص",
+  },
+  {
     styleEn: "Saudi Royal Thobe",
     styleAr: "الثوب السعودي الملكي",
-    collarEn: "Band collar, double vertical snaps",
-    collarAr: "ياقة واقفة بكبسين عموديين",
-    placketEn: "Dual horizontal chest strap tabs",
+    collarEn: "Band collar, 2 vertical snaps",
+    collarAr: "ياقة بكبسين عموديين",
+    placketEn: "Dual horizontal chest straps",
     placketAr: "حزامان أفقيان بأزرار مربعة",
     tasselEn: "None",
     tasselAr: "بدون",
@@ -1014,38 +1136,14 @@ export const GCC_COMPARISON_ROWS = [
   {
     styleEn: "Qatari Executive Thobe",
     styleAr: "الثوب القطري الفاخر",
-    collarEn: "Tall stiff folded pointed collar",
-    collarAr: "ياقة مطوية حادة ومتماسكة",
-    placketEn: "Long concealed, pointed tip",
+    collarEn: "Tall stiff folded collar (1 btn)",
+    collarAr: "ياقة مطوية متماسكة (زر ١)",
+    placketEn: "Long concealed pointed tip",
     placketAr: "مرد طويل مخفي بطرف مثلث",
     tasselEn: "None",
     tasselAr: "بدون",
-    cuffEn: "Tailored cufflink-ready cuff",
+    cuffEn: "Cufflink-ready tailored cuff",
     cuffAr: "أساور جاهزة لأزرار الكم",
-  },
-  {
-    styleEn: "Kuwaiti (Classic & Contrast)",
-    styleAr: "الدشداشة الكويتية (كلاسيكي وعصري)",
-    collarEn: "Mandarin collar (optional piping)",
-    collarAr: "ياقة صينية (مع خيار إطار متباين)",
-    placketEn: "Wide concealed or exposed buttons",
-    placketAr: "مرد عريض أو أزرار ظاهرة",
-    tasselEn: "None (optional contrast bar-tack)",
-    tasselAr: "بدون (خيار شريط سفلي)",
-    cuffEn: "Open sleeve or piped cuff",
-    cuffAr: "مفتوح أو أسورة بإطار متباين",
-  },
-  {
-    styleEn: "Abboodi / Bahraini Thobe",
-    styleAr: "الثوب البحريني (عبودي)",
-    collarEn: "Narrow stand collar, open V-notch",
-    collarAr: "ياقة واقفة ضيقة بفتحة V",
-    placketEn: "Chevron V-yoke + 3 tiny buttons",
-    placketAr: "خياطة V صدرية + ٣ أزرار ناعمة",
-    tasselEn: "None",
-    tasselAr: "بدون",
-    cuffEn: "Simple open cuffless sleeve",
-    cuffAr: "كم مستقيم مفتوح بدون أسورة",
   },
 ];
 

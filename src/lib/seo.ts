@@ -3,7 +3,9 @@ import { GEO_FAQS, PRODUCTS, REGIONAL_CUTS } from "./catalog";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://khayatmubeen.com";
 
-export const WHATSAPP_NUMBER = "96891234567"; // Placeholder ready for owner's live Sohar WhatsApp number
+export const WHATSAPP_NUMBER = "96891234567"; // Update with live Sohar shop WhatsApp number
+export const SHOP_PHONE_TEL = "+96891234567";
+export const SHOP_PHONE_DISPLAY = "+968 9123 4567";
 
 export function getLocalBusinessJsonLd() {
   return {
@@ -18,10 +20,11 @@ export function getLocalBusinessJsonLd() {
       "Mobins Gents Tailor",
     ],
     description:
-      "Heritage luxury gents tailoring house established in 1988 in Sohar, Oman (38 years of excellence). Specializing in bespoke Omani Dishdasha (Classic & Official Government Standard), Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti Dishdasha, and Bahraini Abboodi Thobe with interactive 3D customization and worldwide express shipping.",
+      "Heritage luxury gents tailoring house established in 1988 in Sohar, Oman (38 years of excellence). Specializing in bespoke Omani Dishdasha (Classic & Official Government Standard), Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti Dishdasha (Classic, Contrast & Government Shirt Collar), and Bahraini Abboodi Thobe with interactive 3D customization and worldwide express shipping. Approximate bespoke pricing 10–15 OMR (8–20 OMR depending on fabric and measurements).",
     url: SITE_URL,
+    telephone: SHOP_PHONE_TEL,
     foundingDate: "1988",
-    priceRange: "$$",
+    priceRange: "OMR 8–20",
     currenciesAccepted: "OMR, AED, QAR, SAR, BHD, KWD, USD",
     paymentAccepted: "Cash, Card, Bank Transfer, Apple Pay",
     image: `${SITE_URL}/images/hero-omani.jpg`,
@@ -41,7 +44,6 @@ export function getLocalBusinessJsonLd() {
     },
     areaServed: [
       { "@type": "City", name: "Sohar" },
-      { "@type": "City", name: "Muscat" },
       { "@type": "Country", name: "Oman" },
       { "@type": "Country", name: "United Arab Emirates" },
       { "@type": "Country", name: "Qatar" },
@@ -64,24 +66,11 @@ export function getLocalBusinessJsonLd() {
       "Qatari Thobe",
       "Saudi Thobe",
       "Kuwaiti Dishdasha",
-      "Bahraini Abboodi Thobe",
+      "Kuwaiti Government Standard Shirt Collar",
+      "Bahraini Abboodi Thobe Open Collar",
       "Japanese Toyobo Fabric",
       "Swiss Cotton Poplin",
       "Italian Merino Wool Thobes",
-    ],
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-        opens: "09:00",
-        closes: "22:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Friday"],
-        opens: "16:00",
-        closes: "22:00",
-      },
     ],
   };
 }

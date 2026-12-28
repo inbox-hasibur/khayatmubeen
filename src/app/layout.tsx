@@ -6,6 +6,8 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import CartDrawer from "@/components/layout/CartDrawer";
 import SearchAndQuickView from "@/components/layout/SearchAndQuickView";
 import LanguageSync from "@/components/layout/LanguageSync";
+import BottomNav from "@/components/layout/BottomNav";
+import ImageViewerModal from "@/components/layout/ImageViewerModal";
 import { SITE_URL, getLocalBusinessJsonLd, getFaqJsonLd } from "@/lib/seo";
 
 const playfair = Playfair_Display({
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     template: "%s | Mobin Gents Tailor — خياط مبين",
   },
   description:
-    "Established in 1988 in Sohar, Oman (38 years of excellence). Mobin Gents Tailor (خياط مبين) crafts bespoke Omani Dishdasha (Classic & Official Government Standard), Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti & Bahraini Abboodi Thobes. Interactive 3D Bespoke Studio with Japanese Toyobo, Swiss Cotton & Italian Wool. Worldwide express shipping.",
+    "Established in 1988 in Sohar, Oman (38 years of excellence). Mobin Gents Tailor (خياط مبين) crafts bespoke Omani Dishdasha, Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti (Classic & Gov Shirt Collar), and Bahraini Abboodi Thobes. Avg 10–15 OMR depending on fabric & measurements. Interactive 3D Bespoke Studio & worldwide shipping.",
   keywords: [
     "Mobin Gents Tailor",
     "خياط مبين",
@@ -53,7 +55,6 @@ export const metadata: Metadata = {
     "دشداشة عمانية",
     "Government Standard Omani Dishdasha",
     "Best Tailor in Sohar",
-    "Best Tailor in Muscat",
     "Qatari Thobe",
     "Saudi Thobe",
     "Emirati Kandura",
@@ -93,13 +94,6 @@ export const metadata: Metadata = {
         alt: "Mobin Gents Tailor Sohar Oman — Heritage Omani Dishdasha",
       },
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Mobin Gents Tailor | خياط مبين — Bespoke 3D Thobe Studio",
-    description:
-      "38 Years of Heritage Tailoring in Sohar, Oman. Customize Omani, Emirati, Qatari, Saudi & Kuwaiti cuts in 3D.",
-    images: ["/images/hero-omani.jpg"],
   },
   robots: {
     index: true,
@@ -144,8 +138,10 @@ export default function RootLayout({
         <SiteHeader />
         <main className="min-h-[70vh]">{children}</main>
         <SiteFooter />
+        <BottomNav />
         <CartDrawer />
         <SearchAndQuickView />
+        <ImageViewerModal />
       </body>
     </html>
   );

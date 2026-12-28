@@ -59,23 +59,28 @@ khayatmubeen/
 │   │   ├── customize/page.tsx  # Interactive 3D Bespoke Thobe Studio
 │   │   ├── collections/page.tsx# Filterable GCC Dishdasha & Thobe catalog
 │   │   ├── fabrics/page.tsx    # Luxury fabric library with 3D macro links
-│   │   ├── heritage/page.tsx   # 38-year Sohar legacy, metrics, showrooms & reviews
+│   │   ├── heritage/page.tsx   # 38-year Sohar legacy, metrics, Sohar flagship & reviews
+│   │   ├── login/page.tsx      # 3-role auth (Customer/Google, Tailor pending approval, Admin login-only)
+│   │   ├── dashboard/page.tsx  # Customer portal: profile, orders, 24h edit & update requests
+│   │   ├── tailor/page.tsx     # Tailor portal: status progression & update request approve/reject
+│   │   ├── admin/page.tsx      # Admin portal: +/- financial ledger, tailor approvals & orders
 │   │   ├── sitemap.ts          # Dynamic XML sitemap
 │   │   └── robots.ts           # Search engine & AI crawler rules (GEO)
 │   ├── components/
 │   │   ├── 3d/
 │   │   │   ├── StudioScene.tsx     # R3F canvas, lighting rig, camera preset choreography
-│   │   │   ├── ThobeModel.tsx      # Modular 3D garment geometry & blueprint overlay
+│   │   │   ├── ThobeModel.tsx      # Modular 3D garment (Abboodi V/Box, Kuwaiti Shirt Collar, 1/2 btn)
 │   │   │   └── fabricTextures.ts   # Procedural PBR weave & Omani Sanjaf embroidery maps
 │   │   ├── home/               # HeroCarousel, RegionalStyleGrid, FeaturedProducts, Heritage/GEO
-│   │   └── layout/             # SiteHeader, SiteFooter, CartDrawer, SearchAndQuickView, LanguageSync
+│   │   └── layout/             # SiteHeader, BottomNav, SiteFooter, CartDrawer, SearchAndQuickView, ImageViewerModal, LanguageSync
 │   ├── lib/
-│   │   ├── catalog.ts          # Regional cuts, fabrics, products, reviews, timeline, GEO FAQs
+│   │   ├── catalog.ts          # 9 regional cuts, fabrics (8–20 OMR, avg 10–15), products, reviews & GEO FAQs
 │   │   ├── countries.ts        # 7-country currency engine & formatting helpers
 │   │   ├── i18n.ts             # Bilingual EN/AR copy dictionary
-│   │   └── seo.ts              # JSON-LD structured data builders & WhatsApp URL helper
+│   │   └── seo.ts              # JSON-LD structured data builders, phone & WhatsApp helpers
 │   └── store/
-│       └── useStore.ts         # Persistent Zustand store (lang, currency, cart, wishlist, 3D config)
+│       ├── useStore.ts         # Persistent storefront & 3D customizer store (with cm/in converter)
+│       └── usePortalStore.ts   # Persistent 3-role auth, orders, update requests & admin ledger store
 ├── AGENTS.md                   # Automated workflow & git conventions for agents
 ├── .env.example                # NEXT_PUBLIC_SITE_URL template for Vercel/custom domain
 └── next.config.mjs             # Unoptimized images & Three.js transpile config

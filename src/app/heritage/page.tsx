@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, Clock, Star, Award, Box } from "lucide-react";
+import { MapPin, Phone, MessageCircle, Star, Award, Box } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { HERITAGE_MILESTONES, TESTIMONIALS } from "@/lib/catalog";
+import { buildWhatsAppUrl, SHOP_PHONE_DISPLAY, SHOP_PHONE_TEL } from "@/lib/seo";
 
 export default function HeritagePage() {
   const lang = useStore((s) => s.lang);
 
   return (
-    <div className="bg-ivory">
+    <div className="bg-ivory pb-20 lg:pb-0">
       <section className="relative overflow-hidden bg-charcoal py-24 text-ivory">
         <img
           src="/images/sohar-atelier.jpg"
@@ -27,8 +28,8 @@ export default function HeritagePage() {
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-sand/85 sm:text-base">
             {lang === "ar"
-              ? "من متجر عائلي أصيل في قلب صحار إلى علامة خليجية ودولية تجمع بين أصالة اليد وخبرة الأجيال وتقنيات العرض ثلاثي الأبعاد."
-              : "What began as a trusted family tailoring atelier in Sohar has dressed generations of Omani gentlemen—expanding today from Al Batinah and Muscat across the entire GCC and worldwide."}
+              ? "من دار عائلية أصيلة في قلب صحار إلى علامة خليجية ودولية تجمع بين أصالة اليد وخبرة الأجيال وتقنيات العرض ثلاثي الأبعاد."
+              : "What began as a trusted family tailoring atelier in Sohar has dressed generations of Omani gentlemen—expanding today from Al Batinah North across the GCC and worldwide."}
           </p>
         </div>
       </section>
@@ -38,7 +39,7 @@ export default function HeritagePage() {
         <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-8 px-4 text-center md:grid-cols-4 md:px-8">
           {[
             { num: "38+", labelEn: "Years Established (1988)", labelAr: "عاماً من التميز" },
-            { num: "50K+", labelEn: "Garments Hand-Finished", labelAr: "قطعة مفصلة بإتقان" },
+            { num: "10–15", labelEn: "Avg Price Range (OMR)", labelAr: "متوسط السعر (ر.ع.)" },
             { num: "4.9★", labelEn: "Verified Client Rating", labelAr: "تقييم العملاء الموثق" },
             { num: "7", labelEn: "GCC & Global Currencies", labelAr: "دول وعملات مدعومة" },
           ].map((stat, i) => (
@@ -70,42 +71,60 @@ export default function HeritagePage() {
         </div>
       </section>
 
-      {/* Showrooms & Testimonials */}
+      {/* Sohar Flagship ONLY + Direct Call/WhatsApp (NO opening hours, NO Muscat branch) */}
       <section id="showrooms" className="sand-surface py-16 md:py-20">
         <div className="mx-auto max-w-[1440px] px-4 md:px-8">
           <div className="mb-14 grid gap-6 md:grid-cols-2">
             <div className="border border-sand-dark bg-ivory p-8">
               <Award className="h-6 w-6 text-gold-dark" />
               <h3 className="mt-3 font-display text-2xl font-medium text-charcoal">
-                {lang === "ar" ? "الفرع الرئيسي — صحار" : "Flagship Atelier — Sohar"}
+                {lang === "ar" ? "المعرض الرئيسي — صحار فقط" : "Flagship Atelier — Sohar"}
               </h3>
               <p className="mt-3 flex items-start gap-2 text-sm text-muted">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
-                <span>Central Souq District, Al Batinah North, Sohar, Oman</span>
+                <span>
+                  {lang === "ar"
+                    ? "السوق المركزي، شمال الباطنة، صحار، سلطنة عُمان (لا يوجد فرع في مسقط حالياً)."
+                    : "Central Souq District, Al Batinah North, Sohar, Sultanate of Oman (Sohar is currently our only physical branch)."}
+                </span>
               </p>
-              <p className="mt-2 flex items-center gap-2 text-sm text-muted">
-                <Clock className="h-4 w-4 shrink-0 text-gold-dark" />
-                <span>Sat–Thu 9:00 AM–10:00 PM • Fri 4:00 PM–10:00 PM</span>
-              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a
+                  href={`tel:${SHOP_PHONE_TEL}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-semibold text-gold"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  <span className="tabular-nums">{SHOP_PHONE_DISPLAY}</span>
+                </a>
+                <a
+                  href={buildWhatsAppUrl("Hello Mobin Gents Tailor (خياط مبين), Sohar!")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-gold px-5 py-2.5 text-xs font-semibold text-charcoal"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-gold-dark" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
             </div>
 
             <div className="border border-sand-dark bg-charcoal p-8 text-ivory">
               <Box className="h-6 w-6 text-gold" />
               <h3 className="mt-3 font-display text-2xl font-medium">
                 {lang === "ar"
-                  ? "خدمة مسقط والشحن الدولي"
-                  : "Muscat Fitting & Global Dispatch"}
+                  ? "الشحن الدولي والتفصيل أونلاين"
+                  : "Online Orders & Global Shipping"}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-sand/80">
                 {lang === "ar"
-                  ? "نوفر خدمة أخذ المقاسات المنزلية في صحار ومسقط، بالإضافة إلى الشحن السريع إلى الإمارات وقطر والسعودية والبحرين والكويت والولايات المتحدة."
-                  : "Private home fitting appointments available across Sohar and Muscat. Worldwide DHL Express delivery to UAE, Qatar, Saudi Arabia, Bahrain, Kuwait, UK, and USA."}
+                  ? "صمم ثوبك عبر الاستوديو ثلاثي الأبعاد واطلب أونلاين مع إمكانية التعديل وتتبع حالة التفصيل. شحن سريع للإمارات وقطر والسعودية والبحرين والكويت والعالم."
+                  : "Customize in 3D, place your order online, track stitching progress, and request edits directly from your dashboard. Express delivery to UAE, Qatar, Saudi Arabia, Bahrain, Kuwait, UK, and USA."}
               </p>
               <Link
-                href="/customize?step=4"
+                href="/customize"
                 className="btn-luxury mt-5 inline-flex items-center gap-2 bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-charcoal"
               >
-                {lang === "ar" ? "احجز موعد قياس" : "Book Fitting in Studio"}
+                {lang === "ar" ? "افتح الاستوديو ثلاثي الأبعاد" : "Launch 3D Studio"}
               </Link>
             </div>
           </div>

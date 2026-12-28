@@ -2,26 +2,32 @@
 
 All notable changes to **Mobin Gents Tailor (خياط مبين)** are documented in this file.
 
+## [1.2.0] - 2026-12-28
+### Added
+- Prominent bilingual header logo displaying both Arabic (`خياط مبين`) and English (`MOBIN`).
+- Mobile bottom navigation bar (`BottomNav`) featuring a central elevated **Scissors + Ruler** Customize Thobe button.
+- Full-screen press-and-hold / long-press zoomable Image Viewer modal (`ImageViewerModal`) with top-left Back button, wheel/button/double-tap zoom, and pan.
+- **3-Role Account & Order Portal** powered by `usePortalStore`:
+  - `/login` — Customer instant signup + simulated Google Sign-In, Tailor registration (pending Admin approval), and Admin login-only access (linked in mobile slider drawer & footer).
+  - `/dashboard` — Customer editable profile, order tracking, 24-hour direct edit window before stitching, and post-stitching Update Requests.
+  - `/tailor` — Approval gate, production status workflow, customer update request Approve/Reject, and direct Call/WhatsApp.
+  - `/admin` — Financial Ledger (`+` Revenue, `-` Expenses, Net Profit), Tailor approval queue, and full order management.
+- Added **Kuwaiti Government Standard (Shirt Collar)** as a dedicated regional cut.
+- Added sensitive 3D collar controls: **Abboodi / Bahraini Center Collar Gap** (`V-Shape Notch` vs `Sharp Box`), **Collar Button Count** (`0`, `1`, `2`), and **Lower Drape Cut** (`Classic` vs `Emirati Flow`).
+- Added live `cm` ↔ `in` unit conversion plus `Cuff / Wrist` and `Bottom Flare` blueprint measurements.
+- Added clickable direct phone call (`tel:`) buttons across header, footer, quick view, studio, and dashboards.
+
+### Changed
+- Re-calibrated all tailoring and fabric prices to realistic Sohar levels: average **10–15 OMR** (budget ~8–9 OMR, luxury wool ~18–20 OMR).
+- Updated all location copy and JSON-LD schema to reflect **Sohar flagship only** (removed Muscat branch claims).
+- Removed fixed shop opening hours across UI and SEO schema so irregular late hours are never inaccurate.
+- Made `/customize` studio and Quick View modal fully mobile-responsive with persistent top-left Back buttons.
+- Expanded `/collections` tabs to explicit regional styles (`Omani`, `Emirati`, `Saudi`, `Qatari`, `Kuwaiti`, `Bahraini / Abboodi`, `Kids`).
+
 ## [1.1.0] - 2026-12-28
 ### Added
-- Created `docs/about-project.md` covering brand concept, problem, solution, tech stack, and architecture.
-- Created `docs/Backlog.md` with sprint-wise tracking of implemented and remaining features.
-- Created `docs/changelog.md` to track ongoing project evolution.
-- Added root `AGENTS.md` defining automated documentation sync and GitHub commit/push rules.
+- Created `docs/about-project.md`, `docs/Backlog.md`, `docs/changelog.md`, and root `AGENTS.md`.
 
 ## [1.0.0] - 2026-12-27
 ### Added
-- Complete Next.js 14 bilingual (English & Arabic RTL) storefront modeled after Al Telal Gents Fashion.
-- 13 custom editorial images for hero banners, 8 GCC regional cuts, fabric macro, kids Dishdashas, and Sohar atelier heritage.
-- Multi-country and multi-currency engine defaulting to Oman (`OMR`) with `AED`, `QAR`, `SAR`, `BHD`, `KWD`, and `USD` conversion persisted in `localStorage`.
-- Interactive 3D Bespoke Thobe Studio (`/customize`) built with React Three Fiber, Three.js, and procedural PBR fabric/embroidery textures supporting all 8 regional cuts, collar dolly zoom, fabric macro zoom, and live blueprint measurement overlays.
-- Storefront pages: `/`, `/collections`, `/fabrics`, `/heritage`, and `/customize`.
-- Slide-over Cart Drawer with free shipping progress bar and pre-filled WhatsApp order confirmation.
-- International technical SEO and GEO setup: localized metadata, `hreflang`, JSON-LD (`LocalBusiness`, `Product`, `Service`, `FAQPage`), `sitemap.ts`, and AI-crawler-friendly `robots.ts`.
-
-### Fixed
-- Raised Cart Drawer, Search Modal, and Quick View z-index above 3D `<Html>` measurement callouts.
-- Added dark frosted glass backing behind the 3D studio HUD for crisp readability during white fabric macro zoom.
-- Tucked 3D sleeve shoulder geometry inward and aligned cuff ring accents.
-- Removed duplicate currency code labels in header and footer selectors and made the footer currency payment badge dynamic.
-- Ensured hero carousel text stays crisp ivory during slide transitions.
+- Initial Next.js 14 bilingual (EN / AR RTL) storefront, 13 generated editorial visuals, 7-country currency engine, interactive 3D Bespoke Thobe Studio, Cart Drawer with WhatsApp checkout, and International SEO/GEO setup.

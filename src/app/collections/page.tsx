@@ -22,23 +22,31 @@ function CollectionsInner() {
   }, [category]);
 
   const tabs = [
-    { id: "all", en: "All Collections", ar: "جميع المجموعات" },
-    { id: "dishdasha", en: "Dishdasha | Thobe", ar: "الدشداشة | الثوب" },
-    { id: "ready-to-wear", en: "Ready-to-Wear", ar: "جاهز للارتداء" },
-    { id: "traditional", en: "Traditional Cuts", ar: "الأزياء التراثية" },
-    { id: "kids", en: "Kids Edition", ar: "الأطفال" },
+    { id: "all", en: "All Cuts", ar: "الكل" },
+    { id: "omani", en: "Omani", ar: "عُماني" },
+    { id: "emirati", en: "Emirati", ar: "إماراتي" },
+    { id: "saudi", en: "Saudi", ar: "سعودي" },
+    { id: "qatari", en: "Qatari", ar: "قطري" },
+    { id: "kuwaiti", en: "Kuwaiti", ar: "كويتي" },
+    { id: "bahraini", en: "Bahraini / Abboodi", ar: "بحريني / عبودي" },
+    { id: "kids", en: "Kids", ar: "الأطفال" },
   ];
 
   return (
-    <section className="sand-surface min-h-[75vh] py-14 md:py-20">
+    <section className="sand-surface min-h-[75vh] pb-24 pt-12 md:py-20">
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-        <div className="mb-10 max-w-2xl">
+        <div className="mb-8 max-w-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-dark">
-            {lang === "ar" ? "تشكيلة خياط مبين" : "MOBIN COLLECTIONS"}
+            {lang === "ar" ? "تشكيلة خياط مبين" : "MOBIN REGIONAL ARCHIVE"}
           </p>
           <h1 className="mt-2 font-display text-3xl font-medium text-charcoal md:text-5xl">
-            {lang === "ar" ? "الدشاديش والثياب الخليجية" : "GCC Dishdasha & Thobe Archive"}
+            {lang === "ar" ? "الدشاديش والثياب الخليجية" : "GCC Dishdasha & Thobe Categories"}
           </h1>
+          <p className="mt-2 text-xs text-muted">
+            {lang === "ar"
+              ? "اضغط مطولاً على أي ثوب لتكبير الصورة بملء الشاشة. الأسعار التقريبية ١٠–١٥ ر.ع. (تتفاوت حسب القماش والمقاس)."
+              : "Press & hold any image to zoom fullscreen. Approx. 10–15 OMR (varies by fabric & measurements)."}
+          </p>
         </div>
 
         <div className="mb-10 flex flex-wrap gap-2 border-b border-sand-dark pb-4">
@@ -47,7 +55,7 @@ function CollectionsInner() {
               key={tab.id}
               type="button"
               onClick={() => setCategory(tab.id)}
-              className={`rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition ${
+              className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition ${
                 category === tab.id
                   ? "bg-charcoal text-gold"
                   : "border border-sand-dark bg-ivory text-charcoal hover:border-gold"

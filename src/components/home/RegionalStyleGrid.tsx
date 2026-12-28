@@ -36,8 +36,8 @@ export default function RegionalStyleGrid() {
           </Link>
         </div>
 
-        {/* 4-column desktop responsive showcase of all 8 regional cuts */}
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        {/* 4-column desktop responsive showcase of all 9 regional cuts */}
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
           {REGIONAL_CUTS.map((cut) => (
             <Link
               key={cut.id}
@@ -68,7 +68,7 @@ export default function RegionalStyleGrid() {
                   </h3>
                   <div className="mt-2 flex items-center justify-between border-t border-white/20 pt-2 text-[11px]">
                     <span className="tabular-nums text-sand/90">
-                      {lang === "ar" ? "يبدأ من " : "From "}
+                      {lang === "ar" ? "من " : "From "}
                       {formatPrice(cut.basePriceOMR, countryCode, lang)}
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-gold-light transition group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
