@@ -81,7 +81,7 @@ export const DEFAULT_CONFIG: CustomBuildConfig = {
   tasselColor: "#6B1D2A",
   trimColor: "#6B1D2A",
   embroideryColor: "#6B1D2A",
-  sizeMode: "standard",
+  sizeMode: "custom",
   standardSize: "L",
   unit: "in",
   measurements: {

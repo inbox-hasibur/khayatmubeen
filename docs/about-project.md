@@ -18,12 +18,11 @@ This platform transforms a beloved local family business into an international l
 
 ## The Solution
 - **Luxury Bilingual Storefront (EN / AR RTL):** Editorial storefront inspired by Al Telal with instant English/Arabic language switching, automatic font swaps, and full RTL mirroring.
-- **Compact Bespoke Spec Studio (`/customize`):** A fixed, zero-scroll (`h-[100dvh]`) luxury photo + textual specification builder allowing customers to:
-  1. Choose among **9 regional & official cuts** (Omani Classic, Omani Gov, Emirati Kandura, Saudi Royal Thobe, Qatari Executive Thobe, Kuwaiti Classic, Kuwaiti Contrast, Kuwaiti Gov Shirt Collar, and Bahraini Abboodi).
-  2. Configure **micro-details** (Abboodi collar gap `V-Shape`/`Sharp Box`, `0/1/2` collar buttons, placket, cuffs, pockets, lower drape, tassel/button/embroidery colors).
-  3. Select from curated **fabrics** (Japanese Toyobo, Swiss Cotton Poplin, Italian Merino Wool, Batinah Linen, British Herringbone, Zenith Twill) with live shade preview and full textile specs (origin, GSM, weave, season).
-  4. Enter standard sizes (`S–3XL`) or custom **8-point textual measurements** (`in ↔ cm` auto-conversion) displayed in a structured live **Specification Sheet** alongside the zoomable cut reference photo, plus Sohar showroom/home fitting requests.
-  5. Share builds via URL, add to cart, or export the complete textual spec sheet directly via **WhatsApp** or **Call (`+968 9956 8238`)**.
+- **Compact Bespoke Spec Studio (`/customize`):** A fixed, zero-scroll (`h-[100dvh]`) studio combining a **unified same-person, same-pose interactive preview** (`ThobeFigurePreview`) with 3 clean tabs (**`Design`**, **`Fabric`**, **`Fit`**):
+  1. **`Design` (Cut Identity + Details Combined):** Choose among **9 regional & official cuts** with a **Locked Identity card** protecting the name-defining feature (e.g., Abboodi open `V-Shape`/`Sharp Box` collar gap, Saudi `2` vertical collar buttons, Kuwaiti Gov folded shirt collar, Kuwaiti Classic/Contrast `1` button, Qatari stiff folded collar + pointed placket, Emirati collarless + long Tarboosh, Omani collarless + Sanjaf + side Furakha). Below the locked collar, customers **mix & match** chest/placket (e.g., Abboodi V-cut + Emirati chest tarboosh), hand/cuff, pocket, lower drape, button material, and accent color.
+  2. **`Fabric`:** Displays **close-shot macro fabric swatch photos (`public/images/fabric-*.jpg`) side-by-side with color swatches** so customers can judge weave texture and shade visually before ordering.
+  3. **`Fit`:** Defaults strictly to **custom 8-point tailor measurements** (`Height / Length`, `Shoulder / Kadh`, `Neck / Gola`, `Sleeve / Hata`, `Chest`, `Waist / Maja`, `Cuff`, `Hem / Bottom`) in `in ↔ cm`, rendered as **live callout lines directly beside the human figure** (no `S/M/L` sizing default).
+  4. **Customized Specs Panel & Export:** Desktop panel lists every locked and customized detail live; share builds via URL, add to cart, or export full specs + measurements via **WhatsApp** or **Call (`+968 9956 8238`)**.
 - **3-Role Account & Order Portal:** Local browser-persisted portal for **Customer** (signup + Google mock, editable profile, 24h direct order edit, post-stitching update requests), **Tailor** (Admin approval gate, status updates, approve/reject requests), and **Admin** (login-only, `+ / -` financial ledger, tailor approvals, all orders).
 - **Multi-Country & Multi-Currency Engine:** Defaults to **Oman (`OMR`)** with live conversion across **UAE (`AED`)**, **Qatar (`QAR`)**, **Saudi Arabia (`SAR`)**, **Bahrain (`BHD`)**, **Kuwait (`KWD`)**, and **United States (`USD`)**, persisted in `localStorage`.
 - **International Technical SEO & GEO:** Rich JSON-LD schemas (`ClothingStore`, `LocalBusiness`, `Product`, `Service`, `FAQPage`), `hreflang` alternates, dynamic metadata, `sitemap.xml`, and AI-friendly `robots.txt`.
@@ -69,6 +68,7 @@ khayatmubeen/
 │   │   ├── sitemap.ts          # Dynamic XML sitemap
 │   │   └── robots.ts           # Search engine & AI crawler rules (GEO)
 │   ├── components/
+│   │   ├── customize/          # ThobeFigurePreview (same-pose figure + measurement callouts), cutRules.ts (locked identity rules)
 │   │   ├── home/               # HeroCarousel, RegionalStyleGrid, FeaturedProducts (12 curated), Heritage/GEO
 │   │   └── layout/             # SiteHeader, BottomNav, SiteFooter, CartDrawer, SearchAndQuickView, ImageViewerModal, LanguageSync
 │   ├── lib/

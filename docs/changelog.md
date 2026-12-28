@@ -2,6 +2,18 @@
 
 All notable changes to **Mobin Gents Tailor (خياط مبين)** are documented in this file.
 
+## [1.5.0] - 2026-12-28
+### Added
+- Created **`ThobeFigurePreview`** (`src/components/customize/ThobeFigurePreview.tsx`): consistent **same-person, same-pose interactive bespoke preview** so the human model and position never change when switching cuts — only the collar, gap, buttons, chest/placket, cuffs, pockets, lower drape, weave texture, and fabric/accent colors change live.
+- Added **`cutRules.ts`** (`src/components/customize/cutRules.ts`) encoding the **locked name-defining signature** of all 9 cuts from the marked reference photos, plus independent mix-and-match chest/placket & hand/cuff options.
+- Added **live tailor measurement callout lines beside the human figure** (`Height`, `Shoulder/Kadh`, `Neck/Gola`, `Sleeve/Hata`, `Chest`, `Waist/Maja`, `Cuff`, `Hem`).
+- Added **close-shot macro fabric swatch photos side-by-side with color swatches** inside the `Fabric` tab and active preview badge (tap to zoom fullscreen).
+
+### Changed
+- Combined **`Cut` and `Details` into one unified `Design` tab** (3-tab studio: `Design`, `Fabric`, `Fit`) showing the fixed identity at the top and mix-and-match customizations below (e.g., keeping Bahraini Abboodi V-cut while pairing an Emirati chest tarboosh).
+- Changed default `sizeMode` in `useStore.ts` from `standard` (`S/M/L`) to **`custom`** tailor measurements with `in ↔ cm` auto-conversion.
+- Updated WhatsApp export & cart summary tags to include fixed cut identity, chest/cuff mix-and-match specs, and all 8 custom tailor measurements.
+
 ## [1.4.4] - 2026-12-28
 ### Added
 - Added Google Search Console HTML verification file (`public/google69d2da68964784c9.html`) served at `/google69d2da68964784c9.html` for `https://khayatmubeen.vercel.app/`.

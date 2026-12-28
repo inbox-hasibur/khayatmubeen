@@ -30,14 +30,14 @@ Modular sprint-wise tracking of implemented and upcoming features.
 - [x] Dedicated `/heritage` (Aqar, Shinas flagship only) page
 - [x] Bilingual SEO/GEO **Blog** (`/blog` & `/blog/types-of-thobes-explained`) with Quick Comparison table, FAQs, and `Article` JSON-LD schema
 
-## Sprint 4 — Compact Textual Bespoke Spec Studio (`/customize`)
-- [x] **Zero-scroll fixed full-viewport layout** (`h-[100dvh] overflow-hidden`) on mobile & desktop — no scrolling down past images
-- [x] Removed unrealistic procedural Three.js 3D mannequin (`src/components/3d/`) in favor of authentic zoomable cut photography + clean textual specs
-- [x] Live structured **Textual Specification Sheet** displaying **Fabric & Colors**, **Tailoring Details**, and **8-point Measurements Summary** (`Length`, `Chest`, `Waist`, `Shoulder`, `Sleeve`, `Neck`, `Cuff`, `Hem`)
-- [x] **Compact image-free option pills & sub-tabs** (`Cut`, `Details`, `Fabric`, `Fit`) for fast mobile customization
-- [x] Persistent **top-left Back button**, shareable URLs, full textual WhatsApp export, and one-tap Call (`+968 9956 8238`)
-- [x] All **9 sensitive regional cuts**, **Abboodi V-Gap vs Sharp Box**, **0/1/2 collar buttons**, **Emirati flow drape**, and live `in ↔ cm` auto-converting measurements
-- [x] Updated all storefront, SEO, and heritage copy to accurately reflect the Bespoke Spec Studio (removed procedural 3D / Muscat references)
+## Sprint 4 — Unified Same-Pose Bespoke Studio (`/customize`)
+- [x] **Zero-scroll fixed full-viewport layout** (`h-[100dvh] overflow-hidden`) with **3 combined tabs**: `Design`, `Fabric`, `Fit`
+- [x] **Combined `Design` tab** merging Cut Identity & Details — shows **Locked Name-Defining Feature** (`Lock` badge) at top (based on all 7 marked customer photos) and **Mix & Match** secondary options below (e.g., Abboodi V-Cut + Emirati Tarboosh chest + buttoned/open cuffs)
+- [x] **Same-person, same-pose interactive preview (`ThobeFigurePreview`)** where the head/pose never shifts — only collar, gap, chest/placket, cuffs, pockets, drape, buttons, weave & colors update live, plus `Full` / `Collar Zoom` / `Real Photo` controls
+- [x] **Close-shot macro fabric swatch photos beside color dots** inside the `Fabric` tab (plus active zoomable preview bar)
+- [x] **Custom Tailor Measurements as default** (removed `S/M/L` default) with bilingual tailor labels (`Height`, `Kadh`, `Gola`, `Hata`, `Chest`, `Maja`, `Cuff`, `Hem`) displayed as **live callout lines directly beside the person**
+- [x] Live Customized Specs summary panel, shareable URLs, full WhatsApp export, and one-tap Call (`+968 9956 8238`)
+- [x] Updated all storefront, SEO, and heritage copy to accurately reflect the Bespoke Studio (removed procedural 3D / Muscat references)
 
 ## Sprint 5 — 3-Role Auth, Orders & Dashboards
 - [x] Unified `/login` portal supporting **Customer** (instant signup + Google Auth), **Tailor** (registration pending Admin approval), and **Admin** (login-only, no public registration)
