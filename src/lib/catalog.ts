@@ -98,14 +98,14 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     nameAr: "الدشداشة العُمانية الكلاسيكية",
     shortNameEn: "Omani Classic",
     shortNameAr: "عُماني كلاسيكي",
-    originEn: "Sohar, Oman",
-    originAr: "صحار، سلطنة عُمان",
+    originEn: "Aqar, Shinas, Oman",
+    originAr: "العقر، شناص، سلطنة عُمان",
     taglineEn: "Signature Furakha Tassel & Hand Embroidery",
     taglineAr: "الفراخة العُمانية والتطريز اليدوي الأصيل",
     descriptionEn:
-      "Our Sohar house signature since 1988. Collarless round neckline bordered with fine geometric Sanjaf embroidery, vertical chest placket, embroidered cuff edges, and the unmistakable right-side Omani Furakha tassel.",
+      "Our Aqar, Shinas house signature since 1988. Collarless round neckline bordered with fine geometric Sanjaf embroidery, vertical chest placket, embroidered cuff edges, and the unmistakable right-side Omani Furakha tassel.",
     descriptionAr:
-      "توقيع دار خياط مبين في صحار منذ ١٩٨٨. ياقة دائرية بدون قبة محاطة بتطريز سنجاف هندسي مع جيب صدري مطرز وفراخة عُمانية جانبية أنيقة.",
+      "توقيع دار خياط مبين في العقر، شناص منذ ١٩٨٨. ياقة دائرية بدون قبة محاطة بتطريز سنجاف هندسي مع جيب صدري مطرز وفراخة عُمانية جانبية أنيقة.",
     specRulesEn: [
       "Collarless round neckline with geometric Sanjaf border",
       "Side-mounted braided Furakha tassel (right chest)",
@@ -543,9 +543,9 @@ export const FABRICS: FabricOption[] = [
     compositionAr: "١٠٠٪ قطن ياباني عالي الالتواء مضاد للتجعد",
     weave: "toyobo",
     descriptionEn:
-      "The Sohar customer favorite (total ~11–13 OMR). Featherlight cool-touch drape, exceptional opacity, and breathable comfort in 45°C summer heat.",
+      "Our Shinas customer favorite (total ~11–13 OMR). Featherlight cool-touch drape, exceptional opacity, and breathable comfort in 45°C summer heat.",
     descriptionAr:
-      "المفضل لدى عملائنا في صحار (إجمالي تقريبي ١١–١٣ ر.ع.). خفة فائقة وبرودة عند اللمس ومقاومة للتجعد.",
+      "المفضل لدى عملائنا في شناص (إجمالي تقريبي ١١–١٣ ر.ع.). خفة فائقة وبرودة عند اللمس ومقاومة للتجعد.",
     priceDeltaOMR: 3.5,
     roughness: 0.56,
     metalness: 0.04,
@@ -564,8 +564,8 @@ export const FABRICS: FabricOption[] = [
     id: "omani-summer-linen",
     nameEn: "Batinah Breathable Summer Linen",
     nameAr: "كتان الباطنة الصيفي المسامي",
-    originEn: "Curated for Sohar, Oman",
-    originAr: "مختار خصيصاً لصحار، عُمان",
+    originEn: "Curated for Aqar, Shinas, Oman",
+    originAr: "مختار خصيصاً لالعقر، شناص، عُمان",
     originKey: "Oman",
     season: "summer",
     gsm: 155,
@@ -573,9 +573,9 @@ export const FABRICS: FabricOption[] = [
     compositionAr: "٦٥٪ كتان بلجيكي، ٣٥٪ قطن ناعم",
     weave: "linen",
     descriptionEn:
-      "Organic slub weave engineered for coastal humidity in Sohar. Softens beautifully after every wash while maintaining a refined tailored drape.",
+      "Organic slub weave engineered for coastal humidity in Shinas. Softens beautifully after every wash while maintaining a refined tailored drape.",
     descriptionAr:
-      "نسيج طبيعي مسامي مصمم لرطوبة السواحل في صحار، يزداد نعومة وأناقة مع كل استخدام.",
+      "نسيج طبيعي مسامي مصمم لرطوبة السواحل في شناص، يزداد نعومة وأناقة مع كل استخدام.",
     priceDeltaOMR: 4.5,
     roughness: 0.88,
     metalness: 0.0,
@@ -706,8 +706,8 @@ export const PRODUCTS: ProductItem[] = [
   // OMANI (4 distinct designs & colors)
   {
     id: "prod-omani-royal-white",
-    nameEn: "Sohar Signature Omani Dishdasha",
-    nameAr: "دشداشة صحار العُمانية الفاخرة",
+    nameEn: "Shinas Signature Omani Dishdasha",
+    nameAr: "دشداشة شناص العُمانية الفاخرة",
     category: "omani",
     cutId: "omani-classic",
     fabricId: "toyobo-super-white",
@@ -1171,7 +1171,7 @@ export const PRODUCTS: ProductItem[] = [
     badgeEn: "Kids Edition",
     badgeAr: "مجموعة الأطفال",
     descriptionEn:
-      "Crafted with the same Sohar precision for the next generation. Available in Omani sand tassel and Bahraini midnight navy.",
+      "Crafted with the same Aqar, Shinas precision for the next generation. Available in Omani sand tassel and Bahraini midnight navy.",
     descriptionAr:
       "بنفس دقة الخياطة العُمانية للجيل الجديد. متوفر بلون الرمل العُماني والأزرق البحريني.",
     sizes: ["34", "38", "42", "46", "50"],
@@ -1200,8 +1200,8 @@ export const TESTIMONIALS: Testimonial[] = [
     id: "rev-1",
     nameEn: "Salim Al Balushi",
     nameAr: "سالم البلوشي",
-    locationEn: "Sohar, Oman",
-    locationAr: "صحار، عُمان",
+    locationEn: "Aqar, Shinas, Oman",
+    locationAr: "العقر، شناص، عُمان",
     roleEn: "Senior Ministry Director",
     roleAr: "مدير أول بجهة حكومية",
     quoteEn:
@@ -1220,9 +1220,9 @@ export const TESTIMONIALS: Testimonial[] = [
     roleEn: "Corporate Executive",
     roleAr: "مسؤول تنفيذي",
     quoteEn:
-      "I ordered three custom Japanese Toyobo Dishdashas through the online studio for my wedding week. The collar embroidery tension and exact shoulder fall are unmatched in Sohar.",
+      "I ordered three custom Japanese Toyobo Dishdashas through the online studio for my wedding week. The collar embroidery tension and exact shoulder fall are unmatched in Shinas.",
     quoteAr:
-      "طلبت ثلاث دشاديش تويوبو ياباني عبر الاستوديو الرقمي لأسبوع زفافي. دقة التطريز وقياس الكتف لا مثيل لها في صحار.",
+      "طلبت ثلاث دشاديش تويوبو ياباني عبر الاستوديو الرقمي لأسبوع زفافي. دقة التطريز وقياس الكتف لا مثيل لها في شناص.",
     rating: 5,
     yearsCustomer: "12 Years",
   },
@@ -1269,12 +1269,12 @@ export interface HeritageMilestone {
 export const HERITAGE_MILESTONES: HeritageMilestone[] = [
   {
     year: "1988",
-    titleEn: "Founded in the Heart of Sohar",
-    titleAr: "التأسيس في قلب صحار",
+    titleEn: "Founded in the Aqar, Shinas",
+    titleAr: "التأسيس في العقر، شناص",
     descriptionEn:
       "Established as a family bespoke house dedicated to hand-stitched Omani Dishdashas and traditional Furakha tassels, serving Al Batinah North.",
     descriptionAr:
-      "انطلقت الدار العائلية في صحار متخصصة في تفصيل الدشداشة العُمانية والفراخة اليدوية لخدمة أهالي شمال الباطنة.",
+      "انطلقت الدار العائلية في العقر، شناص متخصصة في تفصيل الدشداشة العُمانية والفراخة اليدوية لخدمة أهالي شمال الباطنة.",
   },
   {
     year: "2001",
@@ -1299,9 +1299,9 @@ export const HERITAGE_MILESTONES: HeritageMilestone[] = [
     titleEn: "Global Bespoke Studio Launch",
     titleAr: "إطلاق استوديو التفصيل العالمي",
     descriptionEn:
-      "Honoring 38 years of Sohar trust by taking Mobin Gents Tailor (خياط مبين) across the GCC, UK, and USA with structured online fabric, color & measurement ordering and live order tracking.",
+      "Honoring 38 years of Aqar, Shinas trust by taking Mobin Gents Tailor (خياط مبين) across the GCC, UK, and USA with structured online fabric, color & measurement ordering and live order tracking.",
     descriptionAr:
-      "تتويجاً لـ ٣٨ عاماً من الثقة في صحار، ينطلق خياط مبين إلى الخليج والعالم عبر تجربة تفصيل إلكترونية متكاملة للأقمشة والألوان والمقاسات مع تتبع الطلبات.",
+      "تتويجاً لـ ٣٨ عاماً من الثقة في العقر، شناص، ينطلق خياط مبين إلى الخليج والعالم عبر تجربة تفصيل إلكترونية متكاملة للأقمشة والألوان والمقاسات مع تتبع الطلبات.",
   },
 ];
 
@@ -1335,15 +1335,15 @@ export const GEO_FAQS: FaqItem[] = [
     questionEn: "Where is Mobin Gents Tailor (خياط مبين) located and do you ship internationally?",
     questionAr: "أين يقع خياط مبين وهل يتوفر الشحن الدولي؟",
     answerEn:
-      "Our flagship showroom is currently located in Sohar, Al Batinah North, Oman. We ship across Oman, UAE, Qatar, Saudi Arabia, Bahrain, Kuwait, and worldwide (USA, UK, Europe) via express courier.",
+      "Our flagship showroom is currently located in Aqar, Shinas, Al Batinah North, Oman. We ship across Oman, UAE, Qatar, Saudi Arabia, Bahrain, Kuwait, and worldwide (USA, UK, Europe) via express courier.",
     answerAr:
-      "معرضنا الرئيسي حالياً في صحار، شمال الباطنة، سلطنة عُمان، مع خدمة شحن سريع لكافة ولايات السلطنة ودول الخليج والعالم.",
+      "معرضنا الرئيسي حالياً في العقر، شناص، شمال الباطنة، سلطنة عُمان، مع خدمة شحن سريع لكافة ولايات السلطنة ودول الخليج والعالم.",
   },
   {
     questionEn: "Can I edit or update my custom order after placing it online?",
     questionAr: "هل يمكنني تعديل طلبي بعد إرساله عبر الموقع؟",
     answerEn:
-      "Yes. Logged-in customers can view their order history and edit details directly within 24 hours before stitching starts. Once a tailor begins stitching, you can submit an Update Request from your dashboard, which our tailor reviews and approves or rejects. You can also call our Sohar shop directly anytime.",
+      "Yes. Logged-in customers can view their order history and edit details directly within 24 hours before stitching starts. Once a tailor begins stitching, you can submit an Update Request from your dashboard, which our tailor reviews and approves or rejects. You can also call our Aqar, Shinas shop directly anytime.",
     answerAr:
       "نعم. يمكنك تعديل تفاصيل الطلب مباشرة خلال ٢٤ ساعة قبل بدء الخياطة. وبعد بدء التفصيل، يمكنك إرسال طلب تعديل من لوحة حسابك ليقوم الخياط بالموافقة عليه أو رفضه، كما يمكنك الاتصال بنا مباشرة.",
   },

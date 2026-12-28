@@ -42,11 +42,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Mobin Gents Tailor | خياط مبين — Bespoke Omani Dishdasha, Qatari & Saudi Thobe | Sohar, Oman",
+      "Mobin Gents Tailor | خياط مبين — Bespoke Omani Dishdasha, Qatari & Saudi Thobe | Aqar, Shinas, Oman",
     template: "%s | Mobin Gents Tailor — خياط مبين",
   },
   description:
-    "Established in 1988 in Sohar, Oman (38 years of excellence). Mobin Gents Tailor (خياط مبين) crafts bespoke Omani Dishdasha, Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti (Classic & Gov Shirt Collar), and Bahraini Abboodi Thobes. Avg 10–15 OMR depending on fabric & measurements. Online Bespoke Spec Studio & worldwide shipping.",
+    "Established in 1988 in Al Aqar, Shinas, Oman (38 years of excellence). Mobin Gents Tailor (خياط مبين) crafts bespoke Omani Dishdasha, Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti (Classic & Gov Shirt Collar), and Bahraini Abboodi Thobes. Avg 10–15 OMR depending on fabric & measurements. Online Bespoke Spec Studio & worldwide shipping.",
   keywords: [
     "Mobin Gents Tailor",
     "Mubin Gents Tailor",
@@ -54,12 +54,13 @@ export const metadata: Metadata = {
     "khayatmubeen",
     "Khayat Mubeen",
     "خياط مبين",
-    "Khayat Mobin Sohar",
-    "Mubin Tailor Sohar",
+    "Khayat Mobin Shinas",
+    "Mubin Tailor Shinas",
+    "Tailor in Aqar Shinas",
+    "Best Tailor in Shinas",
     "Omani Dishdasha",
     "دشداشة عمانية",
     "Government Standard Omani Dishdasha",
-    "Best Tailor in Sohar",
     "Qatari Thobe",
     "Saudi Thobe",
     "Emirati Kandura",
@@ -90,13 +91,13 @@ export const metadata: Metadata = {
     siteName: "Mobin Gents Tailor | خياط مبين",
     title: "Mobin Gents Tailor (خياط مبين) — 38 Years of Omani Tailoring Mastery",
     description:
-      "Bespoke Omani Dishdasha, Emirati Kandura, Qatari, Saudi, Kuwaiti & Bahraini Abboodi Thobes crafted in Sohar, Oman since 1988. Select cut, fabric, color & measurements online with worldwide shipping.",
+      "Bespoke Omani Dishdasha, Emirati Kandura, Qatari, Saudi, Kuwaiti & Bahraini Abboodi Thobes crafted in Aqar, Shinas, Oman since 1988. Select cut, fabric, color & measurements online with worldwide shipping.",
     images: [
       {
         url: "/images/hero-omani.jpg",
         width: 1408,
         height: 768,
-        alt: "Mobin Gents Tailor Sohar Oman — Heritage Omani Dishdasha",
+        alt: "Mobin Gents Tailor Aqar Shinas Oman — Heritage Omani Dishdasha",
       },
     ],
   },

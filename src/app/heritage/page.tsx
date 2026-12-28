@@ -14,12 +14,12 @@ export default function HeritagePage() {
       <section className="relative overflow-hidden bg-charcoal py-24 text-ivory">
         <img
           src="/images/sohar-atelier.jpg"
-          alt="Sohar Atelier Craftsmanship"
+          alt="Aqar Shinas Atelier Craftsmanship"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 md:px-8">
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">
-            {lang === "ar" ? "١٩٨٨ — ٢٠٢٦ • صحار، سلطنة عُمان" : "1988 — 2026 • SOHAR, OMAN"}
+            {lang === "ar" ? "١٩٨٨ — ٢٠٢٦ • العقر، شناص، سلطنة عُمان" : "1988 — 2026 • AQAR, SHINAS, OMAN"}
           </p>
           <h1 className="mt-3 max-w-3xl font-display text-4xl font-medium md:text-6xl">
             {lang === "ar"
@@ -28,8 +28,8 @@ export default function HeritagePage() {
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-sand/85 sm:text-base">
             {lang === "ar"
-              ? "من دار عائلية أصيلة في قلب صحار إلى علامة خليجية ودولية تجمع بين أصالة اليد وخبرة الأجيال وتجربة التفصيل المخصص عبر الإنترنت."
-              : "What began as a trusted family tailoring atelier in Sohar has dressed generations of Omani gentlemen—expanding today from Al Batinah North across the GCC and worldwide."}
+              ? "من دار عائلية أصيلة في العقر، شناص إلى علامة خليجية ودولية تجمع بين أصالة اليد وخبرة الأجيال وتجربة التفصيل المخصص عبر الإنترنت."
+              : "What began as a trusted family tailoring atelier in Aqar, Shinas has dressed generations of Omani gentlemen—expanding today from Al Batinah North across the GCC and worldwide."}
           </p>
         </div>
       </section>
@@ -71,21 +71,21 @@ export default function HeritagePage() {
         </div>
       </section>
 
-      {/* Sohar Flagship ONLY + Direct Call/WhatsApp (NO opening hours, NO Muscat branch) */}
+      {/* Aqar, Shinas Flagship ONLY + Direct Call/WhatsApp (NO opening hours) */}
       <section id="showrooms" className="sand-surface py-16 md:py-20">
         <div className="mx-auto max-w-[1440px] px-4 md:px-8">
           <div className="mb-14 grid gap-6 md:grid-cols-2">
             <div className="border border-sand-dark bg-ivory p-8">
               <Award className="h-6 w-6 text-gold-dark" />
               <h3 className="mt-3 font-display text-2xl font-medium text-charcoal">
-                {lang === "ar" ? "المعرض الرئيسي — صحار فقط" : "Flagship Atelier — Sohar"}
+                {lang === "ar" ? "المعرض الرئيسي — العقر، شناص" : "Flagship Atelier — Aqar, Shinas"}
               </h3>
               <p className="mt-3 flex items-start gap-2 text-sm text-muted">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
                 <span>
                   {lang === "ar"
-                    ? "السوق المركزي، شمال الباطنة، صحار، سلطنة عُمان (لا يوجد فرع في مسقط حالياً)."
-                    : "Central Souq District, Al Batinah North, Sohar, Sultanate of Oman (Sohar is currently our only physical branch)."}
+                    ? "العقر، شناص، شمال الباطنة، سلطنة عُمان (فرع العقر، شناص فقط حالياً)."
+                    : "Aqar, Shinas, Al Batinah North, Sultanate of Oman (Aqar, Shinas is currently our only physical branch)."}
                 </span>
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
@@ -97,7 +97,7 @@ export default function HeritagePage() {
                   <span className="tabular-nums">{SHOP_PHONE_DISPLAY}</span>
                 </a>
                 <a
-                  href={buildWhatsAppUrl("Hello Mobin Gents Tailor (خياط مبين), Sohar!")}
+                  href={buildWhatsAppUrl("Hello Mobin Gents Tailor (خياط مبين), Aqar, Shinas!")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-gold px-5 py-2.5 text-xs font-semibold text-charcoal"

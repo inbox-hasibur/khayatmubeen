@@ -3,15 +3,15 @@ export type Lang = "en" | "ar";
 export const UI_TEXT = {
   brandName: { en: "Mobin Gents Tailor", ar: "خياط مبين" },
   brandShort: { en: "MOBIN", ar: "خياط مبين" },
-  brandSub: { en: "SOHAR • EST. 1988", ar: "صحار • منذ ١٩٨٨" },
+  brandSub: { en: "SHINAS • EST. 1988", ar: "شناص • منذ ١٩٨٨" },
   announcements: [
     {
-      en: "38 Years of Tailoring Mastery in Sohar • Now Shipping Worldwide",
-      ar: "٣٨ عاماً من إتقان الخياطة في صحار • شحن سريع لجميع أنحاء العالم",
+      en: "38 Years of Tailoring Mastery in Aqar, Shinas • Now Shipping Worldwide",
+      ar: "٣٨ عاماً من إتقان الخياطة في العقر، شناص • شحن سريع لجميع أنحاء العالم",
     },
     {
-      en: "Free Alterations in Sohar • Official Government Standard Cuts",
-      ar: "تعديلات مجانية في صحار • قصات رسمية معتمدة للجهات الحكومية",
+      en: "Free Alterations in Aqar, Shinas • Official Government Standard Cuts",
+      ar: "تعديلات مجانية في العقر، شناص • قصات رسمية معتمدة للجهات الحكومية",
     },
     {
       en: "Custom Thobe Studio — Select Cut, Fabric, Shade & Exact Measurements",
@@ -32,14 +32,14 @@ export const UI_TEXT = {
   },
   hero: [
     {
-      eyebrow: { en: "EST. 1988 • SOHAR, OMAN", ar: "تأسس عام ١٩٨٨ • صحار، عُمان" },
+      eyebrow: { en: "EST. 1988 • AQAR, SHINAS, OMAN", ar: "تأسس عام ١٩٨٨ • العقر، شناص، عُمان" },
       title: {
         en: "The Signature of Omani Craftsmanship",
         ar: "توقيع الحرفية العُمانية الأصيلة",
       },
       subtitle: {
-        en: "Thirty-eight years serving generations from Sohar, Oman. Avg 10–15 OMR depending on fabric & measurements.",
-        ar: "ثمانية وثلاثون عاماً في خدمة الأجيال من صحار، عُمان. متوسط ١٠–١٥ ر.ع. حسب القماش والمقاس.",
+        en: "Thirty-eight years serving generations from Aqar, Shinas, Oman. Avg 10–15 OMR depending on fabric & measurements.",
+        ar: "ثمانية وثلاثون عاماً في خدمة الأجيال من العقر، شناص، عُمان. متوسط ١٠–١٥ ر.ع. حسب القماش والمقاس.",
       },
       ctaPrimary: { en: "Customize Now", ar: "ابدأ التفصيل" },
       ctaSecondary: { en: "Explore Collections", ar: "تصفح المجموعات" },
@@ -83,13 +83,13 @@ export const UI_TEXT = {
   sections: {
     regionalTitle: { en: "Shop by Regional Cut", ar: "تسوّق حسب القصة الخليجية" },
     regionalSubtitle: {
-      en: "Every Gulf silhouette carries unmistakable collar, placket, button, and cuff regulations—engineered to perfection by our Sohar master tailors.",
-      ar: "لكل دولة خليجية تفاصيلها الدقيقة في الياقة والمرد والأزرار والأساور — متقنة بأنامل خبرائنا في صحار.",
+      en: "Every Gulf silhouette carries unmistakable collar, placket, button, and cuff regulations—engineered to perfection by our Shinas master tailors.",
+      ar: "لكل دولة خليجية تفاصيلها الدقيقة في الياقة والمرد والأزرار والأساور — متقنة بأنامل خبرائنا في العقر، شناص.",
     },
     bestSellingTitle: { en: "Signature Ready-Made & Seasonal", ar: "الأكثر مبيعاً والموسمية" },
     bestSellingSubtitle: {
-      en: "Instant luxury dispatch from Sohar, or customize any piece with your fabric, color, and measurements.",
-      ar: "شحن فوري فاخر من صحار، أو خصّص أي قطعة بالقماش واللون والمقاس.",
+      en: "Instant luxury dispatch from Aqar, Shinas, or customize any piece with your fabric, color, and measurements.",
+      ar: "شحن فوري فاخر من العقر، شناص، أو خصّص أي قطعة بالقماش واللون والمقاس.",
     },
     studioBannerEyebrow: {
       en: "CLEAR SPECIFICATION BUILDER",
@@ -103,14 +103,14 @@ export const UI_TEXT = {
       en: "Select your regional cut, Abboodi V/Box collar gap, Kuwaiti shirt collar, 1 vs 2 collar buttons, Japanese Toyobo or Italian Merino fabric shade, and exact textual measurements in inches or cm before ordering.",
       ar: "اختر قصتك الخليجية، فتحة ياقة عبودي (V أو مربعة)، ياقة الكويت الرسمية، عدد أزرار الياقة، لون القماش، ومقاساتك الدقيقة بالسنتيمتر أو الإنش قبل الطلب.",
     },
-    heritageEyebrow: { en: "1988 — 2026 • SOHAR TO THE WORLD", ar: "١٩٨٨ — ٢٠٢٦ • من صحار إلى العالم" },
+    heritageEyebrow: { en: "1988 — 2026 • AQAR, SHINAS TO THE WORLD", ar: "١٩٨٨ — ٢٠٢٦ • من العقر، شناص إلى العالم" },
     heritageTitle: {
       en: "Our 38-Year Tailoring Legacy",
       ar: "إرثنا في عالم الخياطة منذ ٣٨ عاماً",
     },
     reviewsTitle: {
-      en: "Trusted by Generations in Sohar & GCC",
-      ar: "ثقة الأجيال في صحار ودول الخليج",
+      en: "Trusted by Generations in Shinas & GCC",
+      ar: "ثقة الأجيال في شناص ودول الخليج",
     },
     faqTitle: {
       en: "Gulf Tailoring Guide & FAQ",
@@ -125,8 +125,8 @@ export const UI_TEXT = {
     {
       title: { en: "Worldwide Express Shipping", ar: "شحن دولي سريع" },
       desc: {
-        en: "Sohar & Oman in 1–2 days; GCC & USA via DHL Express.",
-        ar: "صحار وعُمان خلال ١–٢ يوم؛ الخليج وأمريكا عبر DHL.",
+        en: "Shinas & Oman in 1–2 days; GCC & USA via DHL Express.",
+        ar: "شناص وعُمان خلال ١–٢ يوم؛ الخليج وأمريكا عبر DHL.",
       },
     },
     {
@@ -137,10 +137,10 @@ export const UI_TEXT = {
       },
     },
     {
-      title: { en: "Free Alterations in Sohar", ar: "تعديلات مجانية في صحار" },
+      title: { en: "Free Alterations in Shinas", ar: "تعديلات مجانية في شناص" },
       desc: {
         en: "Complimentary lifetime fit refinements at our flagship.",
-        ar: "تعديلات مجانية لضمان المقاس المثالي في دارنا بصحار.",
+        ar: "تعديلات مجانية لضمان المقاس المثالي في دارنا بالعقر، شناص.",
       },
     },
     {
@@ -168,8 +168,8 @@ export const UI_TEXT = {
     },
     countryLabel: { en: "Shipping & Currency", ar: "الدولة والعملة" },
     rights: {
-      en: "© 2026 Mobin Gents Tailor (خياط مبين). All rights reserved. Sohar, Sultanate of Oman.",
-      ar: "© ٢٠٢٦ خياط مبين. جميع الحقوق محفوظة. صحار، سلطنة عُمان.",
+      en: "© 2026 Mobin Gents Tailor (خياط مبين). All rights reserved. Aqar, Shinas, Sultanate of Oman.",
+      ar: "© ٢٠٢٦ خياط مبين. جميع الحقوق محفوظة. العقر، شناص، سلطنة عُمان.",
     },
   },
   cart: {

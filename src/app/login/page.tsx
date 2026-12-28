@@ -43,7 +43,7 @@ function LoginInner() {
         items: cart,
         totalOMR: subtotal,
         countryCode,
-        shippingAddress: "Sohar, Oman",
+        shippingAddress: "Aqar, Shinas, Oman",
         phone: phone || "",
       });
       clearCart();

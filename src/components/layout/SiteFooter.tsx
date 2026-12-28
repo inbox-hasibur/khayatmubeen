@@ -85,8 +85,8 @@ export default function SiteFooter() {
           </div>
           <p className="text-xs leading-relaxed text-sand/70">
             {lang === "ar"
-              ? "دار خياطة عُمانية عريقة تأسست عام ١٩٨٨ في صحار. نقدم تفصيل الدشداشة العُمانية وكافة القصات الخليجية بمتوسط ١٠–١٥ ر.ع. (يتغير حسب القماش والمقاس)."
-              : "A heritage Omani gents tailoring house established in Sohar in 1988. Average bespoke pricing 10–15 OMR (varies by fabric & measurements)."}
+              ? "دار خياطة عُمانية عريقة تأسست عام ١٩٨٨ في العقر، شناص. نقدم تفصيل الدشداشة العُمانية وكافة القصات الخليجية بمتوسط ١٠–١٥ ر.ع. (يتغير حسب القماش والمقاس)."
+              : "A heritage Omani gents tailoring house established in Aqar, Shinas in 1988. Average bespoke pricing 10–15 OMR (varies by fabric & measurements)."}
           </p>
           <div className="flex flex-col gap-2 pt-1">
             <a
@@ -145,7 +145,7 @@ export default function SiteFooter() {
           </ul>
         </div>
 
-        {/* Sohar Flagship ONLY (no opening hours, no Muscat branch) */}
+        {/* Aqar, Shinas Flagship ONLY (no opening hours) */}
         <div>
           <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
             {lang === "ar" ? "موقعنا الرئيسي" : "Flagship Location"}
@@ -155,14 +155,14 @@ export default function SiteFooter() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <span>
                 {lang === "ar"
-                  ? "السوق المركزي، صحار، شمال الباطنة، سلطنة عُمان (فرع صحار فقط حالياً مع شحن دولي)"
-                  : "Central Souq District, Sohar, Al Batinah North, Sultanate of Oman (Sohar flagship only — worldwide shipping)"}
+                  ? "العقر، شناص، شمال الباطنة، سلطنة عُمان (فرع العقر، شناص فقط حالياً مع شحن دولي)"
+                  : "Aqar, Shinas, Al Batinah North, Sultanate of Oman (Aqar, Shinas flagship only — worldwide shipping)"}
               </span>
             </li>
             <li className="text-[11px] text-sand/60">
               {lang === "ar"
                 ? "للاستفسار أو تأكيد المقاس، اتصل بنا مباشرة أو تواصل عبر واتساب في أي وقت."
-                : "Call or WhatsApp our Sohar tailors directly anytime for custom orders, urgent fittings, or measurements."}
+                : "Call or WhatsApp our Aqar, Shinas tailors directly anytime for custom orders, urgent fittings, or measurements."}
             </li>
           </ul>
 

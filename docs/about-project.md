@@ -1,14 +1,14 @@
 # About Mobin Gents Tailor (خياط مبين)
 
 ## Main Concept
-**Mobin Gents Tailor (خياط مبين)** is a heritage gents tailoring house established in **1988** in **Sohar, Al Batinah North, Oman**, with **38 years** of continuous tailoring mastery serving generations across Sohar and the GCC.
+**Mobin Gents Tailor (خياط مبين)** is a heritage gents tailoring house established in **1988** in **Aqar, Shinas, Al Batinah North, Oman**, with **38 years** of continuous tailoring mastery serving generations across Shinas, Al Batinah North, and the GCC.
 
 This platform transforms a beloved local family business into an international luxury e-commerce brand and **compact online bespoke tailoring specification studio**, visually benchmarked against leading Gulf menswear houses like Al Telal.
 
 ---
 
 ## The Problem
-- **Local-only visibility:** Despite 38 years of strong word-of-mouth reputation and thousands of satisfied clients in Sohar, international and GCC customers had no digital storefront to discover or order from the brand.
+- **Local-only visibility:** Despite 38 years of strong word-of-mouth reputation and thousands of satisfied clients in Aqar, Shinas, international and GCC customers had no digital storefront to discover or order from the brand.
 - **Subtle regional & official dress-code variations:** Gulf thobes and dishdashas differ in fine details—collar height, Abboodi V-notch vs. sharp box openings, Kuwaiti government shirt collars, `0/1/2` collar buttons, piping contrast, embroidery width, and Furakha/Tarboosh tassel placement. Standard e-commerce product photos alone cannot capture exact tailoring tolerances cleanly.
 - **Structured specification barrier:** Ordering bespoke garments online requires clear, unambiguous documentation of fabric origin/GSM, primary and accent colors, micro-details, and 8-point measurements in `in` or `cm` for master tailors.
 - **Multi-currency & bilingual friction:** Expanding from Oman to the wider GCC and USA requires seamless English/Arabic (`RTL`) support and automatic price conversion across regional currencies.

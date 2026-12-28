@@ -48,7 +48,7 @@ export interface CustomBuildConfig {
   unit: "cm" | "in";
   measurements: Measurements;
   homeAppointment: boolean;
-  appointmentCity: "Sohar";
+  appointmentCity: "Shinas";
   customerNote: string;
 }
 
@@ -95,7 +95,7 @@ export const DEFAULT_CONFIG: CustomBuildConfig = {
     bottomWidth: "28",
   },
   homeAppointment: false,
-  appointmentCity: "Sohar",
+  appointmentCity: "Shinas",
   customerNote: "",
 };
 

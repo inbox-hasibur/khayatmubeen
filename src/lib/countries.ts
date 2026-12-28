@@ -28,8 +28,8 @@ export const COUNTRIES: CountryCurrency[] = [
     nameAr: "سلطنة عُمان",
     flag: "🇴🇲",
     freeShippingThresholdOMR: 35,
-    shippingDaysEn: "1–2 Days (Sohar & Oman)",
-    shippingDaysAr: "١–٢ يوم (صحار وعُمان)",
+    shippingDaysEn: "1–2 Days (Shinas & Oman)",
+    shippingDaysAr: "١–٢ يوم (شناص وعُمان)",
   },
   {
     code: "AE",

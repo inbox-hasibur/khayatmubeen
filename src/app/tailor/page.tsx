@@ -83,7 +83,7 @@ export default function TailorDashboardPage() {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-sand-dark pb-5">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-dark">
-              SOHAR MASTER TAILOR WORKSPACE
+              AQAR, SHINAS MASTER TAILOR WORKSPACE
             </p>
             <h1 className="font-display text-3xl font-medium text-charcoal">
               {user.name}

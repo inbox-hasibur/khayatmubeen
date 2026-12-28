@@ -73,8 +73,8 @@ export default function SiteHeader() {
 
   const announcementItems = [
     {
-      en: "38 Years in Sohar, Oman • Avg 10–15 OMR • Worldwide Express",
-      ar: "٣٨ عاماً في صحار، عُمان • متوسط ١٠–١٥ ر.ع. • شحن دولي سريع",
+      en: "38 Years in Aqar, Shinas, Oman • Avg 10–15 OMR • Worldwide Express",
+      ar: "٣٨ عاماً في العقر، شناص، عُمان • متوسط ١٠–١٥ ر.ع. • شحن دولي سريع",
     },
     {
       en: `Direct Tailor Line: ${SHOP_PHONE_DISPLAY} • Always Here to Help`,
@@ -85,8 +85,8 @@ export default function SiteHeader() {
       ar: "عبودي بفتحة V أو مربعة • كويتي ياقة قميص • عُماني رسمي معتمد",
     },
     {
-      en: "38 Years in Sohar, Oman • Avg 10–15 OMR • Worldwide Express",
-      ar: "٣٨ عاماً في صحار، عُمان • متوسط ١٠–١٥ ر.ع. • شحن دولي سريع",
+      en: "38 Years in Aqar, Shinas, Oman • Avg 10–15 OMR • Worldwide Express",
+      ar: "٣٨ عاماً في العقر، شناص، عُمان • متوسط ١٠–١٥ ر.ع. • شحن دولي سريع",
     },
   ];
 
@@ -213,7 +213,7 @@ export default function SiteHeader() {
               </span>
             </div>
             <span className="mt-1 text-[8px] font-medium tracking-[0.26em] text-gold-dark sm:text-[9px]">
-              MOBIN GENTS TAILOR • SOHAR • EST. 1988
+              MOBIN GENTS TAILOR • SHINAS • EST. 1988
             </span>
           </Link>
 
@@ -327,7 +327,7 @@ export default function SiteHeader() {
                   خياط مبين
                 </p>
                 <p className="text-[10px] tracking-[0.2em] text-gold-dark">
-                  MOBIN • SOHAR • EST. 1988
+                  MOBIN • SHINAS • EST. 1988
                 </p>
               </div>
               <button

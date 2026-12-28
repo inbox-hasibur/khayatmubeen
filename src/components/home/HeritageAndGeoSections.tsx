@@ -117,13 +117,13 @@ export default function HeritageAndGeoSections() {
           }`}
         >
           {[
-            "38 Years of Mastery in Sohar",
+            "38 Years of Mastery in Aqar, Shinas",
             "Japanese Toyobo Royal Cotton",
             "Swiss Poplin 120/2",
             "Italian Merino Winter Wool",
             "Official Government Standard Dishdasha",
             "Worldwide DHL Express",
-            "38 Years of Mastery in Sohar",
+            "38 Years of Mastery in Aqar, Shinas",
             "Japanese Toyobo Royal Cotton",
             "Swiss Poplin 120/2",
             "Italian Merino Winter Wool",
@@ -196,13 +196,13 @@ export default function HeritageAndGeoSections() {
             <div className="relative overflow-hidden shadow-xl">
               <img
                 src="/images/sohar-atelier.jpg"
-                alt="Master tailor hand-stitching Omani Dishdasha in Sohar atelier"
+                alt="Master tailor hand-stitching Omani Dishdasha in Aqar Shinas atelier"
                 className="aspect-[16/11] w-full object-cover"
               />
               <div className="absolute bottom-5 start-5 bg-charcoal/95 px-6 py-4 text-ivory backdrop-blur-sm">
                 <p className="font-display text-4xl font-semibold text-gold">38+</p>
                 <p className="mt-0.5 text-[10px] uppercase tracking-[0.22em] text-sand/85">
-                  {lang === "ar" ? "عاماً في صحار منذ ١٩٨٨" : "Years in Sohar Since 1988"}
+                  {lang === "ar" ? "عاماً في العقر، شناص منذ ١٩٨٨" : "Years in Aqar, Shinas Since 1988"}
                 </p>
               </div>
             </div>
@@ -216,8 +216,8 @@ export default function HeritageAndGeoSections() {
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {lang === "ar"
-                  ? "بدأت رحلة خياط مبين في قلب صحار عام ١٩٨٨. على مدى ٣٨ عاماً تشرفنا بخدمة آلاف العائلات والمسؤولين في صحار وشمال الباطنة ودول الخليج. نجمع اليوم بين إرث الخياطة اليدوية واستوديو المواصفات الإلكتروني للأقمشة والألوان والمقاسات لنصل إلى عملائنا في كل مكان."
-                  : "Founded as a family tailoring house in Sohar in 1988, Mobin Gents Tailor (خياط مبين) has dressed countless generations—from daily Omani Dishdashas and ministry protocol attire to royal wedding garments. Today, we unite 38 years of hand-stitched mastery in Sohar with structured online bespoke ordering to serve Oman, the entire GCC, and the world."}
+                  ? "بدأت رحلة خياط مبين في العقر، شناص عام ١٩٨٨. على مدى ٣٨ عاماً تشرفنا بخدمة آلاف العائلات والمسؤولين في شناص وشمال الباطنة ودول الخليج. نجمع اليوم بين إرث الخياطة اليدوية واستوديو المواصفات الإلكتروني للأقمشة والألوان والمقاسات لنصل إلى عملائنا في كل مكان."
+                  : "Founded as a family tailoring house in Aqar, Shinas in 1988, Mobin Gents Tailor (خياط مبين) has dressed countless generations—from daily Omani Dishdashas and ministry protocol attire to royal wedding garments. Today, we unite 38 years of hand-stitched mastery in Aqar, Shinas with structured online bespoke ordering to serve Oman, the entire GCC, and the world."}
               </p>
 
               <div className="mt-8 space-y-5 border-s-2 border-gold/50 ps-5">

@@ -221,7 +221,7 @@ function CustomizeStudioInner() {
         ? `Size ${config.standardSize}`
         : `L:${config.measurements.length} C:${config.measurements.chest} ${config.unit}`
     );
-    if (config.homeAppointment) tags.push("Sohar Fitting");
+    if (config.homeAppointment) tags.push("Shinas Fitting");
 
     addToCart({
       id: `custom-${config.cutId}-${config.fabricId}-${config.colorHex}-${config.collarGapShape}-${config.collarButtonCount}-${Date.now()}`,
@@ -260,7 +260,7 @@ function CustomizeStudioInner() {
       config.sizeMode === "standard"
         ? `• Size: Standard ${config.standardSize}`
         : `• Measurements (${config.unit}): Length ${config.measurements.length}, Chest ${config.measurements.chest}, Waist ${config.measurements.waist}, Shoulder ${config.measurements.shoulder}, Sleeve ${config.measurements.sleeve}, Neck ${config.measurements.neck}, Cuff ${config.measurements.cuff}, Hem ${config.measurements.bottomWidth}`,
-      config.homeAppointment ? `• Sohar Fitting Requested` : "",
+      config.homeAppointment ? `• Aqar, Shinas Fitting Requested` : "",
       config.customerNote ? `• Note: ${config.customerNote}` : "",
       `• Approx Total: ${formatExactPrice(totalOMR, countryCode, "en")} (varies by fabric/measurements)`,
     ]
@@ -529,8 +529,8 @@ function CustomizeStudioInner() {
                   <MapPin className="h-3 w-3 text-gold-dark" />
                   <span>
                     {lang === "ar"
-                      ? "تم طلب أخذ مقاسات في صحار"
-                      : "Sohar Showroom / Home Fitting Requested"}
+                      ? "تم طلب أخذ مقاسات في العقر، شناص"
+                      : "Aqar, Shinas Showroom / Home Fitting Requested"}
                   </span>
                 </p>
               )}
@@ -1011,7 +1011,7 @@ function CustomizeStudioInner() {
                   onChange={(e) => updateConfig({ homeAppointment: e.target.checked })}
                   className="accent-[#C5A059]"
                 />
-                <span>Book Sohar Showroom / Home Fitting</span>
+                <span>Book Aqar, Shinas Showroom / Home Fitting</span>
               </label>
 
               <a
@@ -1019,7 +1019,7 @@ function CustomizeStudioInner() {
                 className="hidden items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.03] py-2 text-xs font-semibold text-gold hover:border-gold lg:flex"
               >
                 <Phone className="h-3.5 w-3.5" />
-                <span>Call Sohar Tailor: {SHOP_PHONE_DISPLAY}</span>
+                <span>Call Shinas Tailor: {SHOP_PHONE_DISPLAY}</span>
               </a>
             </div>
           )}

@@ -55,7 +55,7 @@ export default function CartDrawer() {
       items: cart,
       totalOMR: subtotalOMR,
       countryCode,
-      shippingAddress: currentUser.address || "Sohar, Oman",
+      shippingAddress: currentUser.address || "Aqar, Shinas, Oman",
       phone: currentUser.phone || "",
     });
     clearCart();
