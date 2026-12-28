@@ -2,6 +2,12 @@
 
 All notable changes to **Mobin Gents Tailor (خياط مبين)** are documented in this file.
 
+## [1.4.3] - 2026-12-28
+### Added
+- Added 6 macro fabric swatch sample images (`public/images/fabric-*.jpg`) wired to `FABRICS` (`sampleImage`) in `src/lib/catalog.ts` and displayed on `/fabrics` with click-to-zoom fullscreen preview via `ImageViewerModal`.
+- Created bilingual **Blog / Tailoring Journal** at `/blog` and full SEO/GEO pillar article `/blog/types-of-thobes-explained` comparing Moroccan, Saudi, Emirati, Omani, Qatari, Kuwaiti (Gov), and Bahraini Abboodi thobes with a Quick Comparison table, style breakdowns, "Which thobe should I choose?" guide, FAQs, and `Article` JSON-LD.
+- Linked `/blog` in `SiteHeader`, `SiteFooter`, and `src/app/sitemap.ts`.
+
 ## [1.4.2] - 2026-12-28
 ### Changed
 - Corrected flagship shop location across all UI copy, metadata, JSON-LD schema (`postalCode: "324"`, `24.8033, 56.4370`), catalog, portal seed data, and documentation from Sohar to **Aqar, Shinas, Al Batinah North, Oman (العقر، شناص، عُمان)**.

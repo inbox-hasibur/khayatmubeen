@@ -59,8 +59,9 @@ khayatmubeen/
 │   │   ├── page.tsx            # Homepage storefront + Product/Offer schemas
 │   │   ├── customize/page.tsx  # Fixed zero-scroll Bespoke Spec Studio (photo + textual fabric/color/measurements)
 │   │   ├── collections/page.tsx# Filterable GCC Dishdasha & Thobe catalog (21 designs)
-│   │   ├── fabrics/page.tsx    # Luxury fabric library with direct studio selection links
-│   │   ├── heritage/page.tsx   # 38-year Sohar legacy, metrics, Sohar flagship & reviews
+│   │   ├── fabrics/page.tsx    # Luxury fabric library with zoomable macro swatch sample photos
+│   │   ├── blog/               # Tailoring guides index + Types of Thobes Explained pillar article
+│   │   ├── heritage/page.tsx   # 38-year Aqar, Shinas legacy, metrics, flagship & reviews
 │   │   ├── login/page.tsx      # 3-role auth (Customer/Google, Tailor pending approval, Admin login-only)
 │   │   ├── dashboard/page.tsx  # Customer portal: profile, orders, 24h edit & update requests
 │   │   ├── tailor/page.tsx     # Tailor portal: status progression & update request approve/reject

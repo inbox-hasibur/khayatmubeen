@@ -494,6 +494,7 @@ export interface FabricOption {
   metalness: number;
   sheen: number;
   bumpScale: number;
+  sampleImage: string;
   swatches: { nameEn: string; nameAr: string; hex: string }[];
   badgeEn?: string;
   badgeAr?: string;
@@ -521,6 +522,7 @@ export const FABRICS: FabricOption[] = [
     metalness: 0.02,
     sheen: 0.28,
     bumpScale: 0.028,
+    sampleImage: "/images/fabric-zenith-twill.jpg",
     badgeEn: "Value Pick",
     badgeAr: "الأكثر توفيراً",
     swatches: [
@@ -551,6 +553,7 @@ export const FABRICS: FabricOption[] = [
     metalness: 0.04,
     sheen: 0.42,
     bumpScale: 0.018,
+    sampleImage: "/images/fabric-toyobo.jpg",
     badgeEn: "Best Seller",
     badgeAr: "الأكثر طلباً",
     swatches: [
@@ -581,6 +584,7 @@ export const FABRICS: FabricOption[] = [
     metalness: 0.0,
     sheen: 0.12,
     bumpScale: 0.052,
+    sampleImage: "/images/fabric-batinah-linen.jpg",
     swatches: [
       { nameEn: "Omani Dune", nameAr: "كثبان عُمانية", hex: "#CBB89D" },
       { nameEn: "Raw Flax", nameAr: "كتان طبيعي", hex: "#E5DEC9" },
@@ -609,6 +613,7 @@ export const FABRICS: FabricOption[] = [
     metalness: 0.05,
     sheen: 0.55,
     bumpScale: 0.022,
+    sampleImage: "/images/fabric-swiss-poplin.jpg",
     badgeEn: "Eid & Weddings",
     badgeAr: "للأعياد والأعراس",
     swatches: [
@@ -639,6 +644,7 @@ export const FABRICS: FabricOption[] = [
     metalness: 0.03,
     sheen: 0.25,
     bumpScale: 0.038,
+    sampleImage: "/images/fabric-uk-herringbone.jpg",
     swatches: [
       { nameEn: "Warm Taupe", nameAr: "رمادي دافئ", hex: "#9E9386" },
       { nameEn: "Graphite", nameAr: "غرافيت", hex: "#3D4044" },
@@ -667,6 +673,7 @@ export const FABRICS: FabricOption[] = [
     metalness: 0.02,
     sheen: 0.18,
     bumpScale: 0.045,
+    sampleImage: "/images/fabric-italian-wool.jpg",
     badgeEn: "Premium Max",
     badgeAr: "إصدار فاخر",
     swatches: [

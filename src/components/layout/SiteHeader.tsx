@@ -68,6 +68,7 @@ export default function SiteHeader() {
     { href: "/collections?category=kuwaiti", label: lang === "ar" ? "كويتي" : "Kuwaiti" },
     { href: "/collections?category=bahraini", label: lang === "ar" ? "بحريني" : "Bahraini" },
     { href: "/fabrics", label: UI_TEXT.nav.fabrics[lang] },
+    { href: "/blog", label: lang === "ar" ? "المدونة" : "Blog" },
     { href: "/heritage", label: lang === "ar" ? "إرثنا" : "Heritage" },
   ];
 

@@ -133,6 +133,7 @@ export default function SiteFooter() {
           <ul className="space-y-2.5 text-xs text-sand/75">
             <li><Link href="/customize" className="hover:text-gold">{UI_TEXT.nav.studio[lang]}</Link></li>
             <li><Link href="/fabrics" className="hover:text-gold">{UI_TEXT.nav.fabrics[lang]}</Link></li>
+            <li><Link href="/blog" className="hover:text-gold">{lang === "ar" ? "المدونة ودليل الثياب" : "Thobe Guide & Blog"}</Link></li>
             <li><Link href="/heritage" className="hover:text-gold">{UI_TEXT.nav.heritage[lang]}</Link></li>
             <li><Link href="/login?role=customer" className="hover:text-gold">{lang === "ar" ? "حساب العميل والطلبات" : "Customer Portal & Orders"}</Link></li>
             <li><Link href="/login?role=tailor" className="hover:text-gold">{lang === "ar" ? "بوابة الخياطين" : "Tailor Portal"}</Link></li>

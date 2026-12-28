@@ -26,7 +26,9 @@ Modular sprint-wise tracking of implemented and upcoming features.
 - [x] Mobile-responsive Quick View preview modal with persistent top-left Back button
 - [x] Expand catalog to **21 distinct designs & colors** across `Omani` (4), `Emirati` (3), `Saudi` (3), `Qatari` (3), `Kuwaiti` (4), `Bahraini / Abboodi` (3), and `Kids`
 - [x] Curated balanced 12-item multi-color homepage showcase with link to all 21 designs
-- [x] Dedicated `/fabrics` and `/heritage` (Sohar flagship only) pages
+- [x] Dedicated `/fabrics` page with zoomable macro fabric sample photos for all 6 curated mills (`public/images/fabric-*.jpg`)
+- [x] Dedicated `/heritage` (Aqar, Shinas flagship only) page
+- [x] Bilingual SEO/GEO **Blog** (`/blog` & `/blog/types-of-thobes-explained`) with Quick Comparison table, FAQs, and `Article` JSON-LD schema
 
 ## Sprint 4 — Compact Textual Bespoke Spec Studio (`/customize`)
 - [x] **Zero-scroll fixed full-viewport layout** (`h-[100dvh] overflow-hidden`) on mobile & desktop — no scrolling down past images

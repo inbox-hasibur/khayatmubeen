@@ -8,7 +8,7 @@ import { FABRICS } from "@/lib/catalog";
 import { formatExactPrice } from "@/lib/countries";
 
 export default function FabricsPage() {
-  const { lang, countryCode } = useStore();
+  const { lang, countryCode, openImageViewer } = useStore();
   const [season, setSeason] = useState<"all" | "summer" | "winter" | "all-season">("all");
 
   const list = useMemo(() => {
@@ -17,7 +17,7 @@ export default function FabricsPage() {
   }, [season]);
 
   return (
-    <div className="bg-ivory">
+    <div className="bg-ivory pb-20 lg:pb-0">
       {/* Dark Macro Hero */}
       <section className="relative overflow-hidden bg-charcoal py-20 text-ivory">
         <img
@@ -34,8 +34,8 @@ export default function FabricsPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-sand/85">
             {lang === "ar"
-              ? "مجموعة منتقاة بعناية من تويوبو الياباني، البوبلين السويسري، الصوف الإيطالي، والكتان الصيفي المسامي لطقس الخليج."
-              : "Curated directly from Osaka, St. Gallen, Biella, and Huddersfield. Select any shade to open it inside our Bespoke Spec Studio."}
+              ? "مجموعة منتقاة بعناية من تويوبو الياباني، البوبلين السويسري، الصوف الإيطالي، والكتان الصيفي المسامي لطقس الخليج. اضغط على أي صورة عينة لتكبير النسيج."
+              : "Curated directly from Osaka, St. Gallen, Biella, and Huddersfield. Tap any sample image to zoom into the weave texture, or select a shade to open it inside our Bespoke Spec Studio."}
           </p>
         </div>
       </section>
@@ -62,50 +62,83 @@ export default function FabricsPage() {
           {list.map((fab) => (
             <article
               key={fab.id}
-              className="flex flex-col border border-sand-dark bg-sand/30 p-6 transition hover:border-gold"
+              className="group flex flex-col overflow-hidden border border-sand-dark bg-sand/30 transition hover:border-gold"
             >
-              <div className="flex items-start justify-between gap-2">
-                <span className="rounded bg-charcoal px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold">
+              {/* Macro Sample Image (tap to zoom fullscreen) */}
+              <button
+                type="button"
+                onClick={() =>
+                  openImageViewer(
+                    fab.sampleImage,
+                    `${lang === "ar" ? fab.nameAr : fab.nameEn} • ${fab.gsm} GSM`
+                  )
+                }
+                className="relative block aspect-[4/3] w-full overflow-hidden bg-charcoal text-start"
+                aria-label={`Zoom ${fab.nameEn} fabric sample`}
+              >
+                <img
+                  src={fab.sampleImage}
+                  alt={`${fab.nameEn} macro fabric weave sample`}
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <span className="absolute start-3 top-3 rounded bg-charcoal/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold backdrop-blur-sm">
                   {fab.originKey} • {fab.gsm} GSM
                 </span>
-                <span className="text-xs font-semibold tabular-nums text-gold-dark">
-                  +{formatExactPrice(fab.priceDeltaOMR, countryCode, lang)}
+                {fab.badgeEn && (
+                  <span className="absolute end-3 top-3 rounded bg-gold px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-charcoal">
+                    {lang === "ar" ? fab.badgeAr : fab.badgeEn}
+                  </span>
+                )}
+                <span className="absolute bottom-3 end-3 inline-flex items-center gap-1 rounded-full bg-charcoal/85 px-2.5 py-1 text-[10px] font-semibold text-ivory backdrop-blur-sm">
+                  <ZoomIn className="h-3 w-3 text-gold" />
+                  <span>{lang === "ar" ? "تكبير العينة" : "Zoom Sample"}</span>
                 </span>
+              </button>
+
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+                    {fab.season} • {fab.weave}
+                  </span>
+                  <span className="text-xs font-semibold tabular-nums text-gold-dark">
+                    +{formatExactPrice(fab.priceDeltaOMR, countryCode, lang)}
+                  </span>
+                </div>
+
+                <h2 className="mt-2 font-display text-2xl font-medium text-charcoal">
+                  {lang === "ar" ? fab.nameAr : fab.nameEn}
+                </h2>
+                <p className="mt-1 text-xs text-muted">
+                  {lang === "ar" ? fab.compositionAr : fab.compositionEn}
+                </p>
+
+                <p className="mt-3 flex-1 text-xs leading-relaxed text-ink">
+                  {lang === "ar" ? fab.descriptionAr : fab.descriptionEn}
+                </p>
+
+                <div className="mt-5 flex items-center gap-2">
+                  {fab.swatches.map((sw) => (
+                    <Link
+                      key={sw.hex}
+                      href={`/customize?fabric=${fab.id}&color=${encodeURIComponent(sw.hex)}&step=3`}
+                      title={lang === "ar" ? sw.nameAr : sw.nameEn}
+                      className="h-7 w-7 rounded-full border border-black/20 transition hover:scale-110 hover:border-gold"
+                      style={{ backgroundColor: sw.hex }}
+                    />
+                  ))}
+                </div>
+
+                <Link
+                  href={`/customize?fabric=${fab.id}&step=3`}
+                  className="btn-luxury mt-6 inline-flex items-center justify-center gap-2 bg-charcoal py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold hover:bg-obsidian"
+                >
+                  <span>
+                    {lang === "ar" ? "استخدم في التفصيل المخصص" : "Select in Bespoke Studio"}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                </Link>
               </div>
-
-              <h2 className="mt-4 font-display text-2xl font-medium text-charcoal">
-                {lang === "ar" ? fab.nameAr : fab.nameEn}
-              </h2>
-              <p className="mt-1 text-xs text-muted">
-                {lang === "ar" ? fab.compositionAr : fab.compositionEn}
-              </p>
-
-              <p className="mt-3 flex-1 text-xs leading-relaxed text-ink">
-                {lang === "ar" ? fab.descriptionAr : fab.descriptionEn}
-              </p>
-
-              <div className="mt-5 flex items-center gap-2">
-                {fab.swatches.map((sw) => (
-                  <Link
-                    key={sw.hex}
-                    href={`/customize?fabric=${fab.id}&color=${encodeURIComponent(sw.hex)}&step=3`}
-                    title={lang === "ar" ? sw.nameAr : sw.nameEn}
-                    className="h-7 w-7 rounded-full border border-black/20 transition hover:scale-110 hover:border-gold"
-                    style={{ backgroundColor: sw.hex }}
-                  />
-                ))}
-              </div>
-
-              <Link
-                href={`/customize?fabric=${fab.id}&step=3`}
-                className="btn-luxury mt-6 inline-flex items-center justify-center gap-2 bg-charcoal py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold hover:bg-obsidian"
-              >
-                <ZoomIn className="h-3.5 w-3.5" />
-                <span>
-                  {lang === "ar" ? "استخدم في التفصيل المخصص" : "Select in Bespoke Studio"}
-                </span>
-                <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
-              </Link>
             </article>
           ))}
         </div>
