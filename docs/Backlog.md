@@ -20,21 +20,23 @@ Modular sprint-wise tracking of implemented and upcoming features.
 - [x] Persist selected country and currency in `localStorage` via Zustand
 
 ## Sprint 3 — Editorial Storefront, Image Viewer & Catalog Pages
-- [x] Generate 13 custom luxury editorial images for heroes, regional cuts, fabrics, kids, and Sohar atelier
+- [x] Generate 25+ custom luxury editorial images for heroes, regional cuts, fabrics, kids, Sohar atelier, and multi-color thobe variants inspired by Al Telal
 - [x] Full-bleed Hero Carousel with Framer Motion transitions
 - [x] Press-and-hold (long-press) full-screen zoomable Image Viewer popup (`ImageViewerModal`) with top-left Back button, zoom +/-, double-tap & wheel zoom
 - [x] Mobile-responsive Quick View preview modal with persistent top-left Back button
-- [x] Explicit regional categories on `/collections` (`Omani`, `Emirati`, `Saudi`, `Qatari`, `Kuwaiti`, `Bahraini / Abboodi`, `Kids`)
+- [x] Expand catalog to **21 distinct designs & colors** across `Omani` (4), `Emirati` (3), `Saudi` (3), `Qatari` (3), `Kuwaiti` (4), `Bahraini / Abboodi` (3), and `Kids`
+- [x] Curated balanced 12-item multi-color homepage showcase with link to all 21 designs
 - [x] Dedicated `/fabrics` and `/heritage` (Sohar flagship only) pages
 
-## Sprint 4 — Realistic 3D Bespoke Thobe Studio (`/customize`)
-- [x] Mobile-responsive 3D Studio viewport with persistent **top-left Back button**
-- [x] Procedural HTML5 canvas PBR fabric weave bump textures & Omani Sanjaf embroidery
-- [x] All **9 sensitive regional cuts** including **Kuwaiti Government Standard (Shirt Collar)** and **Abboodi / Bahraini**
-- [x] Sensitive collar gap selector (**V-Shape Notch** vs **Sharp Box Square Gap** for Abboodi/Bahraini)
-- [x] Sensitive **1-button vs 2-button** collar closure identifier & optional **Emirati-style flowing lower drape**
-- [x] Live auto-converting `cm` ↔ `in` measurements including **Cuff / Wrist** and **Bottom Flare** on the 3D blueprint overlay
-- [x] Shareable build URL parameters, WhatsApp direct export, and one-tap Call button
+## Sprint 4 — Photorealistic Fixed Compact 3D Studio (`/customize`)
+- [x] **Zero-scroll fixed full-viewport layout** (`h-[100dvh] overflow-hidden`) on mobile & desktop — no scrolling down past images
+- [x] **Compact image-free option pills & sub-tabs** so tapping any option updates the 3D garment instantly
+- [x] Persistent **top-left Back button**, camera angle strip, shareable URLs, WhatsApp export, and one-tap Call (`+968 9956 8238`)
+- [x] Procedural **HDR Studio Softbox Environment (`Lightformer`)** IBL lighting with zero external CDN assets
+- [x] High-res **Sobel tangent-space Normal Maps, Roughness Maps & Color Micro-Variation** + raised Sanjaf embroidery normal map
+- [x] Continuous sculpted torso & raglan-seated sleeves with **baked vertex Ambient Occlusion** in gravity pleats and elbow creases
+- [x] Curved lofted **folded shirt collar** (Qatari & Kuwaiti Gov), curved **chest plackets**, beveled couture buttons, and gently swaying Furakha/Tarboosh cords
+- [x] All **9 sensitive regional cuts**, **Abboodi V-Gap vs Sharp Box**, **0/1/2 collar buttons**, **Emirati flow drape**, and live `in ↔ cm` blueprint measurements
 
 ## Sprint 5 — 3-Role Auth, Orders & Dashboards
 - [x] Unified `/login` portal supporting **Customer** (instant signup + Google Auth), **Tailor** (registration pending Admin approval), and **Admin** (login-only, no public registration)
@@ -45,12 +47,13 @@ Modular sprint-wise tracking of implemented and upcoming features.
 
 ## Sprint 6 — International SEO & GEO
 - [x] Next.js Metadata API, `hreflang` alternates, OpenGraph cards
-- [x] JSON-LD `ClothingStore`/`LocalBusiness` (Sohar only, no opening hours, `foundingDate: "1988"`, `priceRange: "OMR 8–20"`), `Product`, `Service`, and `FAQPage`
+- [x] JSON-LD `ClothingStore`/`LocalBusiness` (Sohar only, `+968 9956 8238`, no opening hours, `foundingDate: "1988"`, `priceRange: "OMR 8–20"`), `Product`, `Service`, and `FAQPage`
 - [x] Dynamic `sitemap.ts` and AI-crawler-friendly `robots.ts`
 
-## Sprint 7 — Production Backend & Pre-Launch Polish (Remaining)
-- [ ] Replace placeholder `WHATSAPP_NUMBER` / `SHOP_PHONE_TEL` in `src/lib/seo.ts` with real live Sohar phone number
+## Sprint 7 — Production Backend & Pre-Launch Polish
+- [x] Replace placeholder `WHATSAPP_NUMBER` / `SHOP_PHONE_TEL` in `src/lib/seo.ts` with live Sohar number (`+968 9956 8238`)
 - [ ] Connect real cloud database + real Auth (e.g., Supabase / Firebase) to replace local browser persistence for live multi-device Customer/Tailor/Admin syncing
 - [ ] Add real payment gateway integration (e.g., Thawani / Stripe)
 - [ ] Add real custom domain in Vercel and update `NEXT_PUBLIC_SITE_URL`
-- [ ] Add additional real photography from Al Telal-style shoots for even more product card variety
+- [ ] Replace seeded real-looking placeholder customer/tailor phone numbers with live staff contacts if needed
+- [ ] Add optional real studio GLB/CLO3D garment scan assets if even higher Marvelous Designer photorealism is desired in the future

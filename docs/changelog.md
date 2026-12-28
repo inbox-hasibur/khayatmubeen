@@ -2,6 +2,24 @@
 
 All notable changes to **Mobin Gents Tailor (خياط مبين)** are documented in this file.
 
+## [1.3.0] - 2026-12-28
+### Added
+- Generated 12 new distinct Al Telal-inspired editorial thobe photos and expanded `PRODUCTS` catalog to **21 unique designs** across Omani, Emirati, Saudi, Qatari, Kuwaiti, Bahraini/Abboodi, and Kids categories (Aqua Peacock Emirati, Royal Blue Qatari, Espresso Taupe Qatari, Forest Emerald Kuwaiti, Platinum Pinstriped Kuwaiti Gov Shirt Collar, Maroon Sharp-Box Abboodi, Midnight Navy V-Notch Abboodi, Olive & Slate-Blue Omani, Navy & Sage-Gold Saudi).
+- Procedural HDR Studio Softbox IBL (`<Environment>` + `<Lightformer>`) inside `StudioScene.tsx` with zero external CDN dependencies and seamless photography cyclorama floor.
+- Sobel tangent-space **Normal Maps, Roughness Maps & Color Micro-Variation** in `fabricTextures.ts`, plus raised Sanjaf embroidery normal map.
+- Couture 3D upgrades in `ThobeModel.tsx`: baked vertex Ambient Occlusion in gravity drape pleats & sleeves, raglan-seated shoulder curves, curved wraparound folded shirt collar ribbon (Qatari & Kuwaiti Gov), curved chest plackets, beveled couture buttons, woven gold collar tag, double-stitched hem welt, and gentle pendulum tassel sway.
+
+### Changed
+- Replaced placeholder shop phone/WhatsApp with the live Sohar shop number **`+968 9956 8238`** across `src/lib/seo.ts`, UI call buttons, WhatsApp links, and seeded Admin profile.
+- Rebuilt `/customize` as a **fixed, zero-scroll, ultra-compact full-viewport studio (`h-[100dvh] overflow-hidden`)** with image-free pill controls, mobile sub-tabs, and pinned `Approx. Total` / `Add to Bag` / `WhatsApp` / `Call` bar.
+- Curated a balanced 12-item multi-color selection on the homepage with a `View All 21 Designs` link to `/collections`.
+
+### Fixed
+- Eliminated glossy plastic reflection / moiré banding on 3D cotton & wool by correcting `roughnessMap` multiplication and tuning diffused neutral HDR softbox lighting (`environmentIntensity: 0.42`, `metalness: 0`, `roughness: 0.88–0.96`).
+- Sculpted broad tailored horizontal shoulders with rounded shoulder cap spheres blending seamlessly into sleeves, tucked the inner neck cavity strictly inside the collar ring, removed floating shoulder seam boxes, and synced the curved placket profile exactly to the chest slope.
+- Defaulted `/customize` to open directly facing the front embroidery/collar view (`autoSpin: false`) and pulled the `Fit` camera slightly back so blueprint callouts never clip.
+- Shortened `Omani Official` / `Kuwaiti Official` mobile pill labels to `Omani Gov` / `Kuwaiti Gov` to prevent truncation on 390px viewports, and polished FAQ copy wording.
+
 ## [1.2.0] - 2026-12-28
 ### Added
 - Prominent bilingual header logo displaying both Arabic (`خياط مبين`) and English (`MOBIN`).

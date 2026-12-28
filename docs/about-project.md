@@ -68,16 +68,16 @@ khayatmubeen/
 │   │   └── robots.ts           # Search engine & AI crawler rules (GEO)
 │   ├── components/
 │   │   ├── 3d/
-│   │   │   ├── StudioScene.tsx     # R3F canvas, lighting rig, camera preset choreography
-│   │   │   ├── ThobeModel.tsx      # Modular 3D garment (Abboodi V/Box, Kuwaiti Shirt Collar, 1/2 btn)
-│   │   │   └── fabricTextures.ts   # Procedural PBR weave & Omani Sanjaf embroidery maps
-│   │   ├── home/               # HeroCarousel, RegionalStyleGrid, FeaturedProducts, Heritage/GEO
+│   │   │   ├── StudioScene.tsx     # R3F canvas, procedural HDR Lightformer IBL softboxes, damped camera
+│   │   │   ├── ThobeModel.tsx      # Couture 3D garment (AO pleats, curved collar, raglan sleeves, tassel sway)
+│   │   │   └── fabricTextures.ts   # Sobel normal, roughness & color PBR weave + raised embroidery maps
+│   │   ├── home/               # HeroCarousel, RegionalStyleGrid, FeaturedProducts (12 curated), Heritage/GEO
 │   │   └── layout/             # SiteHeader, BottomNav, SiteFooter, CartDrawer, SearchAndQuickView, ImageViewerModal, LanguageSync
 │   ├── lib/
-│   │   ├── catalog.ts          # 9 regional cuts, fabrics (8–20 OMR, avg 10–15), products, reviews & GEO FAQs
+│   │   ├── catalog.ts          # 9 regional cuts, 21 distinct Al Telal-inspired thobes, fabrics (8–20 OMR)
 │   │   ├── countries.ts        # 7-country currency engine & formatting helpers
 │   │   ├── i18n.ts             # Bilingual EN/AR copy dictionary
-│   │   └── seo.ts              # JSON-LD structured data builders, phone & WhatsApp helpers
+│   │   └── seo.ts              # JSON-LD structured data builders, live Sohar phone (+968 9956 8238) & WhatsApp
 │   └── store/
 │       ├── useStore.ts         # Persistent storefront & 3D customizer store (with cm/in converter)
 │       └── usePortalStore.ts   # Persistent 3-role auth, orders, update requests & admin ledger store

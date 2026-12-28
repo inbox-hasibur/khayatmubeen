@@ -138,7 +138,7 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     id: "omani-gov",
     nameEn: "Omani Government Standard",
     nameAr: "الدشداشة العُمانية الرسمية (المعتمدة)",
-    shortNameEn: "Omani Official",
+    shortNameEn: "Omani Gov",
     shortNameAr: "عُماني رسمي",
     originEn: "Sultanate of Oman Protocol",
     originAr: "المواصفات الرسمية لسلطنة عُمان",
@@ -349,7 +349,7 @@ export const REGIONAL_CUTS: RegionalCut[] = [
     id: "kuwaiti-gov",
     nameEn: "Kuwaiti Government Standard",
     nameAr: "الدشداشة الكويتية الرسمية (ياقة قميص)",
-    shortNameEn: "Kuwaiti Official",
+    shortNameEn: "Kuwaiti Gov",
     shortNameAr: "كويتي رسمي",
     originEn: "Kuwait Official Protocol",
     originAr: "المواصفات الكويتية الرسمية",
@@ -703,6 +703,7 @@ export interface ProductItem {
 }
 
 export const PRODUCTS: ProductItem[] = [
+  // OMANI (4 distinct designs & colors)
   {
     id: "prod-omani-royal-white",
     nameEn: "Sohar Signature Omani Dishdasha",
@@ -719,7 +720,7 @@ export const PRODUCTS: ProductItem[] = [
     badgeEn: "Heritage Icon",
     badgeAr: "أيقونة التراث",
     descriptionEn:
-      "Hand-embroidered neckline and vertical placket with burgundy Furakha tassel. Tailored from breathable Japanese Toyobo fabric (varies by fabric & measurements).",
+      "Hand-embroidered neckline and vertical placket with burgundy Furakha tassel. Breathable Japanese Toyobo fabric (varies by fabric & measurements).",
     descriptionAr:
       "ياقة مطرزة يدوياً مع فراخة عُمانية عنابية وقماش تويوبو الياباني المريح (السعر يتفاوت حسب القماش والمقاس).",
     sizes: ["54", "56", "58", "60", "62", "Custom"],
@@ -750,6 +751,52 @@ export const PRODUCTS: ProductItem[] = [
     colorHex: "#FFFFFF",
   },
   {
+    id: "prod-omani-olive-gold",
+    nameEn: "Olive Heritage Omani Dishdasha",
+    nameAr: "دشداشة عُمانية زيتونية بتطريز ذهبي",
+    category: "omani",
+    cutId: "omani-classic",
+    fabricId: "italian-super-wool",
+    priceOMR: 14.5,
+    rating: 4.9,
+    reviewsCount: 68,
+    image: "/images/prod-omani-emerald.jpg",
+    badgeEn: "Winter Luxe",
+    badgeAr: "شتوي فاخر",
+    descriptionEn:
+      "Deep olive winter drape accented with antique gold geometric Sanjaf neckline embroidery and matching braided Furakha tassel.",
+    descriptionAr:
+      "لون زيتوني دافئ مع تطريز سنجاف ذهبي عتيق وفراخة متناسقة مثالي لأمسيات الشتاء.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Heritage Olive",
+    colorNameAr: "زيتوني تراثي",
+    colorHex: "#4D5543",
+  },
+  {
+    id: "prod-omani-slate-blue",
+    nameEn: "Slate Blue Summer Omani Dishdasha",
+    nameAr: "دشداشة عُمانية صيفية زرقاء هادئة",
+    category: "omani",
+    cutId: "omani-classic",
+    fabricId: "omani-summer-linen",
+    priceOMR: 12,
+    rating: 4.8,
+    reviewsCount: 52,
+    image: "/images/prod-omani-slate.jpg",
+    badgeEn: "New Shade",
+    badgeAr: "لون جديد",
+    descriptionEn:
+      "Cool slate-blue breathable weave highlighted with crisp silver-white Sanjaf border stitching and side Furakha.",
+    descriptionAr:
+      "نسيج مسامي بلون أزرق أردوازي مع تطريز أبيض فضي أنيق على الياقة والأكمام.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Cool Slate",
+    colorNameAr: "أزرق هادئ",
+    colorHex: "#6E7F91",
+  },
+
+  // EMIRATI (3 distinct designs & colors)
+  {
     id: "prod-emirati-dune",
     nameEn: "Desert Sand Emirati Kandura",
     nameAr: "كندورة إماراتية رملية فاخرة",
@@ -772,6 +819,52 @@ export const PRODUCTS: ProductItem[] = [
     colorHex: "#D8C5A8",
   },
   {
+    id: "prod-emirati-charcoal",
+    nameEn: "Royal Charcoal Emirati Kandura",
+    nameAr: "كندورة إماراتية فحمية شتوية",
+    category: "emirati",
+    cutId: "emirati",
+    fabricId: "uk-herringbone-luxe",
+    priceOMR: 15,
+    rating: 4.9,
+    reviewsCount: 74,
+    image: "/images/prod-emirati-charcoal.jpg",
+    badgeEn: "Winter Edition",
+    badgeAr: "إصدار الشتاء",
+    descriptionEn:
+      "Deep matte charcoal winter Kandura with tonal chevron chest stitching, concealed snaps, and long charcoal Tarboosh.",
+    descriptionAr:
+      "كندورة إماراتية شتوية بلون فحمي ملكي مع خياطة صدرية متناسقة وطربوش طويل.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Royal Charcoal",
+    colorNameAr: "فحمي ملكي",
+    colorHex: "#3D4044",
+  },
+  {
+    id: "prod-emirati-peacock",
+    nameEn: "Aqua Peacock Winter Kandura",
+    nameAr: "كندورة إماراتية بلون الطاووس الفاخر",
+    category: "emirati",
+    cutId: "emirati",
+    fabricId: "italian-super-wool",
+    priceOMR: 16.5,
+    rating: 5.0,
+    reviewsCount: 47,
+    image: "/images/prod-emirati-peacock.jpg",
+    badgeEn: "Signature Drop",
+    badgeAr: "إصدار مميز",
+    descriptionEn:
+      "Rich teal-peacock winter drape with braided silk central Tarboosh tassel and ultra-smooth cuffless tailoring.",
+    descriptionAr:
+      "قصة إماراتية شتوية بلون التركواز العميق مع طربوش حريري مجدول وتفصيل ناعم.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Aqua Peacock",
+    colorNameAr: "أزرق طاووسي",
+    colorHex: "#1E5968",
+  },
+
+  // SAUDI (3 distinct designs & colors)
+  {
     id: "prod-saudi-executive",
     nameEn: "Riyadh Double-Snap Saudi Thobe",
     nameAr: "ثوب سعودي رسمي بزرّين",
@@ -791,6 +884,52 @@ export const PRODUCTS: ProductItem[] = [
     colorNameAr: "أبيض نقي",
     colorHex: "#FFFFFF",
   },
+  {
+    id: "prod-saudi-navy",
+    nameEn: "Midnight Navy Winter Saudi Thobe",
+    nameAr: "ثوب سعودي كحلي ليلي شتوي",
+    category: "saudi",
+    cutId: "saudi",
+    fabricId: "italian-super-wool",
+    priceOMR: 15.5,
+    rating: 4.9,
+    reviewsCount: 64,
+    image: "/images/prod-saudi-navy.jpg",
+    badgeEn: "Executive Pick",
+    badgeAr: "اختيار النخبة",
+    descriptionEn:
+      "Deep midnight navy wool-blend Saudi cut with matte silver square studs on dual chest strap tabs and double-snap band collar.",
+    descriptionAr:
+      "ثوب سعودي شتوي كحلي مع أزرار فضية مربعة على أحزمة الصدر وياقة بزرّين عموديين.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Midnight Navy",
+    colorNameAr: "كحلي ليلي",
+    colorHex: "#1F2937",
+  },
+  {
+    id: "prod-saudi-sage-gold",
+    nameEn: "Sage Forest Saudi Gold-Snap Thobe",
+    nameAr: "ثوب سعودي أخضر بأزرار ذهبية",
+    category: "saudi",
+    cutId: "saudi",
+    fabricId: "uk-herringbone-luxe",
+    priceOMR: 16,
+    rating: 5.0,
+    reviewsCount: 39,
+    image: "/images/prod-saudi-green.jpg",
+    badgeEn: "Winter Special",
+    badgeAr: "إصدار شتوي",
+    descriptionEn:
+      "Refined forest-sage Saudi Thobe elevated with brushed-gold vertical collar snaps and matching square chest tab studs.",
+    descriptionAr:
+      "ثوب سعودي بلون أخضر غابي مع كبسات ذهبية مطفية بالياقة وأحزمة الصدر.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Forest Sage",
+    colorNameAr: "أخضر غابي",
+    colorHex: "#445142",
+  },
+
+  // QATARI (3 distinct designs & colors)
   {
     id: "prod-qatari-diplomat",
     nameEn: "Doha Stiff-Collar Qatari Thobe",
@@ -813,6 +952,52 @@ export const PRODUCTS: ProductItem[] = [
     colorNameAr: "أبيض ناصع",
     colorHex: "#FFFFFF",
   },
+  {
+    id: "prod-qatari-espresso",
+    nameEn: "Espresso Taupe Winter Qatari Thobe",
+    nameAr: "ثوب قطري شتوي ترابي داكن",
+    category: "qatari",
+    cutId: "qatari",
+    fabricId: "italian-super-wool",
+    priceOMR: 17.5,
+    rating: 4.9,
+    reviewsCount: 51,
+    image: "/images/prod-qatari-sand.jpg",
+    badgeEn: "Merino Wool",
+    badgeAr: "صوف ميرينو",
+    descriptionEn:
+      "Warm espresso-taupe Biella wool Qatari cut featuring crisp pointed shirt collar, concealed placket tip, and cufflink-ready cuffs.",
+    descriptionAr:
+      "ثوب قطري من صوف الميرينو بلون ترابي داكن وياقة قميص متماسكة.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Espresso Taupe",
+    colorNameAr: "ترابي داكن",
+    colorHex: "#6B5B4E",
+  },
+  {
+    id: "prod-qatari-royal-blue",
+    nameEn: "Royal Blue Qatari Executive Thobe",
+    nameAr: "ثوب قطري أزرق ملكي",
+    category: "qatari",
+    cutId: "qatari",
+    fabricId: "uk-herringbone-luxe",
+    priceOMR: 15,
+    rating: 4.9,
+    reviewsCount: 44,
+    image: "/images/prod-qatari-blue.jpg",
+    badgeEn: "Royal Edition",
+    badgeAr: "الإصدار الملكي",
+    descriptionEn:
+      "Tailored royal-blue executive drape with tall stiff folded shirt collar, neat left pocket, and sharp concealed placket.",
+    descriptionAr:
+      "لون أزرق ملكي راقي بياقة مطوية رسمية وجيب صدري متقن.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Royal Blue",
+    colorNameAr: "أزرق ملكي",
+    colorHex: "#2A4066",
+  },
+
+  // KUWAITI (4 distinct designs & colors)
   {
     id: "prod-kuwaiti-winter-taupe",
     nameEn: "Winter Luxe Kuwaiti Thobe — Taupe",
@@ -859,6 +1044,52 @@ export const PRODUCTS: ProductItem[] = [
     colorHex: "#FFFFFF",
   },
   {
+    id: "prod-kuwaiti-emerald",
+    nameEn: "Emerald Forest Kuwaiti Thobe",
+    nameAr: "دشداشة كويتية خضراء زمردية",
+    category: "kuwaiti",
+    cutId: "kuwaiti-classic",
+    fabricId: "uk-herringbone-luxe",
+    priceOMR: 14.5,
+    rating: 5.0,
+    reviewsCount: 36,
+    image: "/images/prod-kuwaiti-green.jpg",
+    badgeEn: "Trending",
+    badgeAr: "رائج الآن",
+    descriptionEn:
+      "Rich emerald winter Kuwaiti silhouette featuring a clean single-button mandarin collar, wide concealed placket, and tailored cuffs.",
+    descriptionAr:
+      "قصة كويتية شتوية بلون أخضر زمردي فاخر بياقة بزر واحد ومرد عريض مخفي.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Emerald Forest",
+    colorNameAr: "أخضر زمردي",
+    colorHex: "#204037",
+  },
+  {
+    id: "prod-kuwaiti-gov-striped",
+    nameEn: "Kuwaiti Official Pinstriped Thobe",
+    nameAr: "دشداشة كويتية رسمية مقلّمة (ياقة قميص)",
+    category: "kuwaiti",
+    cutId: "kuwaiti-gov",
+    fabricId: "uk-herringbone-luxe",
+    priceOMR: 15.5,
+    rating: 4.9,
+    reviewsCount: 41,
+    image: "/images/prod-kuwaiti-striped.jpg",
+    badgeEn: "Gov Shirt Collar",
+    badgeAr: "ياقة قميص رسمية",
+    descriptionEn:
+      "Platinum-grey subtle pinstriped suiting cut tailored with the official Kuwaiti structured shirt collar and crisp cuffs.",
+    descriptionAr:
+      "رمادي بلاتيني مقلّم ناعم بياقة القميص الرسمية المعتمدة في الكويت.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Platinum Pinstripe",
+    colorNameAr: "رمادي مقلّم",
+    colorHex: "#9EA2A6",
+  },
+
+  // BAHRAINI / ABBOODI (3 distinct designs & colors)
+  {
     id: "prod-bahraini-abboodi",
     nameEn: "Abboodi Heritage Bahraini Thobe",
     nameAr: "ثوب عبودي بحريني تراثي",
@@ -880,6 +1111,52 @@ export const PRODUCTS: ProductItem[] = [
     colorNameAr: "عاجي ناعم",
     colorHex: "#F6F2E8",
   },
+  {
+    id: "prod-bahraini-maroon-box",
+    nameEn: "Abboodi Sharp-Box Maroon Thobe",
+    nameAr: "ثوب عبودي عنابي بفتحة مربعة حادة",
+    category: "bahraini",
+    cutId: "bahraini-abboodi",
+    fabricId: "omani-summer-linen",
+    priceOMR: 12.5,
+    rating: 5.0,
+    reviewsCount: 33,
+    image: "/images/prod-bahraini-maroon.jpg",
+    badgeEn: "Sharp Box Gap",
+    badgeAr: "فتحة مربعة حادة",
+    descriptionEn:
+      "Rich burgundy-maroon Abboodi cut spotlighting the squared open center collar gap, tonal chevron yoke, and 3 delicate buttons.",
+    descriptionAr:
+      "لون عنابي فاخر مع فتحة ياقة مربعة حادة وخياطة صدرية V و٣ أزرار صغيرة.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Royal Maroon",
+    colorNameAr: "عنابي ملكي",
+    colorHex: "#5C2B32",
+  },
+  {
+    id: "prod-bahraini-navy-v",
+    nameEn: "Abboodi Midnight V-Notch Thobe",
+    nameAr: "ثوب عبودي كحلي بفتحة V",
+    category: "bahraini",
+    cutId: "bahraini-abboodi",
+    fabricId: "swiss-alumo-poplin",
+    priceOMR: 13.5,
+    rating: 4.9,
+    reviewsCount: 29,
+    image: "/images/prod-bahraini-slate.jpg",
+    badgeEn: "V-Notch Cut",
+    badgeAr: "فتحة V أنيقة",
+    descriptionEn:
+      "Crisp midnight-navy Abboodi silhouette tailored with an open V-notch throat gap and smooth straight cuffless sleeves.",
+    descriptionAr:
+      "كحلي ليلي أنيق مع فتحة ياقة V ناعمة وأكمام مستقيمة مريحة.",
+    sizes: ["54", "56", "58", "60", "62", "Custom"],
+    colorNameEn: "Midnight Navy",
+    colorNameAr: "كحلي ليلي",
+    colorHex: "#1E293B",
+  },
+
+  // KIDS
   {
     id: "prod-kids-duo-set",
     nameEn: "Heritage Kids Dishdasha",
@@ -1046,7 +1323,7 @@ export const GEO_FAQS: FaqItem[] = [
   },
   {
     questionEn:
-      "What is the sensitive difference between Abboodi/Bahraini, Kuwaiti Government, Saudi, Qatari, Emirati, and Omani cuts?",
+      "What is the subtle difference between Abboodi/Bahraini, Kuwaiti Government, Saudi, Qatari, Emirati, and Omani cuts?",
     questionAr:
       "ما الفروق الدقيقة بين العبودي البحريني والكويتي الرسمي والسعودي والقطري والإماراتي والعُماني؟",
     answerEn:

@@ -3,9 +3,9 @@ import { GEO_FAQS, PRODUCTS, REGIONAL_CUTS } from "./catalog";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://khayatmubeen.com";
 
-export const WHATSAPP_NUMBER = "96891234567"; // Update with live Sohar shop WhatsApp number
-export const SHOP_PHONE_TEL = "+96891234567";
-export const SHOP_PHONE_DISPLAY = "+968 9123 4567";
+export const WHATSAPP_NUMBER = "96899568238";
+export const SHOP_PHONE_TEL = "+96899568238";
+export const SHOP_PHONE_DISPLAY = "+968 9956 8238";
 
 export function getLocalBusinessJsonLd() {
   return {

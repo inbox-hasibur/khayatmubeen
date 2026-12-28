@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import {
@@ -16,7 +15,6 @@ import {
   MessageCircle,
   ShieldCheck,
   RotateCcw,
-  MapPin,
   ArrowLeft,
   Phone,
 } from "lucide-react";
@@ -37,17 +35,16 @@ import {
   RegionalCutId,
 } from "@/lib/catalog";
 import { formatExactPrice } from "@/lib/countries";
-import { UI_TEXT } from "@/lib/i18n";
 import { buildWhatsAppUrl, SHOP_PHONE_DISPLAY, SHOP_PHONE_TEL } from "@/lib/seo";
 import type { CameraPreset } from "@/components/3d/StudioScene";
 
 const StudioScene = dynamic(() => import("@/components/3d/StudioScene"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full items-center justify-center bg-charcoal text-gold">
-      <div className="flex flex-col items-center gap-3">
-        <div className="h-10 w-10 animate-spin rounded-full border-2 border-gold/25 border-t-gold" />
-        <p className="text-xs uppercase tracking-[0.22em]">Loading 3D Atelier…</p>
+    <div className="flex h-full w-full items-center justify-center bg-[#141312] text-gold">
+      <div className="flex flex-col items-center gap-2.5">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-gold/25 border-t-gold" />
+        <p className="text-[10px] uppercase tracking-[0.22em]">Loading 3D Atelier…</p>
       </div>
     </div>
   ),
@@ -70,9 +67,19 @@ function CustomizeStudioInner() {
 
   const [activeStep, setActiveStep] = useState<number>(1);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>("step1");
-  const [autoSpin, setAutoSpin] = useState<boolean>(true);
+  const [autoSpin, setAutoSpin] = useState<boolean>(false);
+  const [detailTab, setDetailTab] = useState<"collar" | "color" | "trim">("collar");
   const [seasonFilter, setSeasonFilter] = useState<"all" | "summer" | "winter" | "all-season">("all");
   const [copiedLink, setCopiedLink] = useState(false);
+
+  // Lock body scroll while inside fixed 3D studio
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
 
   useEffect(() => {
     const urlCut = searchParams.get("cut") as RegionalCutId | null;
@@ -80,15 +87,9 @@ function CustomizeStudioInner() {
     const urlColor = searchParams.get("color");
     const urlStep = Number(searchParams.get("step"));
 
-    if (urlCut && REGIONAL_CUTS.some((c) => c.id === urlCut)) {
-      setCut(urlCut);
-    }
-    if (urlFabric && FABRICS.some((f) => f.id === urlFabric)) {
-      updateConfig({ fabricId: urlFabric });
-    }
-    if (urlColor && /^#[0-9a-fA-F]{6}$/.test(urlColor)) {
-      updateConfig({ colorHex: urlColor });
-    }
+    if (urlCut && REGIONAL_CUTS.some((c) => c.id === urlCut)) setCut(urlCut);
+    if (urlFabric && FABRICS.some((f) => f.id === urlFabric)) updateConfig({ fabricId: urlFabric });
+    if (urlColor && /^#[0-9a-fA-F]{6}$/.test(urlColor)) updateConfig({ colorHex: urlColor });
     if (urlStep >= 1 && urlStep <= 4) {
       setActiveStep(urlStep);
       setCameraPreset(`step${urlStep}` as CameraPreset);
@@ -114,8 +115,7 @@ function CustomizeStudioInner() {
   const microDetailFeeOMR =
     (config.buttonMaterial === "gold-rimmed" ? 1.5 : 0) +
     (config.pocketStyle === "chest-plus-phone" ? 0.5 : 0);
-  const totalOMR =
-    currentCut.basePriceOMR + currentFabric.priceDeltaOMR + microDetailFeeOMR;
+  const totalOMR = currentCut.basePriceOMR + currentFabric.priceDeltaOMR + microDetailFeeOMR;
 
   const handleStepChange = (step: number) => {
     setActiveStep(step);
@@ -134,13 +134,13 @@ function CustomizeStudioInner() {
     try {
       await navigator.clipboard.writeText(url);
       setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2400);
+      setTimeout(() => setCopiedLink(false), 2000);
     } catch {
-      window.prompt("Copy your shareable 3D build link:", url);
+      window.prompt("Copy shareable build link:", url);
     }
   };
 
-  const buildSummaryTags = () => {
+  const handleAddToBag = () => {
     const tags = [
       currentCut.shortNameEn,
       `${currentFabric.originKey} ${currentFabric.gsm}GSM`,
@@ -148,19 +148,13 @@ function CustomizeStudioInner() {
     if (config.collarGapShape !== "none") {
       tags.push(`Gap: ${config.collarGapShape === "sharp-box" ? "Sharp Box" : "V-Notch"}`);
     }
-    if (config.collarButtonCount > 0) {
-      tags.push(`${config.collarButtonCount} Collar Btn`);
-    }
+    if (config.collarButtonCount > 0) tags.push(`${config.collarButtonCount} Collar Btn`);
     tags.push(
       config.sizeMode === "standard"
         ? `Size ${config.standardSize}`
         : `L:${config.measurements.length} C:${config.measurements.chest} ${config.unit}`
     );
-    if (config.homeAppointment) tags.push("Sohar Fitting");
-    return tags;
-  };
 
-  const handleAddToBag = () => {
     addToCart({
       id: `custom-${config.cutId}-${config.fabricId}-${config.colorHex}-${config.collarGapShape}-${config.collarButtonCount}-${Date.now()}`,
       type: "custom-3d",
@@ -170,50 +164,43 @@ function CustomizeStudioInner() {
       unitPriceOMR: totalOMR,
       quantity: 1,
       sizeLabel:
-        config.sizeMode === "standard"
-          ? `Size ${config.standardSize}`
-          : `Custom (${config.unit})`,
+        config.sizeMode === "standard" ? `Size ${config.standardSize}` : `Custom (${config.unit})`,
       colorHex: config.colorHex,
       customConfig: config,
-      detailsSummary: buildSummaryTags(),
+      detailsSummary: tags,
     });
   };
 
   const handleDirectWhatsApp = () => {
     const msg = [
       `Hello Mobin Gents Tailor (خياط مبين)!`,
-      `I designed a custom 3D Thobe build:`,
+      `Custom 3D Thobe Build:`,
       `• Cut: ${currentCut.nameEn} (${currentCut.nameAr})`,
       `• Fabric: ${currentFabric.nameEn} (${currentFabric.gsm} GSM)`,
-      `• Shade Hex: ${config.colorHex}`,
-      `• Collar: ${config.collarStyle}`,
-      `• Collar Gap: ${config.collarGapShape}`,
-      `• Collar Buttons: ${config.collarButtonCount}`,
-      `• Lower Drape: ${config.lowerDrapeStyle}`,
-      `• Placket: ${config.placketStyle}`,
-      `• Buttons: ${config.buttonMaterial}`,
-      `• Cuff: ${config.cuffStyle}`,
-      `• Pocket: ${config.pocketStyle}`,
-      `• Tassel/Accent: ${config.tasselColor} / Trim: ${config.trimColor}`,
+      `• Shade: ${config.colorHex} | Collar: ${config.collarStyle}`,
+      `• Gap: ${config.collarGapShape} | Collar Btns: ${config.collarButtonCount} | Drape: ${config.lowerDrapeStyle}`,
+      `• Placket: ${config.placketStyle} | Buttons: ${config.buttonMaterial} | Cuff: ${config.cuffStyle}`,
       config.sizeMode === "standard"
         ? `• Size: Standard ${config.standardSize}`
-        : `• Measurements (${config.unit}): L:${config.measurements.length}, Chest:${config.measurements.chest}, Waist:${config.measurements.waist}, Shoulder:${config.measurements.shoulder}, Sleeve:${config.measurements.sleeve}, Neck:${config.measurements.neck}, Cuff:${config.measurements.cuff}, Hem:${config.measurements.bottomWidth}`,
-      config.homeAppointment ? `• Sohar Fitting Appointment Requested` : "",
-      `• Approx Price: ${formatExactPrice(totalOMR, countryCode, "en")} (varies by fabric/measurements)`,
-    ]
-      .filter(Boolean)
-      .join("\n");
+        : `• Measurements (${config.unit}): L:${config.measurements.length}, C:${config.measurements.chest}, W:${config.measurements.waist}, S:${config.measurements.shoulder}, Slv:${config.measurements.sleeve}, Neck:${config.measurements.neck}, Cuff:${config.measurements.cuff}, Hem:${config.measurements.bottomWidth}`,
+      `• Approx Total: ${formatExactPrice(totalOMR, countryCode, "en")}`,
+    ].join("\n");
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
   };
 
-  const stepIcons = [Layers, Sparkles, ZoomIn, Ruler];
+  const steps = [
+    { id: 1, icon: Layers, en: "Cut", ar: "القصة" },
+    { id: 2, icon: Sparkles, en: "Details", ar: "التفاصيل" },
+    { id: 3, icon: ZoomIn, en: "Fabric", ar: "القماش" },
+    { id: 4, icon: Ruler, en: "Fit", ar: "المقاس" },
+  ];
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-obsidian pb-20 text-sand lg:h-[calc(100dvh-118px)] lg:min-h-[600px] lg:flex-row lg:overflow-hidden lg:pb-0">
+    <div className="fixed inset-0 z-50 flex h-[100dvh] w-full flex-col overflow-hidden bg-[#141312] text-sand lg:flex-row">
       {/* ================================================================
-          LEFT / TOP: INTERACTIVE 3D VIEWPORT (Mobile-responsive!)
+          3D VIEWPORT — FULL-BLEED FIXED STAGE (NO SCROLLING!)
           ================================================================ */}
-      <div className="relative h-[50dvh] min-h-[340px] w-full shrink-0 blueprint-backdrop sm:h-[56dvh] lg:h-full lg:w-[63%]">
+      <div className="relative min-h-0 flex-1 overflow-hidden">
         <StudioScene
           config={config}
           activeStep={activeStep}
@@ -221,84 +208,68 @@ function CustomizeStudioInner() {
           autoSpin={autoSpin}
         />
 
-        {/* Subtle Luxury Corner Reticles */}
-        <div className="pointer-events-none absolute inset-3 sm:inset-4">
-          <div className="absolute start-0 top-0 h-4 w-4 border-s border-t border-gold/45 sm:h-5 sm:w-5" />
-          <div className="absolute end-0 top-0 h-4 w-4 border-e border-t border-gold/45 sm:h-5 sm:w-5" />
-          <div className="absolute bottom-0 start-0 h-4 w-4 border-b border-s border-gold/45 sm:h-5 sm:w-5" />
-          <div className="absolute bottom-0 end-0 h-4 w-4 border-b border-e border-gold/45 sm:h-5 sm:w-5" />
-        </div>
+        {/* Slim Floating Top Bar */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 bg-gradient-to-b from-black/60 via-black/25 to-transparent p-2.5 sm:p-4">
+          <div className="pointer-events-auto flex min-w-0 items-center gap-2">
+            <button
+              type="button"
+              id="studio-back-btn"
+              onClick={() => {
+                if (window.history.length > 1) router.back();
+                else router.push("/");
+              }}
+              className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-white/20 bg-obsidian/80 px-2.5 text-[11px] font-medium text-ivory backdrop-blur-md transition hover:border-gold hover:text-gold sm:px-3"
+            >
+              <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
+              <span className="hidden sm:inline">{lang === "ar" ? "رجوع" : "Back"}</span>
+            </button>
 
-        {/* Top-Left Back Button + Compact HUD */}
-        <div className="absolute start-3 top-3 z-20 flex flex-col items-start gap-2 sm:start-5 sm:top-5">
-          <button
-            type="button"
-            id="studio-back-btn"
-            onClick={() => {
-              if (window.history.length > 1) router.back();
-              else router.push("/");
-            }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-obsidian/85 px-3 py-1.5 text-xs font-medium text-ivory backdrop-blur-md transition hover:border-gold hover:text-gold"
-          >
-            <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
-            <span>{lang === "ar" ? "رجوع" : "Back"}</span>
-          </button>
-
-          <div className="pointer-events-none max-w-[235px] space-y-1 rounded-xl border border-white/10 bg-obsidian/75 px-3 py-2 backdrop-blur-md sm:max-w-[275px] sm:px-4 sm:py-2.5">
-            <div className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-gold sm:text-[10px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-              {lang === "ar" ? "خياط مبين 3D" : "MOBIN 3D ATELIER"}
-            </div>
-            <h1 className="font-display text-sm font-medium leading-tight text-ivory sm:text-lg">
-              {lang === "ar" ? currentCut.nameAr : currentCut.nameEn}
-            </h1>
-            <p className="truncate text-[10px] text-sand/85 sm:text-[11px]">
-              {lang === "ar" ? currentFabric.nameAr : currentFabric.nameEn} •{" "}
-              <span className="text-gold">{currentFabric.gsm} GSM</span>
-            </p>
-            {currentCut.isGovStandard && (
-              <div className="inline-flex items-center gap-1 rounded border border-gold/45 bg-gold/15 px-1.5 py-0.5 text-[9px] font-medium text-gold-light">
-                <ShieldCheck className="h-3 w-3" />
-                <span>{lang === "ar" ? "رسمي معتمد" : "Gov Standard"}</span>
+            <div className="min-w-0 rounded-full border border-white/10 bg-obsidian/75 px-3 py-1 backdrop-blur-md">
+              <div className="flex items-center gap-1.5">
+                {currentCut.isGovStandard && (
+                  <ShieldCheck className="h-3 w-3 shrink-0 text-gold" />
+                )}
+                <h1 className="truncate font-display text-xs font-medium text-ivory sm:text-sm">
+                  {lang === "ar" ? currentCut.shortNameAr : currentCut.shortNameEn}
+                </h1>
+                <span className="hidden text-[10px] text-sand/65 sm:inline">
+                  • {currentFabric.originKey} {currentFabric.gsm}G
+                </span>
               </div>
-            )}
+            </div>
+          </div>
+
+          <div className="pointer-events-auto flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={resetConfig}
+              aria-label="Reset"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 text-sand/85 backdrop-blur-md hover:border-gold hover:text-gold"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={handleShareBuild}
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-gold/45 bg-obsidian/80 px-2.5 text-[11px] font-medium text-gold backdrop-blur-md hover:bg-gold hover:text-charcoal"
+            >
+              {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
+              <span className="hidden sm:inline">{copiedLink ? "Copied" : "Share"}</span>
+            </button>
           </div>
         </div>
 
-        {/* Top-Right Reset & Share */}
-        <div className="absolute end-3 top-3 z-20 flex items-center gap-1.5 sm:end-5 sm:top-5 sm:gap-2">
-          <button
-            type="button"
-            onClick={resetConfig}
-            aria-label="Reset configuration"
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-charcoal/85 px-2.5 py-1.5 text-[11px] text-sand/85 backdrop-blur-md transition hover:border-gold hover:text-gold"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">{UI_TEXT.studio.resetView[lang]}</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleShareBuild}
-            className="inline-flex items-center gap-1 rounded-full border border-gold/45 bg-charcoal/85 px-2.5 py-1.5 text-[11px] font-medium text-gold backdrop-blur-md transition hover:bg-gold hover:text-charcoal sm:px-3.5"
-          >
-            {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
-            <span className="hidden sm:inline">
-              {copiedLink ? UI_TEXT.studio.copied[lang] : UI_TEXT.studio.shareBuild[lang]}
-            </span>
-          </button>
-        </div>
-
-        {/* Bottom Camera Preset Dock */}
-        <div className="absolute bottom-3 left-1/2 z-10 flex max-w-[94%] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-charcoal/88 p-1 backdrop-blur-md sm:bottom-4 sm:p-1.5">
+        {/* Floating Bottom Camera Strip */}
+        <div className="absolute bottom-2.5 left-1/2 z-20 flex max-w-[96%] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-obsidian/80 p-1 backdrop-blur-md">
           {(
             [
-              { id: "front", label: lang === "ar" ? "أمام" : "Front" },
-              { id: "side", label: lang === "ar" ? "جانب" : "Side" },
-              { id: "back", label: lang === "ar" ? "خلف" : "Back" },
-              { id: "step2", label: lang === "ar" ? "الياقة" : "Collar" },
-              { id: "step3", label: lang === "ar" ? "القماش" : "Macro" },
-              { id: "step4", label: lang === "ar" ? "المخطط" : "Blueprint" },
-            ] as { id: CameraPreset; label: string }[]
+              { id: "front", en: "Front", ar: "أمام" },
+              { id: "side", en: "Side", ar: "جانب" },
+              { id: "back", en: "Back", ar: "خلف" },
+              { id: "step2", en: "Collar", ar: "الياقة" },
+              { id: "step3", en: "Weave", ar: "القماش" },
+              { id: "step4", en: "Fit", ar: "المخطط" },
+            ] as { id: CameraPreset; en: string; ar: string }[]
           ).map((cam) => (
             <button
               key={cam.id}
@@ -309,83 +280,66 @@ function CustomizeStudioInner() {
                 if (cam.id === "step2") setActiveStep(2);
                 if (cam.id === "step3") setActiveStep(3);
                 if (cam.id === "step4") setActiveStep(4);
-                if (cam.id === "front" || cam.id === "side" || cam.id === "back") {
-                  if (activeStep === 4) setActiveStep(1);
+                if ((cam.id === "front" || cam.id === "side" || cam.id === "back") && activeStep === 4) {
+                  setActiveStep(1);
                 }
               }}
-              className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium transition sm:px-3 sm:py-1.5 sm:text-[11px] ${
-                cameraPreset === cam.id
-                  ? "bg-gold text-charcoal"
-                  : "text-sand/80 hover:text-ivory"
+              className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium transition ${
+                cameraPreset === cam.id ? "bg-gold text-charcoal" : "text-sand/80 hover:text-ivory"
               }`}
             >
-              {cam.label}
+              {lang === "ar" ? cam.ar : cam.en}
             </button>
           ))}
-
           <button
             type="button"
             onClick={() => {
               setAutoSpin((v) => !v);
               setCameraPreset("step1");
             }}
-            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium transition sm:px-3 sm:py-1.5 sm:text-[11px] ${
-              autoSpin ? "border border-gold/60 bg-gold/20 text-gold" : "text-sand/80 hover:text-ivory"
+            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-medium ${
+              autoSpin ? "bg-gold/20 text-gold" : "text-sand/75"
             }`}
           >
             <RotateCw className={`h-3 w-3 ${autoSpin ? "animate-spin" : ""}`} />
-            <span>360°</span>
           </button>
         </div>
       </div>
 
       {/* ================================================================
-          RIGHT / BOTTOM: MODULAR CONFIGURATOR PANEL
+          COMPACT FIXED CONTROL DOCK (ZERO IMAGES, NO PAGE SCROLL!)
           ================================================================ */}
-      <aside className="flex flex-1 flex-col border-t border-white/10 bg-[#141413] lg:h-full lg:w-[37%] lg:border-s lg:border-t-0">
-        {/* Step Tabs */}
-        <div className="sticky top-0 z-10 grid grid-cols-4 border-b border-white/10 bg-charcoal">
-          {UI_TEXT.studio.steps.map((step, idx) => {
-            const Icon = stepIcons[idx];
-            const active = activeStep === step.id;
+      <aside className="flex shrink-0 flex-col border-t border-white/10 bg-[#121110] lg:h-full lg:w-[360px] lg:border-s lg:border-t-0">
+        {/* 4 Compact Step Tabs */}
+        <div className="grid shrink-0 grid-cols-4 border-b border-white/10 bg-obsidian">
+          {steps.map((st) => {
+            const Icon = st.icon;
+            const active = activeStep === st.id;
             return (
               <button
-                key={step.id}
+                key={st.id}
                 type="button"
-                id={`studio-step-${step.id}`}
-                onClick={() => handleStepChange(step.id)}
-                className={`flex flex-col items-center gap-1 border-b-2 px-1 py-2.5 text-[9px] font-semibold uppercase tracking-wider transition sm:px-2 sm:py-3 sm:text-[10px] ${
+                id={`studio-step-${st.id}`}
+                onClick={() => handleStepChange(st.id)}
+                className={`flex items-center justify-center gap-1.5 border-b-2 py-2.5 text-[10px] font-semibold uppercase tracking-wider transition ${
                   active
-                    ? "border-gold bg-white/5 text-gold"
+                    ? "border-gold bg-white/[0.04] text-gold"
                     : "border-transparent text-sand/55 hover:text-sand"
                 }`}
               >
-                <Icon className="h-4 w-4" />
-                <span className="truncate">{step.title[lang]}</span>
+                <Icon className="h-3.5 w-3.5" />
+                <span>{lang === "ar" ? st.ar : st.en}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Scrollable Step Controls */}
-        <div className="studio-scroll flex-1 overflow-y-auto p-4 sm:p-5">
-          {/* STEP 1: REGIONAL CUTS & OFFICIAL STANDARDS */}
+        {/* Fixed Compact Step Body (Zero bulky thumbnails — instant 3D feedback!) */}
+        <div className="flex h-[156px] shrink-0 flex-col justify-center overflow-hidden px-3 py-2.5 sm:px-4 lg:h-auto lg:flex-1 lg:justify-start lg:overflow-y-auto lg:py-4">
+          {/* STEP 1: REGIONAL CUTS (Text/Badge Pills — NO image cards!) */}
           {activeStep === 1 && (
-            <div className="space-y-4">
-              <div>
-                <h2 className="font-display text-lg font-medium text-ivory">
-                  {lang === "ar"
-                    ? "اختر القصة الخليجية والمعيار"
-                    : "Select Regional Cut & Standard"}
-                </h2>
-                <p className="mt-1 text-xs text-sand/65">
-                  {lang === "ar"
-                    ? "كل تفصيلة صغيرة (فتحة الياقة، عدد الأزرار، نوع الياقة) تحدد هوية الثوب بدقة."
-                    : "Every subtle collar gap, button count, and shirt-collar rule defines the authentic GCC style."}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-2">
+            <div className="space-y-2.5">
+              <div className="grid grid-cols-3 gap-1.5 lg:grid-cols-2 lg:gap-2">
                 {REGIONAL_CUTS.map((cut) => {
                   const selected = cut.id === config.cutId;
                   return (
@@ -396,168 +350,179 @@ function CustomizeStudioInner() {
                         setCut(cut.id);
                         setCameraPreset("step1");
                       }}
-                      className={`group relative flex flex-col overflow-hidden rounded-lg border text-start transition ${
+                      className={`flex flex-col items-start justify-center rounded-lg border px-2.5 py-2 text-start transition ${
                         selected
-                          ? "border-gold bg-gold/10 ring-1 ring-gold/40"
-                          : "border-white/10 bg-white/[0.03] hover:border-white/30"
+                          ? "border-gold bg-gold/15 text-ivory"
+                          : "border-white/10 bg-white/[0.03] text-sand/80 hover:border-white/30"
                       }`}
                     >
-                      <div className="relative h-24 w-full overflow-hidden sm:h-28">
-                        <img
-                          src={cut.image}
-                          alt={cut.nameEn}
-                          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                        />
+                      <div className="flex w-full items-center justify-between gap-1">
+                        <span className="truncate text-[10px] font-semibold sm:text-[11px]">
+                          {lang === "ar" ? cut.shortNameAr : cut.shortNameEn}
+                        </span>
                         {cut.isGovStandard && (
-                          <span className="absolute start-1.5 top-1.5 rounded bg-charcoal/90 px-1.5 py-0.5 text-[9px] font-semibold text-gold">
-                            {lang === "ar" ? "رسمي" : "GOV"}
+                          <span className="shrink-0 rounded bg-gold/20 px-1 text-[8px] font-bold text-gold">
+                            GOV
                           </span>
                         )}
                       </div>
-                      <div className="p-2">
-                        <p className="text-[11px] font-semibold text-ivory sm:text-xs">
-                          {lang === "ar" ? cut.shortNameAr : cut.shortNameEn}
-                        </p>
-                        <p className="mt-0.5 text-[10px] tabular-nums text-gold">
-                          {lang === "ar" ? "من " : "From "}
-                          {formatExactPrice(cut.basePriceOMR, countryCode, lang)}
-                        </p>
-                      </div>
+                      <span className="hidden text-[9px] tabular-nums text-gold/90 lg:mt-0.5 lg:block">
+                        From {formatExactPrice(cut.basePriceOMR, countryCode, lang)}
+                      </span>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Active Cut Spec Card */}
-              <div className="rounded-lg border border-gold/25 bg-white/[0.03] p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-                  {lang === "ar" ? "مواصفات القصة المختارة" : "SENSITIVE STYLE RULES"}
+              <div className="hidden rounded-lg border border-white/10 bg-white/[0.025] p-3 lg:block">
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-gold">
+                  {lang === "ar" ? "المواصفات الدقيقة" : "Cut Rules"}
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-sand/80">
+                <p className="mt-1 text-[11px] leading-relaxed text-sand/75">
                   {lang === "ar" ? currentCut.descriptionAr : currentCut.descriptionEn}
                 </p>
-                <ul className="mt-3 space-y-1.5 text-[11px] text-sand/70">
-                  {(lang === "ar" ? currentCut.specRulesAr : currentCut.specRulesEn).map(
-                    (rule, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                        <span>{rule}</span>
-                      </li>
-                    )
-                  )}
+                <ul className="mt-2 space-y-1 text-[10px] text-sand/65">
+                  {(lang === "ar" ? currentCut.specRulesAr : currentCut.specRulesEn).map((r, i) => (
+                    <li key={i} className="flex items-start gap-1.5">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold" />
+                      <span>{r}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
           )}
 
-          {/* STEP 2: SENSITIVE MICRO-DETAILS (COLLAR ZOOM) */}
+          {/* STEP 2: MICRO-DETAILS (Sub-tabs on compact mobile, full view on desktop) */}
           {activeStep === 2 && (
-            <div className="space-y-4">
-              <div>
-                <h2 className="font-display text-lg font-medium text-ivory">
-                  {lang === "ar" ? "تفاصيل الياقة والأزرار الدقيقة" : "Sensitive Collar, Gap & Buttons"}
-                </h2>
-                <p className="mt-1 text-xs text-sand/65">
-                  {lang === "ar"
-                    ? "تم تقريب الكاميرا على الياقة والصدر لمعاينة شكل الفتحة وعدد الأزرار."
-                    : "Zoomed to upper chest to configure Abboodi collar gap, Kuwaiti shirt collar & 1 vs 2 button IDs."}
-                </p>
+            <div className="space-y-2.5">
+              {/* Compact sub-tabs (mobile only) */}
+              <div className="grid grid-cols-3 gap-1 lg:hidden">
+                {(
+                  [
+                    { id: "collar", en: "Collar / Gap", ar: "الياقة" },
+                    { id: "color", en: "Shade", ar: "اللون" },
+                    { id: "trim", en: "Buttons / Cuff", ar: "الأزرار" },
+                  ] as const
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setDetailTab(t.id)}
+                    className={`rounded-full py-1 text-[10px] font-semibold ${
+                      detailTab === t.id
+                        ? "bg-gold text-charcoal"
+                        : "border border-white/15 text-sand/70"
+                    }`}
+                  >
+                    {lang === "ar" ? t.ar : t.en}
+                  </button>
+                ))}
               </div>
 
-              {/* Sensitive Collar Gap Selector (Abboodi / Bahraini hallmark) */}
-              <div className="rounded-lg border border-gold/25 bg-gold/[0.04] p-3">
-                <label className="mb-2 block text-[10px] font-semibold uppercase tracking-wider text-gold">
-                  {lang === "ar"
-                    ? "فتحة منتصف الياقة (أساسي في العبودي البحريني)"
-                    : "Center Collar Gap Shape (Abboodi / Bahraini Key)"}
-                </label>
-                <div className="grid grid-cols-3 gap-2">
+              {/* Collar / Gap / Buttons / Drape */}
+              <div className={`${detailTab === "collar" ? "space-y-2" : "hidden lg:block lg:space-y-3"}`}>
+                <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
-                      { id: "none", en: "Closed", ar: "مغلقة" },
-                      { id: "v-notch", en: "V-Shape Gap", ar: "فتحة V" },
-                      { id: "sharp-box", en: "Sharp Box", ar: "مربع حاد" },
+                      { id: "none", en: "Closed", ar: "مغلق" },
+                      { id: "v-notch", en: "V-Gap", ar: "فتحة V" },
+                      { id: "sharp-box", en: "Sharp Box", ar: "مربع" },
                     ] as { id: CollarGapShape; en: string; ar: string }[]
                   ).map((g) => (
                     <button
                       key={g.id}
                       type="button"
-                      onClick={() => {
-                        updateConfig({ collarGapShape: g.id });
-                        setCameraPreset("step2");
-                      }}
-                      className={`rounded border px-2 py-2 text-[11px] font-medium transition ${
+                      onClick={() => updateConfig({ collarGapShape: g.id })}
+                      className={`rounded border py-1.5 text-[10px] font-semibold ${
                         config.collarGapShape === g.id
                           ? "border-gold bg-gold text-charcoal"
-                          : "border-white/15 bg-charcoal text-sand/80 hover:border-gold/50"
+                          : "border-white/15 bg-charcoal text-sand/80"
                       }`}
                     >
                       {lang === "ar" ? g.ar : g.en}
                     </button>
                   ))}
                 </div>
-              </div>
 
-              {/* Sensitive Collar Button Count (1 vs 2 Button Identifier) */}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-gold">
-                    {lang === "ar" ? "أزرار الياقة" : "Collar Buttons"}
-                  </label>
-                  <div className="grid grid-cols-3 gap-1.5">
+                <div className="grid grid-cols-2 gap-1.5">
+                  <div className="flex items-center gap-1">
                     {([0, 1, 2] as CollarButtonCount[]).map((cnt) => (
                       <button
                         key={cnt}
                         type="button"
-                        onClick={() => {
-                          updateConfig({ collarButtonCount: cnt });
-                          setCameraPreset("step2");
-                        }}
-                        className={`rounded border py-2 text-xs font-semibold transition ${
+                        onClick={() => updateConfig({ collarButtonCount: cnt })}
+                        className={`flex-1 rounded border py-1.5 text-[10px] font-semibold ${
                           config.collarButtonCount === cnt
-                            ? "border-gold bg-gold text-charcoal"
-                            : "border-white/15 bg-charcoal text-sand/80"
+                            ? "border-gold bg-gold/20 text-gold"
+                            : "border-white/15 bg-charcoal text-sand/75"
                         }`}
                       >
-                        {cnt}
+                        {cnt} Btn
                       </button>
                     ))}
                   </div>
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-gold">
-                    {lang === "ar" ? "قصة الأسفل" : "Lower Drape"}
-                  </label>
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className="flex items-center gap-1">
                     {(
                       [
-                        { id: "classic-straight", en: "Classic", ar: "كلاسيكي" },
-                        { id: "emirati-flow", en: "Emirati", ar: "إماراتي" },
-                      ] as { id: LowerDrapeStyle; en: string; ar: string }[]
+                        { id: "classic-straight", en: "Std" },
+                        { id: "emirati-flow", en: "Emirati Flow" },
+                      ] as { id: LowerDrapeStyle; en: string }[]
                     ).map((d) => (
                       <button
                         key={d.id}
                         type="button"
                         onClick={() => updateConfig({ lowerDrapeStyle: d.id })}
-                        className={`rounded border py-2 text-[11px] font-medium transition ${
+                        className={`flex-1 rounded border py-1.5 text-[10px] font-semibold ${
                           config.lowerDrapeStyle === d.id
-                            ? "border-gold bg-gold text-charcoal"
-                            : "border-white/15 bg-charcoal text-sand/80"
+                            ? "border-gold bg-gold/20 text-gold"
+                            : "border-white/15 bg-charcoal text-sand/75"
                         }`}
                       >
-                        {lang === "ar" ? d.ar : d.en}
+                        {d.en}
                       </button>
                     ))}
                   </div>
                 </div>
+
+                <div className="grid grid-cols-2 gap-1.5">
+                  <select
+                    aria-label="Collar Style"
+                    value={config.collarStyle}
+                    onChange={(e) => updateConfig({ collarStyle: e.target.value as CollarStyle })}
+                    className="rounded border border-white/15 bg-charcoal px-2 py-1.5 text-[10px] text-ivory focus:border-gold focus:outline-none"
+                  >
+                    <option value="omani-round-embroidered">Omani Sanjaf</option>
+                    <option value="emirati-collarless">Emirati Round</option>
+                    <option value="bahraini-notched">Abboodi Open</option>
+                    <option value="kuwaiti-mandarin">Kuwaiti Band</option>
+                    <option value="kuwaiti-shirt-collar">Kuwaiti Gov Shirt</option>
+                    <option value="kuwaiti-contrast-piped">Kuwaiti Piped</option>
+                    <option value="saudi-mandarin-double">Saudi Band</option>
+                    <option value="qatari-folded-shirt">Qatari Shirt</option>
+                  </select>
+                  <select
+                    aria-label="Placket Style"
+                    value={config.placketStyle}
+                    onChange={(e) => updateConfig({ placketStyle: e.target.value as PlacketStyle })}
+                    className="rounded border border-white/15 bg-charcoal px-2 py-1.5 text-[10px] text-ivory focus:border-gold focus:outline-none"
+                  >
+                    <option value="omani-embroidered">Omani Placket</option>
+                    <option value="emirati-minimal">Emirati Tarboosh</option>
+                    <option value="saudi-strapped">Saudi Straps</option>
+                    <option value="qatari-pointed">Qatari Pointed</option>
+                    <option value="kuwaiti-concealed">Kuwaiti Wide</option>
+                    <option value="kuwaiti-exposed-buttons">Kuwaiti Exposed</option>
+                    <option value="bahraini-slim-buttons">Abboodi 3-Btn</option>
+                  </select>
+                </div>
               </div>
 
-              {/* Base Shade */}
-              <div>
-                <label className="mb-2 block text-[10px] font-semibold uppercase tracking-wider text-gold">
-                  {lang === "ar" ? "درجة اللون الأساسي" : "Garment Shade"}
-                </label>
+              {/* Base Color Swatches */}
+              <div className={`${detailTab === "color" ? "space-y-2" : "hidden lg:block lg:space-y-2"}`}>
+                <p className="hidden text-[10px] font-semibold uppercase tracking-wider text-gold lg:block">
+                  Garment Shade
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {OFFICIAL_COLOR_PRESETS.map((sw) => (
                     <button
@@ -565,194 +530,105 @@ function CustomizeStudioInner() {
                       type="button"
                       title={lang === "ar" ? sw.nameAr : sw.nameEn}
                       onClick={() => updateConfig({ colorHex: sw.hex })}
-                      className={`h-8 w-8 rounded-full border-2 transition ${
+                      className={`h-7 w-7 rounded-full border-2 transition ${
                         config.colorHex === sw.hex
                           ? "scale-110 border-gold ring-2 ring-gold/40"
-                          : "border-white/25 hover:border-white/60"
+                          : "border-white/25"
                       }`}
                       style={{ backgroundColor: sw.hex }}
                     />
                   ))}
                 </div>
-              </div>
-
-              {/* Collar & Placket Selects */}
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-gold">
-                    {lang === "ar" ? "نوع الياقة" : "Collar Architecture"}
-                  </label>
-                  <select
-                    value={config.collarStyle}
-                    onChange={(e) => {
-                      updateConfig({ collarStyle: e.target.value as CollarStyle });
-                      setCameraPreset("step2");
-                    }}
-                    className="w-full rounded border border-white/15 bg-charcoal px-2.5 py-2 text-xs text-ivory focus:border-gold focus:outline-none"
-                  >
-                    <option value="omani-round-embroidered">Omani Round (Sanjaf)</option>
-                    <option value="emirati-collarless">Emirati Collarless</option>
-                    <option value="bahraini-notched">Abboodi / Bahraini Open</option>
-                    <option value="kuwaiti-mandarin">Kuwaiti Mandarin Band</option>
-                    <option value="kuwaiti-shirt-collar">Kuwaiti Gov Shirt Collar</option>
-                    <option value="kuwaiti-contrast-piped">Kuwaiti Contrast Piped</option>
-                    <option value="saudi-mandarin-double">Saudi Structured Band</option>
-                    <option value="qatari-folded-shirt">Qatari Stiff Shirt Collar</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-gold">
-                    {lang === "ar" ? "المرد الأمامي" : "Placket Style"}
-                  </label>
-                  <select
-                    value={config.placketStyle}
-                    onChange={(e) =>
-                      updateConfig({ placketStyle: e.target.value as PlacketStyle })
-                    }
-                    className="w-full rounded border border-white/15 bg-charcoal px-2.5 py-2 text-xs text-ivory focus:border-gold focus:outline-none"
-                  >
-                    <option value="omani-embroidered">Omani Embroidered</option>
-                    <option value="emirati-minimal">Emirati Minimal + Tarboosh</option>
-                    <option value="saudi-strapped">Saudi Dual Chest Straps</option>
-                    <option value="qatari-pointed">Qatari Pointed Concealed</option>
-                    <option value="kuwaiti-concealed">Kuwaiti Wide Concealed</option>
-                    <option value="kuwaiti-exposed-buttons">Kuwaiti Exposed + Bar-Tack</option>
-                    <option value="bahraini-slim-buttons">Abboodi Slim 3-Button</option>
-                  </select>
+                <p className="text-[10px] text-sand/65 lg:hidden">
+                  Tap accent:
+                </p>
+                <div className="flex gap-1.5 overflow-x-auto pb-1">
+                  {ACCENT_COLORS.map((c) => (
+                    <button
+                      key={c.hex}
+                      type="button"
+                      onClick={() =>
+                        updateConfig({ tasselColor: c.hex, trimColor: c.hex, embroideryColor: c.hex })
+                      }
+                      className={`h-5 w-5 shrink-0 rounded-full border ${
+                        config.tasselColor === c.hex ? "scale-110 border-gold ring-1 ring-gold" : "border-white/25"
+                      }`}
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
                 </div>
               </div>
 
-              {/* Button Material */}
-              <div>
-                <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-gold">
-                  {lang === "ar" ? "خامة الأزرار" : "Button Material"}
-                </label>
-                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+              {/* Buttons / Cuff / Pocket */}
+              <div className={`${detailTab === "trim" ? "space-y-2" : "hidden lg:block lg:space-y-2.5"}`}>
+                <p className="hidden text-[10px] font-semibold uppercase tracking-wider text-gold lg:block">
+                  Buttons, Cuffs & Pockets
+                </p>
+                <div className="grid grid-cols-3 gap-1">
                   {(
                     [
                       { id: "pearl", label: "Pearl" },
-                      { id: "matte-black", label: "Matte Onyx" },
-                      { id: "gold-rimmed", label: "Gold Rim (+)" },
+                      { id: "matte-black", label: "Onyx" },
+                      { id: "gold-rimmed", label: "Gold+" },
                       { id: "brushed-silver", label: "Silver" },
-                      { id: "hidden-snap", label: "Hidden Snap" },
+                      { id: "hidden-snap", label: "Snap" },
                     ] as { id: ButtonMaterial; label: string }[]
                   ).map((b) => (
                     <button
                       key={b.id}
                       type="button"
                       onClick={() => updateConfig({ buttonMaterial: b.id })}
-                      className={`rounded border px-2.5 py-2 text-[11px] font-medium transition ${
+                      className={`rounded border py-1.5 text-[10px] font-medium ${
                         config.buttonMaterial === b.id
-                          ? "border-gold bg-gold/15 text-gold"
-                          : "border-white/10 bg-white/[0.03] text-sand/80 hover:border-white/30"
+                          ? "border-gold bg-gold/20 text-gold"
+                          : "border-white/15 bg-charcoal text-sand/75"
                       }`}
                     >
                       {b.label}
                     </button>
                   ))}
                 </div>
-              </div>
-
-              {/* Cuff & Pocket */}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-gold">
-                    {lang === "ar" ? "الأكمام" : "Cuff Finish"}
-                  </label>
+                <div className="grid grid-cols-2 gap-1.5">
                   <select
+                    aria-label="Cuff Style"
                     value={config.cuffStyle}
-                    onChange={(e) =>
-                      updateConfig({ cuffStyle: e.target.value as CuffStyle })
-                    }
-                    className="w-full rounded border border-white/15 bg-charcoal px-2.5 py-2 text-[11px] text-ivory focus:border-gold focus:outline-none"
+                    onChange={(e) => updateConfig({ cuffStyle: e.target.value as CuffStyle })}
+                    className="rounded border border-white/15 bg-charcoal px-2 py-1.5 text-[10px] text-ivory focus:border-gold focus:outline-none"
                   >
-                    <option value="omani-embroidered">Omani Embroidered</option>
-                    <option value="open-straight">Simple Open Sleeve</option>
-                    <option value="saudi-barrel">Saudi Barrel Cuff</option>
-                    <option value="qatari-tailored">Qatari Tailored Cuff</option>
-                    <option value="contrast-piped">Contrast Piped Cuff</option>
+                    <option value="omani-embroidered">Omani Cuff</option>
+                    <option value="open-straight">Simple Open</option>
+                    <option value="saudi-barrel">Barrel Cuff</option>
+                    <option value="qatari-tailored">Tailored Cuff</option>
+                    <option value="contrast-piped">Piped Cuff</option>
                   </select>
-                </div>
-                <div>
-                  <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-gold">
-                    {lang === "ar" ? "الجيوب" : "Pockets"}
-                  </label>
                   <select
+                    aria-label="Pocket Style"
                     value={config.pocketStyle}
-                    onChange={(e) =>
-                      updateConfig({ pocketStyle: e.target.value as PocketStyle })
-                    }
-                    className="w-full rounded border border-white/15 bg-charcoal px-2.5 py-2 text-[11px] text-ivory focus:border-gold focus:outline-none"
+                    onChange={(e) => updateConfig({ pocketStyle: e.target.value as PocketStyle })}
+                    className="rounded border border-white/15 bg-charcoal px-2 py-1.5 text-[10px] text-ivory focus:border-gold focus:outline-none"
                   >
-                    <option value="side-only">Side Hidden Only</option>
-                    <option value="left-chest">Left Chest + Side</option>
-                    <option value="chest-plus-phone">Chest + Phone Slot (+)</option>
+                    <option value="side-only">Side Only</option>
+                    <option value="left-chest">Left Chest</option>
+                    <option value="chest-plus-phone">Chest + Slot</option>
                   </select>
-                </div>
-              </div>
-
-              {/* Accent Colors */}
-              <div>
-                <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-gold">
-                  {lang === "ar"
-                    ? "لون الفراخة / التطريز / الحواف"
-                    : "Tassel / Embroidery / Piping Color"}
-                </label>
-                <div className="flex flex-wrap gap-1.5">
-                  {ACCENT_COLORS.map((c) => (
-                    <button
-                      key={c.hex}
-                      type="button"
-                      onClick={() =>
-                        updateConfig({
-                          tasselColor: c.hex,
-                          trimColor: c.hex,
-                          embroideryColor: c.hex,
-                        })
-                      }
-                      className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] transition ${
-                        config.tasselColor === c.hex
-                          ? "border-gold bg-gold/15 text-gold"
-                          : "border-white/15 text-sand/75 hover:border-white/40"
-                      }`}
-                    >
-                      <span
-                        className="h-3 w-3 rounded-full border border-white/25"
-                        style={{ backgroundColor: c.hex }}
-                      />
-                      <span>{lang === "ar" ? c.nameAr : c.nameEn}</span>
-                    </button>
-                  ))}
                 </div>
               </div>
             </div>
           )}
 
-          {/* STEP 3: FABRIC LIBRARY WITH MACRO ZOOM */}
+          {/* STEP 3: FABRIC LIBRARY (Compact Pills & Swatches — NO tall cards on mobile) */}
           {activeStep === 3 && (
-            <div className="space-y-4">
-              <div>
-                <h2 className="font-display text-lg font-medium text-ivory">
-                  {lang === "ar" ? "الأقمشة الفاخرة (ماكرو)" : "Fabric Library & Macro Weave"}
-                </h2>
-                <p className="mt-1 text-xs text-sand/65">
-                  {lang === "ar"
-                    ? "اختر القماش لمعاينة الملمس. السعر التقريبي يتغير حسب القماش والمقاس."
-                    : "Tap any fabric to macro-zoom the weave. Final price varies slightly by fabric & measurements."}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
+            <div className="space-y-2">
+              <div className="flex gap-1">
                 {(["all", "summer", "winter", "all-season"] as const).map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => setSeasonFilter(s)}
-                    className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-wider transition ${
+                    className={`rounded-full px-2.5 py-0.5 text-[9px] font-semibold uppercase ${
                       seasonFilter === s
-                        ? "border-gold bg-gold text-charcoal"
-                        : "border-white/15 text-sand/70 hover:border-gold/50"
+                        ? "bg-gold text-charcoal"
+                        : "border border-white/15 text-sand/70"
                     }`}
                   >
                     {s}
@@ -760,7 +636,7 @@ function CustomizeStudioInner() {
                 ))}
               </div>
 
-              <div className="space-y-2.5">
+              <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
                 {filteredFabrics.map((fab) => {
                   const selected = fab.id === config.fabricId;
                   return (
@@ -770,46 +646,40 @@ function CustomizeStudioInner() {
                         updateConfig({ fabricId: fab.id });
                         setCameraPreset("step3");
                       }}
-                      className={`cursor-pointer rounded-lg border p-3.5 transition ${
+                      className={`min-w-[168px] shrink-0 cursor-pointer rounded-lg border p-2 transition lg:min-w-0 lg:p-3 ${
                         selected
-                          ? "border-gold bg-gold/10"
+                          ? "border-gold bg-gold/15"
                           : "border-white/10 bg-white/[0.03] hover:border-white/30"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <p className="text-xs font-semibold text-ivory">
+                        <div className="min-w-0">
+                          <p className="truncate text-[11px] font-semibold text-ivory">
                             {lang === "ar" ? fab.nameAr : fab.nameEn}
                           </p>
-                          <p className="mt-0.5 text-[10px] text-sand/65">
-                            {lang === "ar" ? fab.originAr : fab.originEn} • {fab.gsm} GSM •{" "}
-                            <span className="uppercase">{fab.season}</span>
+                          <p className="text-[9px] text-sand/65">
+                            {fab.originKey} • {fab.gsm}G
                           </p>
                         </div>
-                        <span className="shrink-0 text-xs font-semibold tabular-nums text-gold">
+                        <span className="shrink-0 text-[10px] font-semibold tabular-nums text-gold">
                           +{formatExactPrice(fab.priceDeltaOMR, countryCode, lang)}
                         </span>
                       </div>
 
-                      <p className="mt-2 text-[11px] leading-relaxed text-sand/70">
-                        {lang === "ar" ? fab.descriptionAr : fab.descriptionEn}
-                      </p>
-
-                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <div className="mt-2 flex gap-1.5">
                         {fab.swatches.map((sw) => (
                           <button
                             key={sw.hex}
                             type="button"
-                            title={lang === "ar" ? sw.nameAr : sw.nameEn}
                             onClick={(e) => {
                               e.stopPropagation();
                               updateConfig({ fabricId: fab.id, colorHex: sw.hex });
                               setCameraPreset("step3");
                             }}
-                            className={`h-6 w-6 rounded-full border-2 transition ${
+                            className={`h-5 w-5 rounded-full border ${
                               selected && config.colorHex === sw.hex
                                 ? "scale-110 border-gold"
-                                : "border-white/25 hover:border-white/70"
+                                : "border-white/25"
                             }`}
                             style={{ backgroundColor: sw.hex }}
                           />
@@ -822,56 +692,61 @@ function CustomizeStudioInner() {
             </div>
           )}
 
-          {/* STEP 4: ACCURATE MEASUREMENTS & BLUEPRINT */}
+          {/* STEP 4: COMPACT MEASUREMENTS & BLUEPRINT */}
           {activeStep === 4 && (
-            <div className="space-y-4">
-              <div>
-                <h2 className="font-display text-lg font-medium text-ivory">
-                  {lang === "ar" ? "المقاسات الدقيقة (تحويل تلقائي)" : "Tailored Measurements"}
-                </h2>
-                <p className="mt-1 text-xs text-sand/65">
-                  {lang === "ar"
-                    ? "يتم تحويل القيم تلقائياً بين الإنش والسنتيمتر وتظهر فوراً على المخطط."
-                    : "Values auto-convert cleanly between inches & cm and update live on the 3D blueprint."}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => updateConfig({ sizeMode: "standard" })}
-                  className={`rounded border py-2.5 text-xs font-semibold transition ${
+                  className={`flex-1 rounded py-1 text-[10px] font-semibold ${
                     config.sizeMode === "standard"
-                      ? "border-gold bg-gold text-charcoal"
-                      : "border-white/15 text-sand/75 hover:border-gold/50"
+                      ? "bg-gold text-charcoal"
+                      : "border border-white/15 text-sand/75"
                   }`}
                 >
-                  {lang === "ar" ? "مقاس قياسي (S–3XL)" : "Standard Size"}
+                  Standard
                 </button>
                 <button
                   type="button"
                   onClick={() => updateConfig({ sizeMode: "custom" })}
-                  className={`rounded border py-2.5 text-xs font-semibold transition ${
+                  className={`flex-1 rounded py-1 text-[10px] font-semibold ${
                     config.sizeMode === "custom"
-                      ? "border-gold bg-gold text-charcoal"
-                      : "border-white/15 text-sand/75 hover:border-gold/50"
+                      ? "bg-gold text-charcoal"
+                      : "border border-white/15 text-sand/75"
                   }`}
                 >
-                  {lang === "ar" ? "مقاس مخصص بالكامل" : "Custom Tailored"}
+                  Custom
                 </button>
+                {config.sizeMode === "custom" && (
+                  <div className="flex overflow-hidden rounded border border-white/15">
+                    {(["in", "cm"] as const).map((unit) => (
+                      <button
+                        key={unit}
+                        type="button"
+                        onClick={() => switchUnit(unit)}
+                        className={`px-2 py-1 text-[10px] font-bold uppercase ${
+                          config.unit === unit ? "bg-gold text-charcoal" : "text-sand/70"
+                        }`}
+                      >
+                        {unit}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {config.sizeMode === "standard" ? (
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-6 gap-1.5 lg:grid-cols-3">
                   {(["S", "M", "L", "XL", "2XL", "3XL"] as const).map((sz) => (
                     <button
                       key={sz}
                       type="button"
                       onClick={() => updateConfig({ standardSize: sz })}
-                      className={`rounded border py-3 text-sm font-semibold transition ${
+                      className={`rounded border py-2 text-xs font-semibold ${
                         config.standardSize === sz
                           ? "border-gold bg-gold/20 text-gold"
-                          : "border-white/10 bg-white/[0.03] text-ivory hover:border-white/30"
+                          : "border-white/15 bg-charcoal text-ivory"
                       }`}
                     >
                       {sz}
@@ -879,143 +754,85 @@ function CustomizeStudioInner() {
                   ))}
                 </div>
               ) : (
-                <div className="space-y-3">
-                  <div className="flex items-center justify-end gap-2 text-xs">
-                    <span className="text-sand/60">{lang === "ar" ? "الوحدة:" : "Unit:"}</span>
-                    {(["in", "cm"] as const).map((unit) => (
-                      <button
-                        key={unit}
-                        type="button"
-                        onClick={() => switchUnit(unit)}
-                        className={`rounded px-2.5 py-1 text-[11px] font-semibold uppercase ${
-                          config.unit === unit
-                            ? "bg-gold text-charcoal"
-                            : "border border-white/15 text-sand/70"
-                        }`}
-                      >
-                        {unit}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {(
-                      [
-                        { key: "length", labelEn: "Full Length", labelAr: "الطول الكلي" },
-                        { key: "chest", labelEn: "Chest (Half)", labelAr: "الصدر (نصف)" },
-                        { key: "waist", labelEn: "Waist (Half)", labelAr: "الخصر (نصف)" },
-                        { key: "shoulder", labelEn: "Shoulder Span", labelAr: "الكتف" },
-                        { key: "sleeve", labelEn: "Sleeve Length", labelAr: "طول الكم" },
-                        { key: "neck", labelEn: "Neck Collar", labelAr: "محيط الرقبة" },
-                        { key: "cuff", labelEn: "Cuff / Wrist", labelAr: "محيط المعصم" },
-                        { key: "bottomWidth", labelEn: "Bottom Flare", labelAr: "عرض الأسفل" },
-                      ] as const
-                    ).map((field) => (
-                      <div key={field.key}>
-                        <label className="mb-1 block text-[10px] text-sand/75">
-                          {lang === "ar" ? field.labelAr : field.labelEn} ({config.unit})
-                        </label>
-                        <input
-                          type="number"
-                          step="0.5"
-                          value={config.measurements[field.key]}
-                          onChange={(e) => updateMeasurement(field.key, e.target.value)}
-                          className="w-full rounded border border-white/15 bg-charcoal px-3 py-2 text-sm tabular-nums text-ivory focus:border-gold focus:outline-none"
-                        />
-                      </div>
-                    ))}
-                  </div>
+                <div className="grid grid-cols-4 gap-1.5 lg:grid-cols-2 lg:gap-2">
+                  {(
+                    [
+                      { key: "length", en: "Len", ar: "طول" },
+                      { key: "chest", en: "Chest", ar: "صدر" },
+                      { key: "waist", en: "Waist", ar: "خصر" },
+                      { key: "shoulder", en: "Shldr", ar: "كتف" },
+                      { key: "sleeve", en: "Sleeve", ar: "كم" },
+                      { key: "neck", en: "Neck", ar: "رقبة" },
+                      { key: "cuff", en: "Cuff", ar: "معصم" },
+                      { key: "bottomWidth", en: "Hem", ar: "أسفل" },
+                    ] as const
+                  ).map((f) => (
+                    <label key={f.key} className="block">
+                      <span className="mb-0.5 block text-[9px] text-sand/65">
+                        {lang === "ar" ? f.ar : f.en} ({config.unit})
+                      </span>
+                      <input
+                        type="number"
+                        step="0.5"
+                        value={config.measurements[f.key]}
+                        onChange={(e) => updateMeasurement(f.key, e.target.value)}
+                        className="w-full rounded border border-white/15 bg-charcoal px-2 py-1 text-xs tabular-nums text-ivory focus:border-gold focus:outline-none"
+                      />
+                    </label>
+                  ))}
                 </div>
               )}
 
-              {/* Sohar Showroom / Home Measurement Booking (Sohar only) */}
-              <div className="rounded-lg border border-gold/30 bg-gold/5 p-3.5">
-                <label className="flex cursor-pointer items-start gap-2.5">
-                  <input
-                    type="checkbox"
-                    checked={config.homeAppointment}
-                    onChange={(e) => updateConfig({ homeAppointment: e.target.checked })}
-                    className="mt-0.5 accent-[#C5A059]"
-                  />
-                  <div>
-                    <span className="flex items-center gap-1.5 text-xs font-semibold text-gold">
-                      <MapPin className="h-3.5 w-3.5" />
-                      {lang === "ar"
-                        ? "حجز أخذ مقاسات في صحار (المعرض أو المنزل)"
-                        : "Book Fitting in Sohar (Showroom / Home)"}
-                    </span>
-                    <p className="mt-1 text-[11px] text-sand/70">
-                      {lang === "ar"
-                        ? "يمكنك أيضاً الاتصال بنا مباشرة لتأكيد الموعد في صحار."
-                        : "Need help measuring? Call our Sohar master tailors directly anytime."}
-                    </p>
-                  </div>
-                </label>
-
-                <a
-                  href={`tel:${SHOP_PHONE_TEL}`}
-                  className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-gold hover:underline"
-                >
-                  <Phone className="h-3.5 w-3.5" />
-                  <span>{SHOP_PHONE_DISPLAY}</span>
-                </a>
-              </div>
+              <a
+                href={`tel:${SHOP_PHONE_TEL}`}
+                className="hidden items-center justify-center gap-2 rounded-lg border border-gold/30 bg-gold/5 py-2.5 text-xs font-semibold text-gold lg:flex"
+              >
+                <Phone className="h-3.5 w-3.5" />
+                <span>Book Sohar Fitting: {SHOP_PHONE_DISPLAY}</span>
+              </a>
             </div>
           )}
         </div>
 
-        {/* Sticky Price & Conversion Bar */}
-        <div className="border-t border-white/10 bg-charcoal p-4 sm:p-5">
-          <div className="mb-3 flex items-end justify-between">
-            <div>
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-sand/60">
-                {lang === "ar"
-                  ? "السعر التقريبي (يتغير حسب القماش والمقاس)"
-                  : "Approx. Total (varies by fabric & size)"}
+        {/* Sticky Bottom Price & Instant Order Dock */}
+        <div className="shrink-0 border-t border-white/10 bg-obsidian px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-4">
+          <div className="flex items-center gap-2">
+            <div className="min-w-[86px]">
+              <p className="text-[8px] uppercase tracking-wider text-sand/55">
+                {lang === "ar" ? "تقريبي" : "Approx."}
               </p>
-              <p className="font-display text-2xl font-semibold tabular-nums text-gold">
+              <p className="font-display text-base font-semibold leading-none tabular-nums text-gold sm:text-lg">
                 {formatExactPrice(totalOMR, countryCode, lang)}
               </p>
             </div>
-            <div className="text-end text-[10px] text-sand/60">
-              <p>Cut: {formatExactPrice(currentCut.basePriceOMR, countryCode, lang)}</p>
-              <p>Fabric: +{formatExactPrice(currentFabric.priceDeltaOMR, countryCode, lang)}</p>
-            </div>
-          </div>
 
-          <div className="grid grid-cols-6 gap-2">
             <button
               type="button"
               id="studio-add-to-bag"
               onClick={handleAddToBag}
-              className="btn-luxury col-span-4 flex items-center justify-center gap-2 bg-gold py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-charcoal hover:bg-gold-light sm:py-3.5 sm:text-xs"
+              className="btn-luxury flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gold py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-charcoal hover:bg-gold-light"
             >
-              <ShoppingBag className="h-4 w-4" />
-              <span>{UI_TEXT.studio.addToBag[lang]}</span>
+              <ShoppingBag className="h-3.5 w-3.5" />
+              <span>{lang === "ar" ? "أضف للحقيبة" : "Add to Bag"}</span>
             </button>
+
             <button
               type="button"
-              title="Send Specs via WhatsApp"
+              aria-label="WhatsApp"
               onClick={handleDirectWhatsApp}
-              className="col-span-1 flex items-center justify-center border border-gold/50 bg-white/5 text-gold transition hover:bg-gold hover:text-charcoal"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/50 text-gold hover:bg-gold hover:text-charcoal"
             >
               <MessageCircle className="h-4 w-4" />
             </button>
+
             <a
               href={`tel:${SHOP_PHONE_TEL}`}
-              title={`Call ${SHOP_PHONE_DISPLAY}`}
-              className="col-span-1 flex items-center justify-center border border-white/20 bg-white/5 text-ivory transition hover:border-gold hover:text-gold"
+              aria-label={`Call ${SHOP_PHONE_DISPLAY}`}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-ivory hover:border-gold hover:text-gold"
             >
               <Phone className="h-4 w-4" />
             </a>
           </div>
-
-          <p className="mt-2.5 text-center text-[10px] text-sand/55">
-            {lang === "ar" ? "لديك حساب؟ " : "Manage orders & edits in "}
-            <Link href="/dashboard" className="text-gold underline underline-offset-2">
-              {lang === "ar" ? "بوابة الحساب" : "Customer / Tailor Portal"}
-            </Link>
-          </p>
         </div>
       </aside>
     </div>
@@ -1026,7 +843,7 @@ export default function CustomizePage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[70vh] items-center justify-center bg-obsidian text-gold">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141312] text-gold">
           Loading 3D Bespoke Studio…
         </div>
       }

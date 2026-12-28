@@ -184,6 +184,23 @@ export function ProductCard({ product }: { product: ProductItem }) {
 
 export default function FeaturedProducts() {
   const lang = useStore((s) => s.lang);
+  const featuredIds = [
+    "prod-omani-royal-white",
+    "prod-omani-olive-gold",
+    "prod-emirati-peacock",
+    "prod-emirati-charcoal",
+    "prod-saudi-navy",
+    "prod-saudi-sage-gold",
+    "prod-qatari-espresso",
+    "prod-qatari-royal-blue",
+    "prod-kuwaiti-emerald",
+    "prod-kuwaiti-gov-striped",
+    "prod-bahraini-maroon-box",
+    "prod-bahraini-navy-v",
+  ];
+  const featuredList = featuredIds
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is ProductItem => Boolean(p));
 
   return (
     <section className="sand-surface py-16 md:py-24">
@@ -209,13 +226,17 @@ export default function FeaturedProducts() {
             href="/collections"
             className="editorial-link inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-charcoal hover:text-gold-dark"
           >
-            <span>{lang === "ar" ? "عرض جميع التصاميم" : "View Full Collection"}</span>
+            <span>
+              {lang === "ar"
+                ? `عرض جميع التصاميم (${PRODUCTS.length})`
+                : `View All ${PRODUCTS.length} Designs`}
+            </span>
             <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
           </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
-          {PRODUCTS.map((product) => (
+          {featuredList.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>

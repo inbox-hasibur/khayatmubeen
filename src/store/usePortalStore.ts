@@ -75,7 +75,7 @@ const SEED_USERS: PortalUser[] = [
     email: "admin@mobintailor.om",
     password: "admin123",
     role: "admin",
-    phone: "+968 9123 4567",
+    phone: "+968 9956 8238",
     address: "Central Souq District, Sohar",
     city: "Sohar",
     country: "Oman",
