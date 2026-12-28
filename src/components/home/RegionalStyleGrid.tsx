@@ -30,7 +30,7 @@ export default function RegionalStyleGrid() {
             className="editorial-link inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-charcoal hover:text-gold-dark"
           >
             <span>
-              {lang === "ar" ? "افتح الاستوديو ثلاثي الأبعاد" : "Open 3D Bespoke Studio"}
+              {lang === "ar" ? "افتح استوديو التفصيل" : "Open Bespoke Studio"}
             </span>
             <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
           </Link>
@@ -72,7 +72,7 @@ export default function RegionalStyleGrid() {
                       {formatPrice(cut.basePriceOMR, countryCode, lang)}
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-gold-light transition group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
-                      {lang === "ar" ? "خصّص 3D" : "Build 3D"}
+                      {lang === "ar" ? "خصّص" : "Customize"}
                       <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                     </span>
                   </div>

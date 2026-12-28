@@ -131,7 +131,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
                 product.fabricId ? `&fabric=${product.fabricId}` : ""
               }`}
               className="inline-flex items-center justify-center bg-gold px-3 text-charcoal transition hover:bg-gold-light"
-              title={lang === "ar" ? "تخصيص 3D" : "Customize in 3D"}
+              title={lang === "ar" ? "تخصيص القصة والمقاس" : "Customize specs"}
             >
               <Box className="h-3.5 w-3.5" />
             </Link>

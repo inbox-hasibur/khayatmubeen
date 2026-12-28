@@ -35,7 +35,7 @@ export default function FabricsPage() {
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-sand/85">
             {lang === "ar"
               ? "مجموعة منتقاة بعناية من تويوبو الياباني، البوبلين السويسري، الصوف الإيطالي، والكتان الصيفي المسامي لطقس الخليج."
-              : "Curated directly from Osaka, St. Gallen, Biella, and Huddersfield. Preview every weave texture and GSM weight live inside our 3D Macro Studio."}
+              : "Curated directly from Osaka, St. Gallen, Biella, and Huddersfield. Select any shade to open it inside our Bespoke Spec Studio."}
           </p>
         </div>
       </section>
@@ -102,7 +102,7 @@ export default function FabricsPage() {
               >
                 <ZoomIn className="h-3.5 w-3.5" />
                 <span>
-                  {lang === "ar" ? "معاينة ماكرو ثلاثية الأبعاد" : "Inspect in 3D Macro Zoom"}
+                  {lang === "ar" ? "استخدم في التفصيل المخصص" : "Select in Bespoke Studio"}
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
               </Link>

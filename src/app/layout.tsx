@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     template: "%s | Mobin Gents Tailor — خياط مبين",
   },
   description:
-    "Established in 1988 in Sohar, Oman (38 years of excellence). Mobin Gents Tailor (خياط مبين) crafts bespoke Omani Dishdasha, Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti (Classic & Gov Shirt Collar), and Bahraini Abboodi Thobes. Avg 10–15 OMR depending on fabric & measurements. Interactive 3D Bespoke Studio & worldwide shipping.",
+    "Established in 1988 in Sohar, Oman (38 years of excellence). Mobin Gents Tailor (خياط مبين) crafts bespoke Omani Dishdasha, Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti (Classic & Gov Shirt Collar), and Bahraini Abboodi Thobes. Avg 10–15 OMR depending on fabric & measurements. Online Bespoke Spec Studio & worldwide shipping.",
   keywords: [
     "Mobin Gents Tailor",
     "خياط مبين",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     "Kuwaiti Dishdasha",
     "Bahraini Abboodi Thobe",
     "Japanese Toyobo Dishdasha",
-    "3D Custom Thobe Builder",
+    "Custom Thobe Tailoring Oman",
   ],
   alternates: {
     canonical: SITE_URL,
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     siteName: "Mobin Gents Tailor | خياط مبين",
     title: "Mobin Gents Tailor (خياط مبين) — 38 Years of Omani Tailoring Mastery",
     description:
-      "Bespoke Omani Dishdasha, Emirati Kandura, Qatari, Saudi, Kuwaiti & Bahraini Abboodi Thobes crafted in Sohar, Oman since 1988. Customize in 3D & ship worldwide.",
+      "Bespoke Omani Dishdasha, Emirati Kandura, Qatari, Saudi, Kuwaiti & Bahraini Abboodi Thobes crafted in Sohar, Oman since 1988. Select cut, fabric, color & measurements online with worldwide shipping.",
     images: [
       {
         url: "/images/hero-omani.jpg",

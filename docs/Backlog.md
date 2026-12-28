@@ -28,15 +28,14 @@ Modular sprint-wise tracking of implemented and upcoming features.
 - [x] Curated balanced 12-item multi-color homepage showcase with link to all 21 designs
 - [x] Dedicated `/fabrics` and `/heritage` (Sohar flagship only) pages
 
-## Sprint 4 — Photorealistic Fixed Compact 3D Studio (`/customize`)
+## Sprint 4 — Compact Textual Bespoke Spec Studio (`/customize`)
 - [x] **Zero-scroll fixed full-viewport layout** (`h-[100dvh] overflow-hidden`) on mobile & desktop — no scrolling down past images
-- [x] **Compact image-free option pills & sub-tabs** so tapping any option updates the 3D garment instantly
-- [x] Persistent **top-left Back button**, camera angle strip, shareable URLs, WhatsApp export, and one-tap Call (`+968 9956 8238`)
-- [x] Procedural **HDR Studio Softbox Environment (`Lightformer`)** IBL lighting with zero external CDN assets
-- [x] High-res **Sobel tangent-space Normal Maps, Roughness Maps & Color Micro-Variation** + raised Sanjaf embroidery normal map
-- [x] Continuous sculpted torso & raglan-seated sleeves with **baked vertex Ambient Occlusion** in gravity pleats and elbow creases
-- [x] Curved lofted **folded shirt collar** (Qatari & Kuwaiti Gov), curved **chest plackets**, beveled couture buttons, and gently swaying Furakha/Tarboosh cords
-- [x] All **9 sensitive regional cuts**, **Abboodi V-Gap vs Sharp Box**, **0/1/2 collar buttons**, **Emirati flow drape**, and live `in ↔ cm` blueprint measurements
+- [x] Removed unrealistic procedural Three.js 3D mannequin (`src/components/3d/`) in favor of authentic zoomable cut photography + clean textual specs
+- [x] Live structured **Textual Specification Sheet** displaying **Fabric & Colors**, **Tailoring Details**, and **8-point Measurements Summary** (`Length`, `Chest`, `Waist`, `Shoulder`, `Sleeve`, `Neck`, `Cuff`, `Hem`)
+- [x] **Compact image-free option pills & sub-tabs** (`Cut`, `Details`, `Fabric`, `Fit`) for fast mobile customization
+- [x] Persistent **top-left Back button**, shareable URLs, full textual WhatsApp export, and one-tap Call (`+968 9956 8238`)
+- [x] All **9 sensitive regional cuts**, **Abboodi V-Gap vs Sharp Box**, **0/1/2 collar buttons**, **Emirati flow drape**, and live `in ↔ cm` auto-converting measurements
+- [x] Updated all storefront, SEO, and heritage copy to accurately reflect the Bespoke Spec Studio (removed procedural 3D / Muscat references)
 
 ## Sprint 5 — 3-Role Auth, Orders & Dashboards
 - [x] Unified `/login` portal supporting **Customer** (instant signup + Google Auth), **Tailor** (registration pending Admin approval), and **Admin** (login-only, no public registration)

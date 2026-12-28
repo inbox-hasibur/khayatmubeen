@@ -65,7 +65,7 @@ export default function BottomNav() {
             <Ruler className="absolute h-4 w-4 translate-x-1.5 translate-y-1.5 rotate-45 text-gold-light" />
           </div>
           <span className="text-[10px] font-bold tracking-wide text-charcoal">
-            {lang === "ar" ? "تفصيل 3D" : "Customize"}
+            {lang === "ar" ? "تفصيل" : "Customize"}
           </span>
         </Link>
 

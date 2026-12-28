@@ -10,6 +10,7 @@ Before finishing any task, update all relevant files inside `docs/`:
 
 ## 2. Verification Before Pushing
 - Run `npm run build` after code changes to verify TypeScript types and production compilation succeed cleanly before committing.
+- Do **not** run automated browser QA tests or leave background dev servers running on large tasks — the repository owner prefers to test directly on live Vercel deployments and provide feedback.
 
 ## 3. Git Commit & Push Rules
 After updating documentation and verifying the build, automatically stage, commit, and push all changes to GitHub (`origin main`):

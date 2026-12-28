@@ -20,7 +20,7 @@ export function getLocalBusinessJsonLd() {
       "Mobins Gents Tailor",
     ],
     description:
-      "Heritage luxury gents tailoring house established in 1988 in Sohar, Oman (38 years of excellence). Specializing in bespoke Omani Dishdasha (Classic & Official Government Standard), Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti Dishdasha (Classic, Contrast & Government Shirt Collar), and Bahraini Abboodi Thobe with interactive 3D customization and worldwide express shipping. Approximate bespoke pricing 10–15 OMR (8–20 OMR depending on fabric and measurements).",
+      "Heritage luxury gents tailoring house established in 1988 in Sohar, Oman (38 years of excellence). Specializing in bespoke Omani Dishdasha (Classic & Official Government Standard), Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti Dishdasha (Classic, Contrast & Government Shirt Collar), and Bahraini Abboodi Thobe with online custom specification ordering and worldwide express shipping. Approximate bespoke pricing 10–15 OMR (8–20 OMR depending on fabric and measurements).",
     url: SITE_URL,
     telephone: SHOP_PHONE_TEL,
     foundingDate: "1988",
@@ -131,7 +131,7 @@ export function getCutsOfferJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Bespoke 3D Thobe & Dishdasha Tailoring Studio",
+    name: "Bespoke Thobe & Dishdasha Specification Studio",
     provider: {
       "@type": "LocalBusiness",
       name: "Mobin Gents Tailor | خياط مبين",

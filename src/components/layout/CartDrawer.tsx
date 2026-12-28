@@ -174,8 +174,8 @@ export default function CartDrawer() {
                         <p className="mt-0.5 text-[11px] text-muted">
                           {item.type === "custom-3d"
                             ? lang === "ar"
-                              ? "تفصيل ثلاثي الأبعاد"
-                              : "3D Bespoke Build"
+                              ? "تفصيل مخصص"
+                              : "Custom Bespoke"
                             : lang === "ar"
                             ? "جاهز للارتداء"
                             : "Ready-to-Wear"}{" "}

@@ -28,7 +28,7 @@ export default function HeritagePage() {
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-sand/85 sm:text-base">
             {lang === "ar"
-              ? "من دار عائلية أصيلة في قلب صحار إلى علامة خليجية ودولية تجمع بين أصالة اليد وخبرة الأجيال وتقنيات العرض ثلاثي الأبعاد."
+              ? "من دار عائلية أصيلة في قلب صحار إلى علامة خليجية ودولية تجمع بين أصالة اليد وخبرة الأجيال وتجربة التفصيل المخصص عبر الإنترنت."
               : "What began as a trusted family tailoring atelier in Sohar has dressed generations of Omani gentlemen—expanding today from Al Batinah North across the GCC and worldwide."}
           </p>
         </div>
@@ -117,14 +117,14 @@ export default function HeritagePage() {
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-sand/80">
                 {lang === "ar"
-                  ? "صمم ثوبك عبر الاستوديو ثلاثي الأبعاد واطلب أونلاين مع إمكانية التعديل وتتبع حالة التفصيل. شحن سريع للإمارات وقطر والسعودية والبحرين والكويت والعالم."
-                  : "Customize in 3D, place your order online, track stitching progress, and request edits directly from your dashboard. Express delivery to UAE, Qatar, Saudi Arabia, Bahrain, Kuwait, UK, and USA."}
+                  ? "اختر القصة والقماش واللون وأدخل مقاساتك الدقيقة أونلاين مع إمكانية التعديل وتتبع حالة التفصيل. شحن سريع للإمارات وقطر والسعودية والبحرين والكويت والعالم."
+                  : "Customize your cut, fabric shade, and textual measurements online, track stitching progress, and request edits from your dashboard. Express delivery to UAE, Qatar, Saudi Arabia, Bahrain, Kuwait, UK, and USA."}
               </p>
               <Link
                 href="/customize"
                 className="btn-luxury mt-5 inline-flex items-center gap-2 bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-charcoal"
               >
-                {lang === "ar" ? "افتح الاستوديو ثلاثي الأبعاد" : "Launch 3D Studio"}
+                {lang === "ar" ? "افتح استوديو التفصيل" : "Open Bespoke Studio"}
               </Link>
             </div>
           </div>

@@ -276,8 +276,8 @@ export default function SearchAndQuickView() {
                     <Box className="h-4 w-4" />
                     <span>
                       {lang === "ar"
-                        ? "خصّص هذه القصة ثلاثياً 3D"
-                        : "Customize This Cut in 3D"}
+                        ? "خصّص هذه القصة ومقاساتها"
+                        : "Customize Cut, Fabric & Fit"}
                     </span>
                   </Link>
                 )}

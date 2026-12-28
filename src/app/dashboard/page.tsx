@@ -161,7 +161,7 @@ function CustomerDashboardInner() {
             className="ms-auto inline-flex items-center gap-1.5 rounded-full bg-gold px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal"
           >
             <Scissors className="h-3.5 w-3.5" />
-            <span>{lang === "ar" ? "طلب تفصيل جديد" : "New 3D Order"}</span>
+            <span>{lang === "ar" ? "طلب تفصيل جديد" : "New Custom Order"}</span>
           </Link>
         </div>
 

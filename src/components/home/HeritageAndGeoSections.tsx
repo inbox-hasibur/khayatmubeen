@@ -30,7 +30,7 @@ export default function HeritageAndGeoSections() {
 
   return (
     <>
-      {/* 1. Interactive 3D Bespoke Thobe Builder Showcase Banner */}
+      {/* 1. Bespoke Thobe Spec Studio Showcase Banner */}
       <section className="relative overflow-hidden bg-charcoal text-ivory">
         <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-16 md:px-8 lg:grid-cols-2 lg:py-24">
           <div className="relative z-10">
@@ -48,18 +48,18 @@ export default function HeritageAndGeoSections() {
               {[
                 {
                   icon: Layers,
-                  labelEn: "7 Regional Cuts & Gov Spec",
-                  labelAr: "٧ قصات ومعايير رسمية",
+                  labelEn: "9 Regional Cuts & Gov Spec",
+                  labelAr: "٩ قصات ومعايير رسمية",
                 },
                 {
                   icon: ZoomIn,
-                  labelEn: "Macro Fabric Weave Zoom",
-                  labelAr: "معاينة نسيج القماش",
+                  labelEn: "Fabric Mill & Shade Specs",
+                  labelAr: "تفاصيل القماش واللون",
                 },
                 {
                   icon: Ruler,
-                  labelEn: "Blueprint Fit Overlay",
-                  labelAr: "مخطط المقاسات الدقيق",
+                  labelEn: "8-Point Measurements (in/cm)",
+                  labelAr: "٨ مقاسات دقيقة (إنش/سم)",
                 },
               ].map((feat, i) => (
                 <div
@@ -81,7 +81,7 @@ export default function HeritageAndGeoSections() {
               >
                 <Box className="h-4 w-4" />
                 <span>
-                  {lang === "ar" ? "ادخل استوديو 3D الآن" : "Launch 3D Configurator"}
+                  {lang === "ar" ? "افتح استوديو التفصيل الآن" : "Open Bespoke Studio"}
                 </span>
               </Link>
               <Link
@@ -97,13 +97,13 @@ export default function HeritageAndGeoSections() {
           <div className="relative overflow-hidden border border-gold/25 bg-obsidian shadow-2xl">
             <img
               src="/images/hero-studio-3d.jpg"
-              alt="Mobin 3D Bespoke Thobe Studio Pedestal Preview"
+              alt="Mobin Bespoke Thobe Specification Studio Preview"
               className="aspect-[16/10] w-full object-cover"
             />
             <div className="absolute bottom-4 start-4 rounded border border-gold/40 bg-charcoal/85 px-3.5 py-2 text-[11px] font-medium tracking-wider text-gold backdrop-blur-sm">
               {lang === "ar"
-                ? "دوران ٣٦٠° • إضاءة استوديو • تكبير ماكرو"
-                : "360° ORBIT • REAL-TIME PBR WEAVE • MACRO ZOOM"}
+                ? "تفاصيل القماش • درجات الألوان • مقاسات دقيقة"
+                : "FABRIC & COLOR SPECS • CUT RULES • EXACT MEASUREMENTS"}
             </div>
           </div>
         </div>
@@ -216,8 +216,8 @@ export default function HeritageAndGeoSections() {
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {lang === "ar"
-                  ? "بدأت رحلة خياط مبين في قلب صحار عام ١٩٨٨. على مدى ٣٨ عاماً تشرفنا بخدمة آلاف العائلات والمسؤولين من صحار إلى مسقط ودول الخليج. نجمع اليوم بين إرث الخياطة اليدوية وتقنية الاستوديو ثلاثي الأبعاد لنصل إلى عملائنا في كل مكان."
-                  : "Founded as a family tailoring house in Sohar in 1988, Mobin Gents Tailor (خياط مبين) has dressed countless generations—from daily Omani Dishdashas and ministry protocol attire to royal wedding garments. Today, we unite 38 years of hand-stitched mastery with interactive 3D tailoring to serve Sohar, Muscat, the entire GCC, and the world."}
+                  ? "بدأت رحلة خياط مبين في قلب صحار عام ١٩٨٨. على مدى ٣٨ عاماً تشرفنا بخدمة آلاف العائلات والمسؤولين في صحار وشمال الباطنة ودول الخليج. نجمع اليوم بين إرث الخياطة اليدوية واستوديو المواصفات الإلكتروني للأقمشة والألوان والمقاسات لنصل إلى عملائنا في كل مكان."
+                  : "Founded as a family tailoring house in Sohar in 1988, Mobin Gents Tailor (خياط مبين) has dressed countless generations—from daily Omani Dishdashas and ministry protocol attire to royal wedding garments. Today, we unite 38 years of hand-stitched mastery in Sohar with structured online bespoke ordering to serve Oman, the entire GCC, and the world."}
               </p>
 
               <div className="mt-8 space-y-5 border-s-2 border-gold/50 ps-5">

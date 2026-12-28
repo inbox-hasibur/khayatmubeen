@@ -1250,9 +1250,9 @@ export const TESTIMONIALS: Testimonial[] = [
     roleEn: "Architect",
     roleAr: "مهندس معماري",
     quoteEn:
-      "The 3D studio let me inspect the Italian wool weave up close and customize the Saudi double-snap collar before ordering. True heritage craftsmanship brought into the modern era.",
+      "The online custom spec studio made it effortless to pick the Italian wool, exact Saudi double-snap collar, and enter my precise measurements before ordering. True heritage craftsmanship brought into the modern era.",
     quoteAr:
-      "أتاح لي الاستوديو ثلاثي الأبعاد معاينة نسيج الصوف الإيطالي وتخصيص الياقة السعودية بكبسين قبل الطلب. حرفية تراثية بروح عصرية.",
+      "أتاح لي استوديو التفصيل اختيار الصوف الإيطالي وتخصيص الياقة السعودية بكبسين وإدخال مقاساتي بدقة قبل الطلب. حرفية تراثية بروح عصرية.",
     rating: 5,
     yearsCustomer: "Verified GCC Client",
   },
@@ -1296,12 +1296,12 @@ export const HERITAGE_MILESTONES: HeritageMilestone[] = [
   },
   {
     year: "2026",
-    titleEn: "Global 3D Bespoke Studio Launch",
-    titleAr: "إطلاق استوديو التفصيل ثلاثي الأبعاد",
+    titleEn: "Global Bespoke Studio Launch",
+    titleAr: "إطلاق استوديو التفصيل العالمي",
     descriptionEn:
-      "Honoring 38 years of Sohar trust by taking Mobin Gents Tailor (خياط مبين) across the GCC, UK, and USA with interactive 3D tailoring and online order tracking.",
+      "Honoring 38 years of Sohar trust by taking Mobin Gents Tailor (خياط مبين) across the GCC, UK, and USA with structured online fabric, color & measurement ordering and live order tracking.",
     descriptionAr:
-      "تتويجاً لـ ٣٨ عاماً من الثقة في صحار، ينطلق خياط مبين إلى الخليج والعالم عبر تجربة تفصيل تفاعلية ثلاثية الأبعاد.",
+      "تتويجاً لـ ٣٨ عاماً من الثقة في صحار، ينطلق خياط مبين إلى الخليج والعالم عبر تجربة تفصيل إلكترونية متكاملة للأقمشة والألوان والمقاسات مع تتبع الطلبات.",
   },
 ];
 

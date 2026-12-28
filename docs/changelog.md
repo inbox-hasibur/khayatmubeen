@@ -2,6 +2,16 @@
 
 All notable changes to **Mobin Gents Tailor (خياط مبين)** are documented in this file.
 
+## [1.4.0] - 2026-12-28
+### Changed
+- Rebuilt `/customize` as a **zero-WebGL, fixed, zero-scroll Bespoke Spec Studio** pairing zoomable authentic cut reference photography with a clean **Textual Specification Sheet** (`Fabric & Colors`, `Tailoring Details`, and 8-point `Measurements Summary` with `in ↔ cm` conversion).
+- Updated WhatsApp order export in `/customize` to include the complete structured textual specification and measurements summary.
+- Updated storefront, quick view, cart, heritage, fabrics, metadata, and JSON-LD schema copy to remove procedural `3D` / `macro zoom` / remaining `Muscat` references so all copy is honest and Sohar-anchored.
+- Added user preference rule in `AGENTS.md`: skip automated browser QA tests and background dev servers on large tasks so the user can test directly.
+
+### Removed
+- Removed `src/components/3d/` (`StudioScene.tsx`, `ThobeModel.tsx`, `fabricTextures.ts`) after procedural Three.js clothing did not meet photorealism expectations; real CLO3D / Marvelous Designer `.glb` scans remain unchecked in Sprint 7.
+
 ## [1.3.0] - 2026-12-28
 ### Added
 - Generated 12 new distinct Al Telal-inspired editorial thobe photos and expanded `PRODUCTS` catalog to **21 unique designs** across Omani, Emirati, Saudi, Qatari, Kuwaiti, Bahraini/Abboodi, and Kids categories (Aqua Peacock Emirati, Royal Blue Qatari, Espresso Taupe Qatari, Forest Emerald Kuwaiti, Platinum Pinstriped Kuwaiti Gov Shirt Collar, Maroon Sharp-Box Abboodi, Midnight Navy V-Notch Abboodi, Olive & Slate-Blue Omani, Navy & Sage-Gold Saudi).

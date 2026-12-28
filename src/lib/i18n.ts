@@ -10,16 +10,16 @@ export const UI_TEXT = {
       ar: "٣٨ عاماً من إتقان الخياطة في صحار • شحن سريع لجميع أنحاء العالم",
     },
     {
-      en: "Complimentary Alterations in Sohar & Muscat • Official Government Cuts",
-      ar: "تعديلات مجانية في صحار ومسقط • قصات رسمية معتمدة للجهات الحكومية",
+      en: "Free Alterations in Sohar • Official Government Standard Cuts",
+      ar: "تعديلات مجانية في صحار • قصات رسمية معتمدة للجهات الحكومية",
     },
     {
-      en: "Launch the 3D Bespoke Thobe Studio — Inspect Fabrics in Macro Zoom",
-      ar: "جرّب استوديو التفصيل ثلاثي الأبعاد — عاين الأقمشة عن قرب بتقنية الماكرو",
+      en: "Custom Thobe Studio — Select Cut, Fabric, Shade & Exact Measurements",
+      ar: "استوديو التفصيل — اختر القصة والقماش واللون والمقاسات الدقيقة",
     },
   ],
   nav: {
-    studio: { en: "3D Bespoke Studio", ar: "استوديو التفصيل 3D" },
+    studio: { en: "Bespoke Studio", ar: "استوديو التفصيل" },
     dishdasha: { en: "Dishdasha | Thobe", ar: "الدشداشة | الثوب" },
     fabrics: { en: "Fabrics Collection", ar: "الأقمشة الفاخرة" },
     traditional: { en: "Traditional Wear", ar: "الأزياء التراثية" },
@@ -41,14 +41,14 @@ export const UI_TEXT = {
         en: "Thirty-eight years serving generations from Sohar, Oman. Avg 10–15 OMR depending on fabric & measurements.",
         ar: "ثمانية وثلاثون عاماً في خدمة الأجيال من صحار، عُمان. متوسط ١٠–١٥ ر.ع. حسب القماش والمقاس.",
       },
-      ctaPrimary: { en: "Launch 3D Studio", ar: "ابدأ التفصيل ثلاثي الأبعاد" },
+      ctaPrimary: { en: "Customize Now", ar: "ابدأ التفصيل" },
       ctaSecondary: { en: "Explore Collections", ar: "تصفح المجموعات" },
       image: "/images/hero-omani.jpg",
       hrefPrimary: "/customize?cut=omani-classic",
       hrefSecondary: "/collections",
     },
     {
-      eyebrow: { en: "SEVEN GCC REGIONAL SILHOUETTES", ar: "سبع قصات خليجية أصيلة" },
+      eyebrow: { en: "NINE GCC REGIONAL SILHOUETTES", ar: "تسع قصات خليجية أصيلة" },
       title: {
         en: "GCC Royal Cuts, One Heritage House",
         ar: "قصات الخليج الملكية من دار واحدة",
@@ -64,16 +64,16 @@ export const UI_TEXT = {
       hrefSecondary: "/collections?category=ready-to-wear",
     },
     {
-      eyebrow: { en: "INTERACTIVE 3D BESPOKE ENGINE", ar: "تجربة تفصيل تفاعلية ثلاثية الأبعاد" },
+      eyebrow: { en: "INTERACTIVE SPEC BUILDER", ar: "نظام مواصفات التفصيل المخصص" },
       title: {
-        en: "Build Your Thobe Like a Masterpiece",
-        ar: "صمّم ثوبك بدقة استوديو تفاعلي",
+        en: "Tailor Every Collar, Fabric & Measure",
+        ar: "خصّص كل تفصيلة في الياقة والقماش والمقاس",
       },
       subtitle: {
-        en: "Orbit 360°, zoom into collar snaps & Furakha tassels, macro-inspect Japanese Toyobo weave, and save exact measurements.",
-        ar: "استعرض بزاوية ٣٦٠ درجة، قرّب لتفاصيل الياقة والفراخة، عاين نسيج الأقمشة عن قرب، واحفظ مقاساتك الدقيقة.",
+        en: "Select regional cut, Abboodi V/Box collar gap, Kuwaiti shirt collar, Japanese Toyobo shades, and exact cm/in measurements.",
+        ar: "اختر القصة الخليجية، فتحة ياقة عبودي (V أو مربعة)، ياقة الكويت الرسمية، درجات الأقمشة، ومقاساتك الدقيقة.",
       },
-      ctaPrimary: { en: "Enter 3D Studio", ar: "ادخل الاستوديو الآن" },
+      ctaPrimary: { en: "Open Spec Studio", ar: "ادخل الاستوديو الآن" },
       ctaSecondary: { en: "Browse Fabric Library", ar: "مكتبة الأقمشة" },
       image: "/images/hero-studio-3d.jpg",
       hrefPrimary: "/customize",
@@ -88,20 +88,20 @@ export const UI_TEXT = {
     },
     bestSellingTitle: { en: "Signature Ready-Made & Seasonal", ar: "الأكثر مبيعاً والموسمية" },
     bestSellingSubtitle: {
-      en: "Instant luxury dispatch from Sohar, or launch any piece straight into our 3D Customizer.",
-      ar: "شحن فوري فاخر من صحار، أو خصّص أي قطعة مباشرة داخل الاستوديو ثلاثي الأبعاد.",
+      en: "Instant luxury dispatch from Sohar, or customize any piece with your fabric, color, and measurements.",
+      ar: "شحن فوري فاخر من صحار، أو خصّص أي قطعة بالقماش واللون والمقاس.",
     },
     studioBannerEyebrow: {
-      en: "NEXT-GENERATION BESPOKE EXPERIENCE",
-      ar: "الجيل الجديد من التفصيل المخصص",
+      en: "CLEAR SPECIFICATION BUILDER",
+      ar: "تجربة تفصيل واضحة ودقيقة",
     },
     studioBannerTitle: {
-      en: "3D Bespoke Thobe Studio",
-      ar: "استوديو تفصيل الثوب ثلاثي الأبعاد",
+      en: "Bespoke Thobe Spec Studio",
+      ar: "استوديو مواصفات التفصيل المخصص",
     },
     studioBannerCopy: {
-      en: "Select your regional cut, inspect official government-standard tolerances, zoom directly into collar stitching & buttons, and macro-inspect Japanese Toyobo, Swiss Poplin, or Italian Merino fabric weaves before ordering.",
-      ar: "اختر قصتك الخليجية، راجع معايير اللباس الحكومي الرسمي، قرّب على خياطة الياقة والأزرار، وعاين ملمس نسيج تويوبو الياباني أو القطن السويسري أو الصوف الإيطالي قبل الطلب.",
+      en: "Select your regional cut, Abboodi V/Box collar gap, Kuwaiti shirt collar, 1 vs 2 collar buttons, Japanese Toyobo or Italian Merino fabric shade, and exact textual measurements in inches or cm before ordering.",
+      ar: "اختر قصتك الخليجية، فتحة ياقة عبودي (V أو مربعة)، ياقة الكويت الرسمية، عدد أزرار الياقة، لون القماش، ومقاساتك الدقيقة بالسنتيمتر أو الإنش قبل الطلب.",
     },
     heritageEyebrow: { en: "1988 — 2026 • SOHAR TO THE WORLD", ar: "١٩٨٨ — ٢٠٢٦ • من صحار إلى العالم" },
     heritageTitle: {
@@ -109,8 +109,8 @@ export const UI_TEXT = {
       ar: "إرثنا في عالم الخياطة منذ ٣٨ عاماً",
     },
     reviewsTitle: {
-      en: "Trusted by Generations in Sohar, Muscat & GCC",
-      ar: "ثقة الأجيال في صحار ومسقط ودول الخليج",
+      en: "Trusted by Generations in Sohar & GCC",
+      ar: "ثقة الأجيال في صحار ودول الخليج",
     },
     faqTitle: {
       en: "Gulf Tailoring Guide & FAQ",
@@ -125,8 +125,8 @@ export const UI_TEXT = {
     {
       title: { en: "Worldwide Express Shipping", ar: "شحن دولي سريع" },
       desc: {
-        en: "Sohar & Muscat in 1–2 days; GCC & USA via DHL Express.",
-        ar: "صحار ومسقط خلال ١–٢ يوم؛ الخليج وأمريكا عبر DHL.",
+        en: "Sohar & Oman in 1–2 days; GCC & USA via DHL Express.",
+        ar: "صحار وعُمان خلال ١–٢ يوم؛ الخليج وأمريكا عبر DHL.",
       },
     },
     {
@@ -137,17 +137,17 @@ export const UI_TEXT = {
       },
     },
     {
-      title: { en: "Free Alterations in Oman", ar: "تعديلات مجانية في عُمان" },
+      title: { en: "Free Alterations in Sohar", ar: "تعديلات مجانية في صحار" },
       desc: {
-        en: "Complimentary lifetime fit refinements at our atelier.",
-        ar: "تعديلات مجانية لضمان المقاس المثالي في دارنا.",
+        en: "Complimentary lifetime fit refinements at our flagship.",
+        ar: "تعديلات مجانية لضمان المقاس المثالي في دارنا بصحار.",
       },
     },
     {
       title: { en: "Master Tailor Concierge", ar: "استشارة خياط متخصص" },
       desc: {
-        en: "Instant WhatsApp order confirmation & guidance.",
-        ar: "تأكيد فوري ومساعدة مباشرة عبر واتساب.",
+        en: "Direct call & WhatsApp confirmation at +968 9956 8238.",
+        ar: "اتصال مباشر وتأكيد فوري عبر واتساب 99568238.",
       },
     },
   ],
@@ -175,7 +175,7 @@ export const UI_TEXT = {
   cart: {
     title: { en: "Your Bespoke Bag", ar: "حقيبة التسوق" },
     empty: { en: "Your tailoring bag is currently empty.", ar: "حقيبة التسوق فارغة حالياً." },
-    emptyCta: { en: "Launch 3D Studio", ar: "ابدأ التفصيل ثلاثي الأبعاد" },
+    emptyCta: { en: "Open Bespoke Studio", ar: "ابدأ التفصيل" },
     subtotal: { en: "Estimated Subtotal", ar: "المجموع الفرعي" },
     freeShippingUnlocked: {
       en: "Complimentary Express Shipping unlocked!",
@@ -190,8 +190,8 @@ export const UI_TEXT = {
   studio: {
     steps: [
       { id: 1, title: { en: "Cut & Style", ar: "القصة والتصميم" } },
-      { id: 2, title: { en: "Micro-Details", ar: "التفاصيل الدقيقة" } },
-      { id: 3, title: { en: "Fabric Macro", ar: "الأقمشة والماكرو" } },
+      { id: 2, title: { en: "Details", ar: "التفاصيل" } },
+      { id: 3, title: { en: "Fabric & Color", ar: "القماش واللون" } },
       { id: 4, title: { en: "Measurements", ar: "المقاسات" } },
     ],
     shareBuild: { en: "Share Build Link", ar: "مشاركة التصميم" },
