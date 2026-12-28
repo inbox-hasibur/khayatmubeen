@@ -2,6 +2,11 @@
 
 All notable changes to **Mobin Gents Tailor (خياط مبين)** are documented in this file.
 
+## [1.4.1] - 2026-12-28
+### Fixed
+- Updated `SITE_URL` in `src/lib/seo.ts` to auto-detect `VERCEL_PROJECT_PRODUCTION_URL` when `NEXT_PUBLIC_SITE_URL` is unset, preventing `canonical`, `sitemap.xml`, and `robots.txt` from pointing to an unpurchased domain.
+- Added `khayatmubeen`, `Khayat Mubeen`, `Mubin Gents Tailor`, and `Mubeen Gents Tailor` spelling variants to JSON-LD `alternateName` and `layout.tsx` metadata keywords.
+
 ## [1.4.0] - 2026-12-28
 ### Changed
 - Rebuilt `/customize` as a **zero-WebGL, fixed, zero-scroll Bespoke Spec Studio** pairing zoomable authentic cut reference photography with a clean **Textual Specification Sheet** (`Fabric & Colors`, `Tailoring Details`, and 8-point `Measurements Summary` with `in ↔ cm` conversion).

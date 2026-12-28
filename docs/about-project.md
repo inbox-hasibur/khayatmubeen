@@ -74,7 +74,7 @@ khayatmubeen/
 │   │   ├── catalog.ts          # 9 regional cuts, 21 distinct Al Telal-inspired thobes, fabrics (8–20 OMR)
 │   │   ├── countries.ts        # 7-country currency engine & formatting helpers
 │   │   ├── i18n.ts             # Bilingual EN/AR copy dictionary
-│   │   └── seo.ts              # JSON-LD structured data builders, live Sohar phone (+968 9956 8238) & WhatsApp
+│   │   └── seo.ts              # JSON-LD schemas, Vercel URL auto-detection, live Sohar phone (+968 9956 8238) & WhatsApp
 │   └── store/
 │       ├── useStore.ts         # Persistent storefront & customizer store (with cm/in converter)
 │       └── usePortalStore.ts   # Persistent 3-role auth, orders, update requests & admin ledger store

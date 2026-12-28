@@ -47,10 +47,14 @@ Modular sprint-wise tracking of implemented and upcoming features.
 ## Sprint 6 — International SEO & GEO
 - [x] Next.js Metadata API, `hreflang` alternates, OpenGraph cards
 - [x] JSON-LD `ClothingStore`/`LocalBusiness` (Sohar only, `+968 9956 8238`, no opening hours, `foundingDate: "1988"`, `priceRange: "OMR 8–20"`), `Product`, `Service`, and `FAQPage`
+- [x] Auto-detect live Vercel URL via `VERCEL_PROJECT_PRODUCTION_URL` for `canonical`, `sitemap.xml`, and `robots.txt`
+- [x] Added `khayatmubeen`, `Khayat Mubeen`, `Mubin Gents Tailor`, and `Mubeen Gents Tailor` spelling variants to metadata keywords and JSON-LD `alternateName`
 - [x] Dynamic `sitemap.ts` and AI-crawler-friendly `robots.ts`
 
 ## Sprint 7 — Production Backend & Pre-Launch Polish
 - [x] Replace placeholder `WHATSAPP_NUMBER` / `SHOP_PHONE_TEL` in `src/lib/seo.ts` with live Sohar number (`+968 9956 8238`)
+- [ ] Verify live site in **Google Search Console**, submit `sitemap.xml`, and request homepage indexing
+- [ ] Create/claim **Google Business Profile** in Sohar, Oman linking phone `+968 9956 8238` and website URL
 - [ ] Connect real cloud database + real Auth (e.g., Supabase / Firebase) to replace local browser persistence for live multi-device Customer/Tailor/Admin syncing
 - [ ] Add real payment gateway integration (e.g., Thawani / Stripe)
 - [ ] Add real custom domain in Vercel and update `NEXT_PUBLIC_SITE_URL`

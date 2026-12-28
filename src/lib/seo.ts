@@ -1,7 +1,10 @@
 import { GEO_FAQS, PRODUCTS, REGIONAL_CUTS } from "./catalog";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://khayatmubeen.com";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://khayatmubeen.com");
 
 export const WHATSAPP_NUMBER = "96899568238";
 export const SHOP_PHONE_TEL = "+96899568238";
@@ -14,10 +17,15 @@ export function getLocalBusinessJsonLd() {
     "@id": `${SITE_URL}/#organization`,
     name: "Mobin Gents Tailor | خياط مبين",
     alternateName: [
+      "khayatmubeen",
+      "Khayat Mubeen",
       "Khayat Mobin",
-      "خياط مبين صحار",
-      "Mobin Tailor Oman",
+      "Mubin Gents Tailor",
+      "Mubeen Gents Tailor",
       "Mobins Gents Tailor",
+      "Mobin Tailor Oman",
+      "Mubin Tailor Sohar",
+      "خياط مبين صحار",
     ],
     description:
       "Heritage luxury gents tailoring house established in 1988 in Sohar, Oman (38 years of excellence). Specializing in bespoke Omani Dishdasha (Classic & Official Government Standard), Emirati Kandura, Qatari Thobe, Saudi Thobe, Kuwaiti Dishdasha (Classic, Contrast & Government Shirt Collar), and Bahraini Abboodi Thobe with online custom specification ordering and worldwide express shipping. Approximate bespoke pricing 10–15 OMR (8–20 OMR depending on fabric and measurements).",
