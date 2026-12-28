@@ -33,8 +33,9 @@ Modular sprint-wise tracking of implemented and upcoming features.
 ## Sprint 4 — Unified Same-Pose Bespoke Studio (`/customize`)
 - [x] **Zero-scroll fixed full-viewport layout** (`h-[100dvh] overflow-hidden`) with **3 combined tabs**: `Design`, `Fabric`, `Fit`
 - [x] **Combined `Design` tab** merging Cut Identity & Details — shows **Locked Name-Defining Feature** (`Lock` badge) at top (based on all 7 marked customer photos) and **Mix & Match** secondary options below (e.g., Abboodi V-Cut + Emirati Tarboosh chest + buttoned/open cuffs)
-- [x] **Same-person, same-pose interactive preview (`ThobeFigurePreview`)** where the head/pose never shifts — only collar, gap, chest/placket, cuffs, pockets, drape, buttons, weave & colors update live, plus `Full` / `Collar Zoom` / `Real Photo` controls
-- [x] **Close-shot macro fabric swatch photos beside color dots** inside the `Fabric` tab (plus active zoomable preview bar)
+- [x] **11 pixel-aligned, identical-human real studio photos (`SameModelPhotoPreview`)** in `public/images/studio/` — same face, pose, arms, shoes & `#F4F2EE` background across all 9 cuts, **Abboodi V-Shape vs Sharp Box**, and **Abboodi V-Gap + Emirati Tarboosh** combo (removed SVG cartoon figure)
+- [x] Fixed invalid Tailwind v3 border opacity classes (`border-white/12`, `bg-gold/18`) so dark-panel buttons use refined translucent off-white/gold hairlines instead of solid white outlines
+- [x] **4 fresh studio macro fabric swatch photos** (Zenith Twill, Batinah Linen, Swiss Poplin, British Herringbone) beside color swatches in the `Fabric` tab
 - [x] **Custom Tailor Measurements as default** (removed `S/M/L` default) with bilingual tailor labels (`Height`, `Kadh`, `Gola`, `Hata`, `Chest`, `Maja`, `Cuff`, `Hem`) displayed as **live callout lines directly beside the person**
 - [x] Live Customized Specs summary panel, shareable URLs, full WhatsApp export, and one-tap Call (`+968 9956 8238`)
 - [x] Updated all storefront, SEO, and heritage copy to accurately reflect the Bespoke Studio (removed procedural 3D / Muscat references)

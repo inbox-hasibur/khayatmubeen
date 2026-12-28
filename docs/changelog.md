@@ -2,6 +2,18 @@
 
 All notable changes to **Mobin Gents Tailor (خياط مبين)** are documented in this file.
 
+## [1.5.1] - 2026-12-28
+### Added
+- Generated **11 pixel-aligned, identical-human, identical-pose real studio photographs** in `public/images/studio/` (`omani-classic`, `omani-gov`, `emirati`, `saudi`, `qatari`, `kuwaiti-classic`, `kuwaiti-gov`, `kuwaiti-contrast`, `bahraini-abboodi` V-gap, `bahraini-abboodi-box` Sharp Box, and `bahraini-abboodi-emirati` mix-and-match combo).
+- Created **`SameModelPhotoPreview`** (`src/components/customize/SameModelPhotoPreview.tsx`) with smooth `Full` / `Collar Zoom` (`scale-[2.25]` focused on collar & buttons), fullscreen zoom viewer, and live tailor measurement callouts (`Height`, `Kadh`, `Gola`, `Hata`, `Chest`, `Maja`, `Cuff`, `Hem`) overlaid beside the real human photo.
+- Upgraded **4 macro fabric swatch photos** (`fabric-zenith-twill.jpg`, `fabric-batinah-linen.jpg`, `fabric-swiss-poplin.jpg`, `fabric-uk-herringbone.jpg`) with freshly generated ultra-sharp studio macro photography.
+
+### Fixed
+- Eliminated ugly solid bright white borders on `/customize` dock buttons caused by invalid Tailwind v3 opacity classes (`border-white/12`, `bg-gold/18`, `bg-charcoal/88` falling back to `currentColor`), replacing them with soft translucent `border-white/10`, `bg-white/[0.04]`, and `border-gold/60 bg-gold/15` styling.
+
+### Removed
+- Deleted SVG cartoon figure (`src/components/customize/ThobeFigurePreview.tsx`).
+
 ## [1.5.0] - 2026-12-28
 ### Added
 - Created **`ThobeFigurePreview`** (`src/components/customize/ThobeFigurePreview.tsx`): consistent **same-person, same-pose interactive bespoke preview** so the human model and position never change when switching cuts — only the collar, gap, buttons, chest/placket, cuffs, pockets, lower drape, weave texture, and fabric/accent colors change live.

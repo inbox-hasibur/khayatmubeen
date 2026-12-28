@@ -37,7 +37,9 @@ import {
 } from "@/lib/catalog";
 import { formatExactPrice } from "@/lib/countries";
 import { buildWhatsAppUrl, SHOP_PHONE_DISPLAY, SHOP_PHONE_TEL } from "@/lib/seo";
-import ThobeFigurePreview from "@/components/customize/ThobeFigurePreview";
+import SameModelPhotoPreview, {
+  getStudioPhoto,
+} from "@/components/customize/SameModelPhotoPreview";
 import {
   CUT_LOCKED_RULES,
   GAP_VARIANTS,
@@ -269,7 +271,7 @@ function CustomizeStudioInner() {
       type: "custom-3d",
       nameEn: `Bespoke ${currentCut.nameEn}`,
       nameAr: `تفصيل خاص — ${currentCut.nameAr}`,
-      image: currentCut.image,
+      image: getStudioPhoto(config),
       unitPriceOMR: totalOMR,
       quantity: 1,
       sizeLabel: `Custom (${config.unit})`,
@@ -374,29 +376,27 @@ function CustomizeStudioInner() {
           </div>
         </div>
 
-        {/* Stage Body: Same-Person Interactive Figure + Live Customized Details Panel */}
-        <div className="grid min-h-0 flex-1 grid-cols-[1fr] gap-2 overflow-hidden p-2 sm:p-3 lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-3 lg:p-4">
-          {/* Same-Model Studio Preview Card */}
-          <div className="relative flex min-h-0 flex-1 overflow-hidden rounded-xl border border-sand-dark bg-ivory shadow-sm">
-            <ThobeFigurePreview
+        {/* Stage Body: Same-Person Real Photo + Live Customized Details Panel */}
+        <div className="grid min-h-0 flex-1 grid-cols-[1fr] gap-2 overflow-hidden p-2 sm:p-3 lg:grid-cols-[minmax(0,1fr)_275px] lg:gap-3 lg:p-4">
+          {/* Same-Model Real Studio Photography Card */}
+          <div className="relative flex min-h-0 flex-1 overflow-hidden rounded-xl border border-black/10 bg-[#EFEDE8] shadow-sm">
+            <SameModelPhotoPreview
               config={config}
-              weave={currentFabric.weave}
               lang={lang}
               zoomed={zoomed}
               showMeasurements={showMeasurements}
+              onOpenZoom={openImageViewer}
             />
 
             {/* Top-Left Preview Mode Toggle (Full / Collar Zoom / Measures) */}
-            <div className="absolute start-2 top-2 z-20 flex flex-wrap items-center gap-1 sm:start-3 sm:top-3">
+            <div className="absolute start-2 top-2 z-30 flex flex-wrap items-center gap-1 sm:start-3 sm:top-3">
               <button
                 type="button"
-                onClick={() => {
-                  setZoomed(false);
-                }}
+                onClick={() => setZoomed(false)}
                 className={`rounded-full px-2.5 py-1 text-[10px] font-semibold backdrop-blur-sm transition ${
                   !zoomed
-                    ? "bg-charcoal text-gold"
-                    : "border border-sand-dark bg-ivory/85 text-charcoal hover:border-gold"
+                    ? "bg-charcoal text-gold shadow-sm"
+                    : "border border-black/10 bg-white/80 text-charcoal hover:bg-white"
                 }`}
               >
                 {lang === "ar" ? "كامل" : "Full"}
@@ -409,8 +409,8 @@ function CustomizeStudioInner() {
                 }}
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold backdrop-blur-sm transition ${
                   zoomed
-                    ? "bg-charcoal text-gold"
-                    : "border border-sand-dark bg-ivory/85 text-charcoal hover:border-gold"
+                    ? "bg-charcoal text-gold shadow-sm"
+                    : "border border-black/10 bg-white/80 text-charcoal hover:bg-white"
                 }`}
               >
                 <Maximize2 className="h-2.5 w-2.5" />
@@ -424,8 +424,8 @@ function CustomizeStudioInner() {
                 }}
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold backdrop-blur-sm transition ${
                   showMeasurements && !zoomed
-                    ? "bg-gold text-charcoal"
-                    : "border border-sand-dark bg-ivory/85 text-charcoal hover:border-gold"
+                    ? "bg-gold text-charcoal shadow-sm"
+                    : "border border-black/10 bg-white/80 text-charcoal hover:bg-white"
                 }`}
               >
                 <Ruler className="h-2.5 w-2.5" />
@@ -433,20 +433,20 @@ function CustomizeStudioInner() {
               </button>
             </div>
 
-            {/* Top-Right: Same-Pose Badge + Real Reference Photo Button */}
-            <div className="absolute end-2 top-2 z-20 flex flex-col items-end gap-1.5 sm:end-3 sm:top-3">
+            {/* Top-Right: Zoom Fullscreen Photo */}
+            <div className="absolute end-2 top-2 z-30 flex flex-col items-end gap-1.5 sm:end-3 sm:top-3">
               <button
                 type="button"
                 onClick={() =>
                   openImageViewer(
-                    currentCut.image,
-                    `${lang === "ar" ? currentCut.nameAr : currentCut.nameEn} — Reference Photo`
+                    getStudioPhoto(config),
+                    `${lang === "ar" ? currentCut.nameAr : currentCut.nameEn}`
                   )
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-sand-dark bg-ivory/90 px-2.5 py-1 text-[10px] font-semibold text-charcoal shadow-sm backdrop-blur-sm transition hover:border-gold"
+                className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white/85 px-2.5 py-1 text-[10px] font-semibold text-charcoal shadow-sm backdrop-blur-sm transition hover:bg-white"
               >
                 <ImageIcon className="h-3 w-3 text-gold-dark" />
-                <span>{lang === "ar" ? "صورة حقيقية" : "Real Photo"}</span>
+                <span>{lang === "ar" ? "تكبير الصورة" : "Zoom Photo"}</span>
               </button>
             </div>
 
@@ -459,7 +459,7 @@ function CustomizeStudioInner() {
                   `${lang === "ar" ? currentFabric.nameAr : currentFabric.nameEn} • ${currentFabric.gsm} GSM`
                 )
               }
-              className="absolute bottom-2 start-2 z-20 flex items-center gap-2 rounded-lg border border-gold/40 bg-charcoal/88 p-1.5 pe-2.5 text-start text-ivory shadow-md backdrop-blur-sm transition hover:border-gold sm:bottom-3 sm:start-3"
+              className="absolute bottom-2 start-2 z-30 flex items-center gap-2 rounded-lg border border-white/15 bg-charcoal/90 p-1.5 pe-2.5 text-start text-ivory shadow-md backdrop-blur-sm transition hover:border-gold/60 sm:bottom-3 sm:start-3"
             >
               <img
                 src={currentFabric.sampleImage}
@@ -469,7 +469,7 @@ function CustomizeStudioInner() {
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-white/60"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-white/50"
                     style={{ backgroundColor: config.colorHex }}
                   />
                   <span className="max-w-[110px] truncate text-[10px] font-semibold sm:max-w-[150px]">
@@ -484,14 +484,14 @@ function CustomizeStudioInner() {
             </button>
 
             {/* Bottom-Right Subtle Locked Name Pill */}
-            <div className="absolute bottom-2 end-2 z-20 hidden items-center gap-1 rounded-full bg-charcoal/85 px-2.5 py-1 text-[9px] font-semibold text-gold backdrop-blur-sm sm:bottom-3 sm:end-3 sm:inline-flex">
+            <div className="absolute bottom-2 end-2 z-30 hidden items-center gap-1 rounded-full bg-charcoal/85 px-2.5 py-1 text-[9px] font-semibold text-gold backdrop-blur-sm sm:bottom-3 sm:end-3 sm:inline-flex">
               <Lock className="h-2.5 w-2.5" />
               <span>{lang === "ar" ? currentCut.shortNameAr : currentCut.shortNameEn}</span>
             </div>
           </div>
 
           {/* Desktop Live Customized Details Summary Panel */}
-          <div className="hidden min-h-0 flex-col gap-3 overflow-y-auto rounded-xl border border-sand-dark bg-ivory p-3.5 shadow-sm lg:flex">
+          <div className="hidden min-h-0 flex-col gap-3 overflow-y-auto rounded-xl border border-black/10 bg-ivory p-3.5 shadow-sm lg:flex">
             <div>
               <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-gold-dark">
                 {lang === "ar" ? "ملخص التصميم المخصص" : "Your Customized Specs"}
@@ -499,7 +499,7 @@ function CustomizeStudioInner() {
               <h2 className="mt-0.5 font-display text-sm font-semibold text-charcoal">
                 {lang === "ar" ? currentCut.nameAr : currentCut.nameEn}
               </h2>
-              <p className="mt-1 flex items-start gap-1 rounded-md border border-gold/40 bg-gold/10 px-2 py-1 text-[10px] leading-snug text-charcoal">
+              <p className="mt-1 flex items-start gap-1 rounded-md border border-gold/30 bg-gold/10 px-2 py-1 text-[10px] leading-snug text-charcoal">
                 <Lock className="mt-0.5 h-3 w-3 shrink-0 text-gold-dark" />
                 <span>{lang === "ar" ? lockedRule.lockedAr : lockedRule.lockedEn}</span>
               </p>
@@ -661,7 +661,7 @@ function CustomizeStudioInner() {
                     className={`rounded-full py-1 text-[10px] font-semibold ${
                       designSubTab === sub.id
                         ? "bg-gold text-charcoal"
-                        : "border border-white/15 text-sand/70"
+                        : "border border-white/10 text-sand/70 hover:border-white/25"
                     }`}
                   >
                     {lang === "ar" ? sub.ar : sub.en}
@@ -685,8 +685,8 @@ function CustomizeStudioInner() {
                         onClick={() => handleSelectCut(cut.id)}
                         className={`flex flex-col items-start rounded-lg border px-2 py-1.5 text-start transition ${
                           selected
-                            ? "border-gold bg-gold/18 text-ivory"
-                            : "border-white/10 bg-white/[0.03] text-sand/80 hover:border-white/30"
+                            ? "border-gold/60 bg-gold/15 text-ivory"
+                            : "border-white/10 bg-white/[0.04] text-sand/85 hover:border-white/25 hover:bg-white/[0.08]"
                         }`}
                       >
                         <div className="flex w-full items-center justify-between gap-1">
@@ -705,7 +705,7 @@ function CustomizeStudioInner() {
                 </div>
 
                 {/* Locked Signature Identity Box */}
-                <div className="rounded-lg border border-gold/40 bg-gold/10 p-2.5">
+                <div className="rounded-lg border border-gold/25 bg-gold/[0.07] p-2.5">
                   <div className="flex items-start gap-2">
                     <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
                     <div className="min-w-0 text-[10px] leading-snug">
@@ -732,7 +732,7 @@ function CustomizeStudioInner() {
                           className={`rounded border py-1 text-[10px] font-bold transition ${
                             config.collarGapShape === g.id
                               ? "border-gold bg-gold text-charcoal"
-                              : "border-white/20 bg-charcoal text-sand/85 hover:border-gold"
+                              : "border-white/15 bg-white/[0.04] text-sand/85 hover:border-gold/60"
                           }`}
                         >
                           {lang === "ar" ? g.ar : g.en}
@@ -754,7 +754,7 @@ function CustomizeStudioInner() {
                           className={`rounded border px-3 py-0.5 text-[10px] font-bold ${
                             config.collarButtonCount === cnt
                               ? "border-gold bg-gold text-charcoal"
-                              : "border-white/20 bg-charcoal text-sand/80"
+                              : "border-white/15 bg-white/[0.04] text-sand/80 hover:border-gold/60"
                           }`}
                         >
                           {cnt} Btn
@@ -789,8 +789,8 @@ function CustomizeStudioInner() {
                         onClick={() => updateConfig({ placketStyle: p.id })}
                         className={`rounded border px-2 py-1.5 text-start text-[10px] transition ${
                           config.placketStyle === p.id
-                            ? "border-gold bg-gold/20 font-semibold text-gold"
-                            : "border-white/12 bg-white/[0.03] text-sand/80 hover:border-white/30"
+                            ? "border-gold/60 bg-gold/15 font-semibold text-gold"
+                            : "border-white/10 bg-white/[0.04] text-sand/85 hover:border-white/25 hover:bg-white/[0.08]"
                         }`}
                       >
                         {lang === "ar" ? p.ar : p.en}
@@ -812,8 +812,8 @@ function CustomizeStudioInner() {
                         onClick={() => updateConfig({ cuffStyle: c.id })}
                         className={`rounded border px-1.5 py-1.5 text-[10px] transition ${
                           config.cuffStyle === c.id
-                            ? "border-gold bg-gold/20 font-semibold text-gold"
-                            : "border-white/12 bg-white/[0.03] text-sand/80 hover:border-white/30"
+                            ? "border-gold/60 bg-gold/15 font-semibold text-gold"
+                            : "border-white/10 bg-white/[0.04] text-sand/85 hover:border-white/25 hover:bg-white/[0.08]"
                         }`}
                       >
                         {lang === "ar" ? c.ar : c.en}
@@ -828,7 +828,7 @@ function CustomizeStudioInner() {
                     aria-label="Pocket Style"
                     value={config.pocketStyle}
                     onChange={(e) => updateConfig({ pocketStyle: e.target.value as PocketStyle })}
-                    className="rounded border border-white/15 bg-charcoal px-2 py-1.5 text-[10px] text-ivory focus:border-gold focus:outline-none"
+                    className="rounded border border-white/10 bg-[#1D1B18] px-2 py-1.5 text-[10px] text-ivory focus:border-gold focus:outline-none"
                   >
                     {(Object.keys(POCKET_LABELS) as PocketStyle[]).map((k) => (
                       <option key={k} value={k}>
@@ -850,8 +850,8 @@ function CustomizeStudioInner() {
                         onClick={() => updateConfig({ lowerDrapeStyle: d.id })}
                         className={`rounded border py-1.5 text-[10px] font-semibold ${
                           config.lowerDrapeStyle === d.id
-                            ? "border-gold bg-gold/20 text-gold"
-                            : "border-white/15 bg-charcoal text-sand/75"
+                            ? "border-gold/60 bg-gold/15 text-gold"
+                            : "border-white/10 bg-white/[0.04] text-sand/80 hover:border-white/25"
                         }`}
                       >
                         {d.en}
@@ -875,8 +875,8 @@ function CustomizeStudioInner() {
                         onClick={() => updateConfig({ buttonMaterial: b })}
                         className={`rounded border py-1.5 text-[9px] font-semibold ${
                           config.buttonMaterial === b
-                            ? "border-gold bg-gold/20 text-gold"
-                            : "border-white/12 bg-charcoal text-sand/75"
+                            ? "border-gold/60 bg-gold/15 text-gold"
+                            : "border-white/10 bg-white/[0.04] text-sand/80 hover:border-white/25"
                         }`}
                       >
                         {b === "pearl"
@@ -936,7 +936,7 @@ function CustomizeStudioInner() {
                     className={`rounded-full px-2.5 py-0.5 text-[9px] font-semibold uppercase ${
                       seasonFilter === s
                         ? "bg-gold text-charcoal"
-                        : "border border-white/15 text-sand/70"
+                        : "border border-white/10 text-sand/70 hover:border-white/25"
                     }`}
                   >
                     {s}
@@ -995,7 +995,7 @@ function CustomizeStudioInner() {
                       className={`flex cursor-pointer items-center gap-2.5 rounded-lg border p-2 transition ${
                         selected
                           ? "border-gold bg-gold/15"
-                          : "border-white/10 bg-white/[0.03] hover:border-white/30"
+                          : "border-white/10 bg-white/[0.04] hover:border-white/25 hover:bg-white/[0.07]"
                       }`}
                     >
                       {/* Close-Shot Macro Fabric Swatch Photo (tap zoom icon for fullscreen) */}
@@ -1128,7 +1128,7 @@ function CustomizeStudioInner() {
                           updateConfig({ sizeMode: "custom" });
                           updateMeasurement(f.key, e.target.value);
                         }}
-                        className="w-full rounded border border-white/15 bg-charcoal px-2 py-1.5 pe-6 text-xs tabular-nums text-ivory focus:border-gold focus:outline-none"
+                        className="w-full rounded border border-white/10 bg-[#1D1B18] px-2 py-1.5 pe-6 text-xs tabular-nums text-ivory focus:border-gold focus:outline-none"
                       />
                       <span className="pointer-events-none absolute end-1.5 top-1/2 -translate-y-1/2 text-[9px] text-sand/45">
                         {config.unit}
@@ -1147,10 +1147,10 @@ function CustomizeStudioInner() {
                     ? "ملاحظات للخياط (مثال: قصة مريحة، طول الفراخة...)"
                     : "Note for master tailor (e.g. looser chest, collar stiffness...)"
                 }
-                className="w-full rounded border border-white/15 bg-charcoal px-2.5 py-1.5 text-[11px] text-ivory placeholder:text-sand/40 focus:border-gold focus:outline-none"
+                className="w-full rounded border border-white/10 bg-[#1D1B18] px-2.5 py-1.5 text-[11px] text-ivory placeholder:text-sand/40 focus:border-gold focus:outline-none"
               />
 
-              <label className="hidden cursor-pointer items-center gap-2 rounded-lg border border-gold/30 bg-gold/5 p-2.5 text-xs text-sand/85 lg:flex">
+              <label className="hidden cursor-pointer items-center gap-2 rounded-lg border border-gold/25 bg-gold/[0.06] p-2.5 text-xs text-sand/85 lg:flex">
                 <input
                   type="checkbox"
                   checked={config.homeAppointment}
@@ -1162,7 +1162,7 @@ function CustomizeStudioInner() {
 
               <a
                 href={`tel:${SHOP_PHONE_TEL}`}
-                className="hidden items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.03] py-2 text-xs font-semibold text-gold hover:border-gold lg:flex"
+                className="hidden items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] py-2 text-xs font-semibold text-gold hover:border-gold lg:flex"
               >
                 <Phone className="h-3.5 w-3.5" />
                 <span>Call Shinas Tailor: {SHOP_PHONE_DISPLAY}</span>
@@ -1197,7 +1197,7 @@ function CustomizeStudioInner() {
               type="button"
               aria-label="WhatsApp"
               onClick={handleDirectWhatsApp}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/50 text-gold hover:bg-gold hover:text-charcoal"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold hover:bg-gold hover:text-charcoal"
             >
               <MessageCircle className="h-4 w-4" />
             </button>
@@ -1205,7 +1205,7 @@ function CustomizeStudioInner() {
             <a
               href={`tel:${SHOP_PHONE_TEL}`}
               aria-label={`Call ${SHOP_PHONE_DISPLAY}`}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-ivory hover:border-gold hover:text-gold"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-ivory hover:border-gold/60 hover:text-gold"
             >
               <Phone className="h-4 w-4" />
             </a>
